@@ -1,11 +1,15 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MemoryRouter } from 'react-router'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { OptionsResponse } from '../api/options'
 import PreferencesPage from './PreferencesPage'
 import { MealPlanProvider } from '../MealPlanProvider'
+import { MealPlanContext } from '../MealPlanContext'
+import type { MealPlanContextValue } from '../MealPlanContext'
+import { useState } from 'react'
+import PreferencesForm from './PreferencesForm'
 
 const fetchMock = vi.fn<typeof fetch>()
 
@@ -68,6 +72,7 @@ function renderPage() {
 beforeEach(() => {
   fetchMock.mockReset()
   vi.stubGlobal('fetch', fetchMock)
+  window.localStorage.clear()
 })
 
 describe('preference options and form', () => {
@@ -93,6 +98,85 @@ describe('preference options and form', () => {
     expect(screen.getByRole('spinbutton', { name: /Servings/ })).toHaveAttribute('max', '8')
     expect(screen.getByRole('combobox', { name: 'Maximum cooking time' })).toHaveValue('30')
     expect(screen.getByRole('combobox', { name: 'Diet' })).toHaveValue('none')
+  })
+
+  it('saves edited preferences and restores them after the provider remounts', async () => {
+    const user = userEvent.setup()
+    fetchMock.mockResolvedValue(optionsResponse())
+    const first = renderPage()
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'Cuisine' }), 'vietnamese')
+    await waitFor(() => expect(JSON.parse(window.localStorage.getItem('meal-planner.visitor-plan') ?? '{}').plan.preferences.cuisine).toBe('vietnamese'))
+    first.unmount()
+
+    fetchMock.mockResolvedValue(optionsResponse())
+    renderPage()
+    expect(await screen.findByRole('combobox', { name: 'Cuisine' })).toHaveValue('vietnamese')
+  })
+
+  it('falls back from unsupported saved choices and removes exclusions absent from the current catalog', async () => {
+    window.localStorage.setItem('meal-planner.visitor-plan', JSON.stringify({
+      version: 1,
+      plan: { preferences: { cuisine: 'retired-cuisine', mealType: 'dinner', servings: 99, maxCookingTimeMinutes: 30, diet: 'retired-diet', excludedIngredientCodes: ['removed-ingredient'] }, selectedRecipe: null, servings: null, groceries: [] },
+    }))
+    fetchMock.mockResolvedValue(optionsResponse())
+    renderPage()
+    expect(await screen.findByRole('combobox', { name: 'Cuisine' })).toHaveValue('any')
+    expect(screen.getByRole('spinbutton', { name: /Servings/ })).toHaveValue(2)
+    expect(screen.getByRole('combobox', { name: 'Diet' })).toHaveValue('none')
+    expect(screen.queryByRole('list', { name: 'Excluded ingredients' })).not.toBeInTheDocument()
+    await waitFor(() => expect(JSON.parse(window.localStorage.getItem('meal-planner.visitor-plan') ?? '{}').plan.preferences).toMatchObject({ cuisine: 'any', servings: 2, diet: 'none', excludedIngredientCodes: [] }))
+  })
+
+  it('updates the servings input when restored preferences arrive after the form mounts', async () => {
+    function PreferenceHarness() {
+      const [savedPreferences, setSavedPreferences] = useState<MealPlanContextValue['preferences']>(null)
+      const context: MealPlanContextValue = {
+        suggestions: null, setSuggestions: () => undefined, selectedRecipe: null, setSelectedRecipe: () => undefined,
+        servings: null, setServings: () => undefined, groceries: [], setGroceries: () => undefined,
+        preferences: savedPreferences, setPreferences: setSavedPreferences, storageNotice: null, clearRevision: 0,
+        clearData: () => undefined, beginRequest: () => 0, isCurrentRequest: () => true,
+      }
+      return <MealPlanContext.Provider value={context}><MemoryRouter>
+        <button type="button" onClick={() => setSavedPreferences({ cuisine: 'any', mealType: 'dinner', servings: 4, maxCookingTimeMinutes: 30, diet: 'none', excludedIngredientCodes: [] })}>Restore saved values</button>
+        <PreferencesForm options={options} />
+      </MemoryRouter></MealPlanContext.Provider>
+    }
+    const user = userEvent.setup()
+    render(<PreferenceHarness />)
+    const servingsInput = screen.getByRole('spinbutton', { name: /Servings/ })
+    expect(servingsInput).toHaveValue(2)
+    await user.click(screen.getByRole('button', { name: 'Restore saved values' }))
+    await waitFor(() => expect(servingsInput).toHaveValue(4))
+  })
+
+  it('blocks finding meals while the servings field is empty', async () => {
+    const user = userEvent.setup()
+    fetchMock.mockResolvedValue(optionsResponse())
+    renderPage()
+    const servingsInput = await screen.findByRole('spinbutton', { name: /Servings/ })
+    await user.clear(servingsInput)
+    expect(servingsInput).toBeRequired()
+    expect(servingsInput).toBeInvalid()
+    await user.click(screen.getByRole('button', { name: 'Find meal ideas' }))
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('sends only one suggestions request when the form is submitted twice while loading', async () => {
+    fetchMock.mockResolvedValueOnce(optionsResponse())
+    let releaseRequest: ((response: Response) => void) | undefined
+    fetchMock.mockReturnValueOnce(new Promise((resolve) => { releaseRequest = resolve }))
+    renderPage()
+    const submitButton = await screen.findByRole('button', { name: 'Find meal ideas' })
+    const form = submitButton.closest('form')
+    if (!form) throw new Error('Preferences form was not rendered')
+
+    fireEvent.submit(form)
+    fireEvent.submit(form)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(fetchMock.mock.calls.filter(([url]) => url === '/api/v1/meal-suggestions')).toHaveLength(1)
+
+    releaseRequest?.(new Response(JSON.stringify({ generationMode: 'sample', message: 'Ideas loaded.', recipes: [] }), { status: 200 }))
+    expect(await screen.findByText('Ideas loaded.')).toBeInTheDocument()
   })
 
   it('lets visitors select cuisine, meal, cooking time, and diet options', async () => {

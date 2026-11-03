@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { OptionsResponse } from '../api/options'
 import { fetchMealSuggestions, type MealPreferences } from '../api/mealSuggestions'
@@ -8,17 +8,35 @@ import { useMealPlan } from '../useMealPlan'
 type PreferencesFormProps = { options: OptionsResponse }
 
 export default function PreferencesForm({ options }: PreferencesFormProps) {
-  const { suggestions, setSuggestions } = useMealPlan()
-  const [cuisine, setCuisine] = useState(options.defaults.cuisine)
-  const [mealType, setMealType] = useState(options.defaults.mealType)
-  const [servings, setServings] = useState(String(options.defaults.servings))
-  const [cookingTime, setCookingTime] = useState(String(options.defaults.maxCookingTimeMinutes))
-  const [diet, setDiet] = useState(options.defaults.diet)
-  const [excludedCodes, setExcludedCodes] = useState(options.defaults.excludedIngredientCodes)
+  const { suggestions, setSuggestions, preferences, setPreferences, beginRequest, isCurrentRequest } = useMealPlan()
+  const reconciledPreferences = useMemo<MealPreferences>(() => {
+    const validCodes = (choices: { code: string }[], value: string, fallback: string) => choices.some((choice) => choice.code === value) ? value : fallback
+    return {
+      cuisine: validCodes(options.cuisines, preferences?.cuisine ?? options.defaults.cuisine, options.defaults.cuisine),
+      mealType: validCodes(options.mealTypes, preferences?.mealType ?? options.defaults.mealType, options.defaults.mealType),
+      servings: typeof preferences?.servings === 'number' && Number.isInteger(preferences.servings) && preferences.servings >= options.servings.min && preferences.servings <= options.servings.max ? preferences.servings : options.defaults.servings,
+      maxCookingTimeMinutes: options.maxCookingTimeMinutes.includes(preferences?.maxCookingTimeMinutes ?? options.defaults.maxCookingTimeMinutes) ? preferences?.maxCookingTimeMinutes ?? options.defaults.maxCookingTimeMinutes : options.defaults.maxCookingTimeMinutes,
+      diet: validCodes(options.diets, preferences?.diet ?? options.defaults.diet, options.defaults.diet),
+      excludedIngredientCodes: (preferences?.excludedIngredientCodes ?? options.defaults.excludedIngredientCodes).filter((code) => options.ingredients.some((ingredient) => ingredient.code === code)),
+    }
+  }, [options, preferences])
+  const [servingsDraft, setServingsDraft] = useState({ basedOn: reconciledPreferences.servings, value: String(reconciledPreferences.servings) })
   const [ingredientSearch, setIngredientSearch] = useState('')
   const [suggestionsPreferences, setSuggestionsPreferences] = useState<MealPreferences | null>(null)
   const [loading, setLoading] = useState(false)
   const [requestError, setRequestError] = useState(false)
+  const requestInFlight = useRef(false)
+
+  useEffect(() => {
+    if (preferences && JSON.stringify(preferences) !== JSON.stringify(reconciledPreferences)) setPreferences(reconciledPreferences)
+  }, [preferences, reconciledPreferences, setPreferences])
+
+  const { cuisine, mealType, maxCookingTimeMinutes: cookingTime, diet, excludedIngredientCodes: excludedCodes } = reconciledPreferences
+  const servingsInput = servingsDraft.basedOn === reconciledPreferences.servings
+    ? servingsDraft.value : String(reconciledPreferences.servings)
+  function updatePreferences(patch: Partial<MealPreferences>) {
+    setPreferences({ ...reconciledPreferences, ...patch })
+  }
 
   const selectedIngredients = options.ingredients.filter((ingredient) => excludedCodes.includes(ingredient.code))
   const search = ingredientSearch.trim().toLocaleLowerCase()
@@ -29,23 +47,31 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
     : []
 
   function removeIngredient(code: string) {
-    setExcludedCodes((current) => current.filter((selected) => selected !== code))
+    updatePreferences({ excludedIngredientCodes: excludedCodes.filter((selected) => selected !== code) })
   }
 
   function addIngredient(code: string) {
-    setExcludedCodes((current) => current.includes(code) ? current : [...current, code])
+    updatePreferences({ excludedIngredientCodes: excludedCodes.includes(code) ? excludedCodes : [...excludedCodes, code] })
     setIngredientSearch('')
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const preferences: MealPreferences = { cuisine, mealType, servings: Number(servings),
-      maxCookingTimeMinutes: Number(cookingTime), diet, excludedIngredientCodes: excludedCodes }
+    if (requestInFlight.current) return
+    requestInFlight.current = true
+    const submittedPreferences: MealPreferences = reconciledPreferences
+    const requestGeneration = beginRequest()
     setLoading(true); setRequestError(false)
     try {
-      const response = await fetchMealSuggestions(preferences)
-      setSuggestions(response); setSuggestionsPreferences(preferences)
-    } catch { setRequestError(true) } finally { setLoading(false) }
+      const response = await fetchMealSuggestions(submittedPreferences)
+      if (!isCurrentRequest(requestGeneration)) return
+      setSuggestions(response); setSuggestionsPreferences(submittedPreferences)
+    } catch {
+      if (isCurrentRequest(requestGeneration)) setRequestError(true)
+    } finally {
+      requestInFlight.current = false
+      if (isCurrentRequest(requestGeneration)) setLoading(false)
+    }
   }
 
   return (
@@ -57,7 +83,7 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
         <div className="grid gap-6 sm:grid-cols-2">
           <label className="block font-medium text-slate-800">
             Cuisine
-            <select value={cuisine} onChange={(event) => setCuisine(event.target.value)}
+            <select value={cuisine} onChange={(event) => updatePreferences({ cuisine: event.target.value })}
               className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
               {options.cuisines.map((choice) => <option key={choice.code} value={choice.code}>{choice.label}</option>)}
             </select>
@@ -65,7 +91,7 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
 
           <label className="block font-medium text-slate-800">
             Meal type
-            <select value={mealType} onChange={(event) => setMealType(event.target.value)}
+            <select value={mealType} onChange={(event) => updatePreferences({ mealType: event.target.value })}
               className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
               {options.mealTypes.map((choice) => <option key={choice.code} value={choice.code}>{choice.label}</option>)}
             </select>
@@ -73,15 +99,20 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
 
           <label className="block font-medium text-slate-800">
             Servings
-            <input type="number" min={options.servings.min} max={options.servings.max} step={1} inputMode="numeric"
-              value={servings} onChange={(event) => setServings(event.target.value)}
+            <input type="number" min={options.servings.min} max={options.servings.max} step={1} required inputMode="numeric"
+              value={servingsInput} onChange={(event) => {
+                const value = event.target.value
+                setServingsDraft({ basedOn: reconciledPreferences.servings, value })
+                const parsed = Number(value)
+                if (Number.isInteger(parsed) && parsed >= options.servings.min && parsed <= options.servings.max) updatePreferences({ servings: parsed })
+              }}
               className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800" />
             <span className="mt-1 block text-sm font-normal text-slate-500">Choose {options.servings.min}–{options.servings.max} servings.</span>
           </label>
 
           <label className="block font-medium text-slate-800">
             Maximum cooking time
-            <select value={cookingTime} onChange={(event) => setCookingTime(event.target.value)}
+            <select value={cookingTime} onChange={(event) => updatePreferences({ maxCookingTimeMinutes: Number(event.target.value) })}
               className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
               {options.maxCookingTimeMinutes.map((minutes) => <option key={minutes} value={minutes}>{minutes} minutes</option>)}
             </select>
@@ -89,7 +120,7 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
 
           <label className="block font-medium text-slate-800">
             Diet
-            <select value={diet} onChange={(event) => setDiet(event.target.value)}
+            <select value={diet} onChange={(event) => updatePreferences({ diet: event.target.value })}
               className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
               {options.diets.map((choice) => <option key={choice.code} value={choice.code}>{choice.label}</option>)}
             </select>
@@ -147,7 +178,7 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
         {requestError && <p role="alert" className="text-red-800">We couldn’t load meal ideas. Your preferences{suggestions ? ' and previous suggestions are still here' : ' are unchanged'}; please try again.</p>}
         {suggestions && <section aria-labelledby="suggestions-heading" className="border-t border-slate-200 pt-6">
           <h3 id="suggestions-heading" className="text-xl font-semibold text-slate-950">Sample meal ideas</h3>
-          {suggestionsPreferences && JSON.stringify({cuisine,mealType,servings:Number(servings),maxCookingTimeMinutes:Number(cookingTime),diet,excludedIngredientCodes:excludedCodes}) !== JSON.stringify(suggestionsPreferences)
+          {suggestionsPreferences && JSON.stringify(reconciledPreferences) !== JSON.stringify(suggestionsPreferences)
             && <p className="mt-2 text-sm text-amber-800">These suggestions reflect your earlier preferences. Find meal ideas again to refresh them.</p>}
           <p className="mt-2 text-slate-600">{suggestions.message}</p>
           {suggestions.recipes.length === 0 ? <p role="status" className="mt-4 rounded-lg bg-slate-50 p-4 text-slate-700">No meals found. Try changing your preferences.</p>

@@ -1,6 +1,6 @@
-# Frontend — T05
+# Frontend — T05–T09
 
-React and TypeScript frontend for Meal Planner. It loads supported choices, submits preferences for sample meal suggestions, and displays summary cards. Suggestions and preferences are not saved across reloads.
+React and TypeScript frontend for Meal Planner. It loads supported choices, submits preferences for sample meal suggestions, and lets visitors manage a grocery checklist. Preferences, the selected recipe, serving count, and checklist progress are saved in versioned browser storage; suggestion cards are not saved across reloads.
 
 ## Prerequisites and Setup
 
@@ -53,9 +53,11 @@ PostgreSQL is required from T03 onward. No AI key is needed. Keep database passw
 3. Search exclusions by ingredient name or form. Choose a result to add it as a removable tag. A selected ingredient no longer appears in the results until removed.
 4. Stop Spring Boot with Ctrl+C in terminal 1. Refresh the page; expect a useful options-loading error and **Retry loading options** button. Restart Spring Boot and retry.
 5. Select **Find meal ideas** to request up to three sample cards. Try exclusions and diets that return no matches. If a request fails, the form and last successful suggestions remain; changing preferences marks those suggestions as based on earlier preferences.
-6. Resize the browser or use its mobile device toolbar. Use Tab to reach each input, result, tag removal button, and action; focus should be visible.
+6. Open a recipe and create its grocery checklist. Mark an item **Have it**, then refresh on the recipe or groceries page; the recipe and checklist progress should return.
+7. Return to meal ideas; your preferences should still be selected. Use **Clear my data** to remove the saved plan and restore backend defaults.
+8. Resize the browser or use its mobile device toolbar. Use Tab to reach each input, result, tag removal button, and action; focus should be visible.
 
-Suggestions use only the seeded sample catalog. No AI provider is called and choices are not saved across reloads.
+Suggestions use only the seeded sample catalog. No AI provider is called. The saved plan stays in this browser and does not sync across devices. If browser storage is blocked, the app keeps working for the current session and shows a notice.
 
 ## Automated Checks
 
@@ -80,6 +82,7 @@ A production build verifies that assets compile. Production API hosting is part 
 - `src/api/options.ts` fetches `/api/v1/options`; `src/api/mealSuggestions.ts` submits preferences and checks the sample response envelope.
 - `src/components/PreferencesPage.tsx` uses TanStack Query to load and cache options, show loading/error states, and let visitors retry.
 - `src/components/PreferencesForm.tsx` owns controlled form values, filters the downloaded ingredient catalog by name/form, submits suggestions, and retains the previous successful response after a request failure.
+- `src/MealPlanProvider.tsx` holds shared plan state; `src/visitorPlanStorage.ts` validates and saves it through versioned browser storage.
 - `src/index.css` imports Tailwind. `vite.config.ts` registers its Vite plugin, following the [official Tailwind setup](https://tailwindcss.com/docs/installation/using-vite).
 - `vite.config.ts` also sets port 5173, the API proxy, and the jsdom test environment. `src/test/setup.ts` installs DOM assertions and cleans up after tests.
 
@@ -95,7 +98,7 @@ The frontend calls the relative `/api` URL. Vite forwards API requests to Spring
 
 ## Installed Dependency Versions
 
-Use `npm ls --depth=0` to inspect installed direct dependencies. TanStack Query handles server data; React state holds the visitor's in-progress form selections.
+Use `npm ls --depth=0` to inspect installed direct dependencies. TanStack Query handles server data; React state and versioned `localStorage` hold the visitor's current plan.
 
 | Package | Installed version |
 | --- | --- |

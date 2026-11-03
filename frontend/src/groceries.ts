@@ -1,6 +1,6 @@
 import type { MealIngredient } from './api/mealSuggestions'
 
-export type GroceryStatus = 'needed' | 'owned' | 'purchased'
+export type GroceryStatus = 'needed' | 'have-it'
 export type GroceryItem = MealIngredient & { status: GroceryStatus; key: string }
 
 function unitInfo(unit: string): { dimension: string; unit: string; factor: number } {

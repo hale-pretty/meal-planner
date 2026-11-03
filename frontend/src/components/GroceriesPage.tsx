@@ -12,7 +12,7 @@ export default function GroceriesPage() {
     {selectedRecipe ? <p className="mt-2 text-slate-600">{selectedRecipe.name} · {servings ?? selectedRecipe.servings} servings</p> : <p className="mt-3 text-slate-600">Create a checklist from a recipe to see ingredients here.</p>}
     {groceries.length > 0 && <ul aria-label="Grocery items" className="mt-6 divide-y divide-slate-200">{groceries.map((item) => <li key={item.key} className="flex flex-wrap items-center justify-between gap-3 py-4">
       <span className={item.status !== 'needed' ? 'text-slate-500 line-through' : 'text-slate-800'}>{formatQuantity(item.quantity)} {item.unit} {item.name}{item.form ? `, ${item.form}` : ''}</span>
-      <div className="flex gap-2"><button type="button" aria-pressed={item.status === 'owned'} onClick={() => updateStatus(item.key, 'owned')} className="rounded-lg border border-slate-300 px-3 py-2 text-sm">{item.status === 'owned' ? 'Owned ✓' : 'Owned'}</button><button type="button" aria-pressed={item.status === 'purchased'} onClick={() => updateStatus(item.key, 'purchased')} className="rounded-lg border border-slate-300 px-3 py-2 text-sm">{item.status === 'purchased' ? 'Purchased ✓' : 'Purchased'}</button></div>
+      <button type="button" aria-pressed={item.status === 'have-it'} onClick={() => updateStatus(item.key, 'have-it')} className="rounded-lg border border-slate-300 px-3 py-2 text-sm">{item.status === 'have-it' ? 'Have it ✓' : 'Have it'}</button>
     </li>)}</ul>}
   </section>
 }

@@ -41,7 +41,9 @@ Secret-bearing third-party calls remain backend-only. Validate future API inputs
 | T03 | Committed | `4c4c15e` — catalog persistence, single-account simplification, and local startup convenience; 27 backend tests passed |
 | T04 | Committed | `fcbc2ba` — preference validation and options API; 45 backend tests passed |
 | T05 | Ready for review | Preferences form uses the T04 options API; frontend tests, build, and lint passed; uncommitted |
-| T06–T16 | Planned | Implementation has not begun |
+| T06–T08 | Committed | Sample suggestions, recipe details, and grocery checklist are implemented |
+| T09 | Ready for review | Versioned browser storage restores visitor preferences and checklist progress; frontend checks passed |
+| T10–T16 | Planned | Implementation has not begun |
 
 T00–T04 are committed; T04 is `fcbc2ba`. T05 is implemented and awaiting review. Each subsequent task still requires its own plan, implementation, tests, and review.
 
@@ -238,8 +240,8 @@ Verification: `npm test` passed with **7 tests, 0 failures**; `npm run build` an
 ### T08 — Generate and manage the grocery checklist
 
 - **Depends on:** T07.
-- **Objective and changes:** create the selected recipe's checklist, combine duplicate compatible quantities, and track owned/purchased items. Define how selecting another meal replaces the current checklist so users do not lose progress unexpectedly.
-- **Acceptance checks:** kg/g and l/ml combine correctly; count, volume, and weight remain separate; owned and purchased states can be toggled; serving changes produce correct requirements. Test quantities and checklist interactions.
+- **Objective and changes:** create the selected recipe's checklist, combine duplicate compatible quantities, and track whether each item is needed or already handled. Define how selecting another meal replaces the current checklist so users do not lose progress unexpectedly.
+- **Acceptance checks:** kg/g and l/ml combine correctly; count, volume, and weight remain separate; the single “Have it” state can be toggled; serving changes produce correct requirements. Test quantities and checklist interactions.
 - **Learn:** business calculations, state transitions, and testing invariants.
 - **Suggested commit:** `Add grocery checklist with safe quantity aggregation`.
 
@@ -250,6 +252,12 @@ Verification: `npm test` passed with **7 tests, 0 failures**; `npm run build` an
 - **Acceptance checks:** refresh restores the plan; clearing data resets it; malformed, obsolete, or denied storage does not break the app; late requests cannot restore cleared visitor data.
 - **Learn:** persistence boundaries, data validation, and lifecycle edge cases.
 - **Suggested commit:** `Persist visitor plans in browser storage`.
+
+#### T09 Implementation and Verification — 29 October 2026
+
+Added a versioned `localStorage` boundary with runtime validation for preferences, the selected recipe, servings, and grocery statuses. Preferences are reconciled against current backend options; unsupported choices fall back to defaults and unknown exclusions are removed. Recipe details can render the restored recipe after refresh even though suggestion cards are intentionally not persisted. **Clear my data** removes browser data and resets in-memory state; a generation guard ignores suggestion responses started before the clear. Storage errors leave the current session usable and display a notice that data may not persist or sync across devices.
+
+Verification: frontend build, all **34 tests**, lint, and `git diff --check` passed. Tests cover storage versioning and validation, denied storage, preference and plan restoration, catalog reconciliation, direct recipe restoration, clearing, late requests, duplicate-submit prevention, servings-input synchronization, migration of the former owned/purchased statuses, and checklist flows. Manual browser refresh and keyboard review remain for user review. Changes are uncommitted; suggested commit: `Persist visitor plans in browser storage`.
 
 ### T10 — Match ingredients to retailer products
 
@@ -325,7 +333,7 @@ Verification: `npm test` passed with **7 tests, 0 failures**; `npm run build` an
 | Cuisine and other preferences | T04–T06 |
 | Sample mode and compatible meal suggestions | T06 |
 | Recipe details and serving scaling | T07 |
-| Checklist aggregation and owned/purchased states | T08 |
+| Checklist aggregation and handled-item state | T08 |
 | Browser persistence, clear data, and storage failure | T09–T10 |
 | Retailer filtering, product alternatives, exact forms, safe pack counts, unmatched items | T10 |
 | Copy and print | T11 |

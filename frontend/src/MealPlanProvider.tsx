@@ -1,12 +1,52 @@
-import { useState } from 'react'
-import type { ReactNode } from 'react'
+import { useRef, useState } from 'react'
+import type { Dispatch, ReactNode, SetStateAction } from 'react'
 import { MealPlanContext } from './MealPlanContext'
-import type { MealRecipe, MealSuggestionsResponse } from './api/mealSuggestions'
+import type { MealRecipe, MealSuggestionsResponse, MealPreferences } from './api/mealSuggestions'
+import type { GroceryItem } from './groceries'
+import { clearStoredVisitorPlan, emptyVisitorPlan, readVisitorPlan, writeVisitorPlan } from './visitorPlanStorage'
+import type { VisitorPlan } from './visitorPlanStorage'
 
 export function MealPlanProvider({ children }: { children: ReactNode }) {
+  const [initial] = useState(readVisitorPlan)
   const [suggestions, setSuggestions] = useState<MealSuggestionsResponse | null>(null)
-  const [selectedRecipe, setSelectedRecipe] = useState<MealRecipe | null>(null)
-  const [servings, setServings] = useState<number | null>(null)
-  const [groceries, setGroceries] = useState<import('./groceries').GroceryItem[]>([])
-  return <MealPlanContext.Provider value={{ suggestions, setSuggestions, selectedRecipe, setSelectedRecipe, servings, setServings, groceries, setGroceries }}>{children}</MealPlanContext.Provider>
+  const [plan, setPlan] = useState<VisitorPlan>(initial.plan)
+  const planRef = useRef(plan)
+  const [storageNotice, setStorageNotice] = useState(initial.notice)
+  const [clearRevision, setClearRevision] = useState(0)
+  const requestGenerationRef = useRef(0)
+
+  const updatePlan = <K extends keyof VisitorPlan>(key: K, value: SetStateAction<VisitorPlan[K]>) => {
+    const previous = planRef.current
+    const nextValue = typeof value === 'function'
+      ? (value as (current: VisitorPlan[K]) => VisitorPlan[K])(previous[key])
+      : value
+    const next = { ...previous, [key]: nextValue }
+    planRef.current = next
+    setPlan(next)
+    if (!writeVisitorPlan(next)) setStorageNotice('unavailable')
+    else setStorageNotice((current) => current === 'unavailable' ? null : current)
+  }
+  const setSelectedRecipe: Dispatch<SetStateAction<MealRecipe | null>> = (value) => updatePlan('selectedRecipe', value)
+  const setServings: Dispatch<SetStateAction<number | null>> = (value) => updatePlan('servings', value)
+  const setGroceries: Dispatch<SetStateAction<GroceryItem[]>> = (value) => updatePlan('groceries', value)
+  const setPreferences: Dispatch<SetStateAction<MealPreferences | null>> = (value) => updatePlan('preferences', value)
+
+  const beginRequest = () => requestGenerationRef.current
+  const isCurrentRequest = (generation: number) => requestGenerationRef.current === generation
+  const clearData = () => {
+    requestGenerationRef.current += 1
+    const cleared = clearStoredVisitorPlan()
+    planRef.current = emptyVisitorPlan
+    setPlan(emptyVisitorPlan)
+    setStorageNotice(cleared ? null : 'unavailable')
+    setSuggestions(null)
+    setClearRevision((revision) => revision + 1)
+  }
+
+  return <MealPlanContext.Provider value={{
+    suggestions, setSuggestions, selectedRecipe: plan.selectedRecipe, setSelectedRecipe,
+    servings: plan.servings, setServings, groceries: plan.groceries, setGroceries,
+    preferences: plan.preferences, setPreferences, storageNotice, clearRevision, clearData,
+    beginRequest, isCurrentRequest,
+  }}>{children}</MealPlanContext.Provider>
 }

@@ -1,8 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 import { fetchOptions } from '../api/options'
 import PreferencesForm from './PreferencesForm'
+import { useMealPlan } from '../useMealPlan'
 
 export default function PreferencesPage() {
+  const { clearRevision } = useMealPlan()
   const options = useQuery({
     queryKey: ['options'],
     queryFn: ({ signal }) => fetchOptions(signal),
@@ -34,5 +36,5 @@ export default function PreferencesPage() {
     )
   }
 
-  return <PreferencesForm options={options.data} />
+  return <PreferencesForm key={clearRevision} options={options.data} />
 }

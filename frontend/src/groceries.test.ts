@@ -21,10 +21,10 @@ describe('buildGroceryItems', () => {
 
   it('scales for servings and keeps statuses for matching entries', () => {
     const prior = buildGroceryItems(ingredients, 2, 2)
-    prior[0].status = 'purchased'
+    prior[0].status = 'have-it'
     const result = buildGroceryItems(ingredients, 4, 2, prior)
     expect(result[0].quantity).toBe(2000)
-    expect(result[0].status).toBe('purchased')
+    expect(result[0].status).toBe('have-it')
     expect(result[1].quantity).toBe(1000)
   })
 })

@@ -9,6 +9,7 @@ export default function RecipeDetailsPage() {
   const { suggestions, selectedRecipe, setSelectedRecipe, servings, setServings, groceries, setGroceries } = useMealPlan()
   const navigate = useNavigate()
   const recipe = suggestions?.recipes.find((item) => item.code === recipeCode)
+    ?? (selectedRecipe?.code === recipeCode ? selectedRecipe : undefined)
   const [servingsByRecipe, setServingsByRecipe] = useState<Record<string, string>>({})
   const [showReplaceDialog, setShowReplaceDialog] = useState(false)
 
@@ -59,7 +60,7 @@ export default function RecipeDetailsPage() {
     {showReplaceDialog && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowReplaceDialog(false) }}>
       <section role="dialog" aria-modal="true" aria-labelledby="replace-checklist-title" aria-describedby="replace-checklist-description" className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
         <h3 id="replace-checklist-title" className="text-xl font-semibold text-slate-950">Replace grocery checklist?</h3>
-        <p id="replace-checklist-description" className="mt-3 leading-relaxed text-slate-600">Your current checklist has items marked owned or purchased. Replacing it will clear that progress.</p>
+        <p id="replace-checklist-description" className="mt-3 leading-relaxed text-slate-600">Your current checklist has items marked as already handled. Replacing it will clear that progress.</p>
         <div className="mt-6 flex justify-end gap-3">
           <button type="button" autoFocus onClick={() => setShowReplaceDialog(false)} className="rounded-lg border border-slate-300 px-4 py-2 font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
           <button type="button" onClick={() => createChecklist(true)} className="rounded-lg bg-emerald-800 px-4 py-2 font-semibold text-white hover:bg-emerald-900">Replace checklist</button>
