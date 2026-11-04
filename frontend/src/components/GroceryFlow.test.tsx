@@ -1,8 +1,9 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Link, MemoryRouter, Route, Routes } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { MealPlanContext } from '../MealPlanContext'
 import type { MealPlanContextValue } from '../MealPlanContext'
 import type { MealSuggestionsResponse } from '../api/mealSuggestions'
@@ -26,11 +27,15 @@ function Harness() {
   const [selectedRecipe, setSelectedRecipe] = useState<MealPlanContextValue['selectedRecipe']>(null)
   const [servings, setServings] = useState<number | null>(null)
   const [groceries, setGroceries] = useState<GroceryItem[]>([])
-  const value: MealPlanContextValue = { suggestions, setSuggestions: () => undefined, selectedRecipe, setSelectedRecipe, servings, setServings, groceries, setGroceries, preferences: null, setPreferences: () => undefined, storageNotice: null, clearRevision: 0, clearData: () => undefined, beginRequest: () => 0, isCurrentRequest: () => true }
-  return <MealPlanContext.Provider value={value}><MemoryRouter initialEntries={['/recipes/soup']}><Link to="/recipes/stew">Switch recipe</Link><Routes>
+  const setSelectedProduct: MealPlanContextValue['setSelectedProduct'] = (key, product) => setGroceries((items) => items.map((item) => item.key === key ? { ...item, ...(product ? { selectedProduct: product } : { selectedProduct: undefined }) } : item))
+  const value: MealPlanContextValue = { suggestions, setSuggestions: () => undefined, selectedRecipe, setSelectedRecipe, servings, setServings, groceries, setGroceries, setSelectedProduct, preferences: null, setPreferences: () => undefined, storageNotice: null, clearRevision: 0, clearData: () => undefined, beginRequest: () => 0, isCurrentRequest: () => true }
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  return <QueryClientProvider client={queryClient}><MealPlanContext.Provider value={value}><MemoryRouter initialEntries={['/recipes/soup']}><Link to="/recipes/stew">Switch recipe</Link><Routes>
     <Route path="/recipes/:recipeCode" element={<RecipeDetailsPage />} /><Route path="/groceries" element={<GroceriesPage />} />
-  </Routes></MemoryRouter></MealPlanContext.Provider>
+  </Routes></MemoryRouter></MealPlanContext.Provider></QueryClientProvider>
 }
+
+afterEach(() => vi.unstubAllGlobals())
 
 describe('grocery checklist flow', () => {
   it('creates a checklist, recalculates servings, and toggles the Have it status', async () => {
@@ -65,5 +70,20 @@ describe('grocery checklist flow', () => {
     await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Replace checklist' }))
     expect(screen.getByText(/Bean stew/)).toBeInTheDocument()
     expect(screen.getByText('200 g Beans, Dried')).toBeInTheDocument()
+  })
+
+  it('shows curated retailer matches, pack counts, manual-check notices, and saves a product choice', async () => {
+    const user = userEvent.setup()
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input)
+      if (url === '/api/v1/options') return new Response(JSON.stringify({ cuisines: [], mealTypes: [], diets: [], servings: { min: 1, max: 8 }, maxCookingTimeMinutes: [], ingredients: [], retailers: [{ code: 'tesco', name: 'Tesco' }], generationMode: 'sample', defaults: { cuisine: 'any', mealType: 'dinner', servings: 2, maxCookingTimeMinutes: 30, diet: 'none', excludedIngredientCodes: [], retailerCode: null } }), { status: 200 })
+      return new Response(JSON.stringify({ items: [{ key: 'potato\u0000Fresh\u0000mass', ingredientCode: 'potato', products: [{ retailerCode: 'tesco', retailerName: 'Tesco', name: 'Potato bag', productUrl: 'https://www.tesco.ie/product', packLabel: '1 kg', packsNeeded: 1, manualCheckRequired: false, verifiedOn: '2026-10-22' }] }] }), { status: 200 })
+    }))
+    render(<Harness />)
+    await user.click(screen.getByRole('button', { name: 'Create grocery checklist' }))
+    expect(await screen.findByText('Tesco: Potato bag')).toBeInTheDocument()
+    expect(screen.getByText('1 kg · 1 pack needed')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Choose product' }))
+    expect(screen.getByRole('button', { name: 'Selected ✓' })).toHaveAttribute('aria-pressed', 'true')
   })
 })

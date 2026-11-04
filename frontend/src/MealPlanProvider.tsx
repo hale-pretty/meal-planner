@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import type { Dispatch, ReactNode, SetStateAction } from 'react'
 import { MealPlanContext } from './MealPlanContext'
 import type { MealRecipe, MealSuggestionsResponse, MealPreferences } from './api/mealSuggestions'
-import type { GroceryItem } from './groceries'
+import type { GroceryItem, SelectedProduct } from './groceries'
 import { clearStoredVisitorPlan, emptyVisitorPlan, readVisitorPlan, writeVisitorPlan } from './visitorPlanStorage'
 import type { VisitorPlan } from './visitorPlanStorage'
 
@@ -29,6 +29,11 @@ export function MealPlanProvider({ children }: { children: ReactNode }) {
   const setSelectedRecipe: Dispatch<SetStateAction<MealRecipe | null>> = (value) => updatePlan('selectedRecipe', value)
   const setServings: Dispatch<SetStateAction<number | null>> = (value) => updatePlan('servings', value)
   const setGroceries: Dispatch<SetStateAction<GroceryItem[]>> = (value) => updatePlan('groceries', value)
+  const setSelectedProduct = (key: string, product: SelectedProduct | null) => setGroceries((items) => items.map((item) => {
+    if (item.key !== key) return item
+    const { selectedProduct: _selectedProduct, ...rest } = item
+    return product ? { ...rest, selectedProduct: product } : rest
+  }))
   const setPreferences: Dispatch<SetStateAction<MealPreferences | null>> = (value) => updatePlan('preferences', value)
 
   const beginRequest = () => requestGenerationRef.current
@@ -45,7 +50,7 @@ export function MealPlanProvider({ children }: { children: ReactNode }) {
 
   return <MealPlanContext.Provider value={{
     suggestions, setSuggestions, selectedRecipe: plan.selectedRecipe, setSelectedRecipe,
-    servings: plan.servings, setServings, groceries: plan.groceries, setGroceries,
+    servings: plan.servings, setServings, groceries: plan.groceries, setGroceries, setSelectedProduct,
     preferences: plan.preferences, setPreferences, storageNotice, clearRevision, clearData,
     beginRequest, isCurrentRequest,
   }}>{children}</MealPlanContext.Provider>

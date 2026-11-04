@@ -72,7 +72,7 @@ class CatalogOwnershipUpgradeTest {
 
     private static String fingerprint(JdbcTemplate database) {
         StringBuilder result = new StringBuilder();
-        for (String table : new String[] {"ingredient", "ingredient_alias", "retailer", "product", "ingredient_product_mapping", "flyway_schema_history"}) {
+        for (String table : new String[] {"ingredient", "ingredient_alias", "retailer", "product", "flyway_schema_history"}) {
             // Identifiers are fixed test constants, never user-supplied input.
             result.append(database.queryForObject("SELECT COALESCE(jsonb_agg(to_jsonb(t) ORDER BY to_jsonb(t)::text)::text, '[]') FROM public."
                     + table + " t", String.class));

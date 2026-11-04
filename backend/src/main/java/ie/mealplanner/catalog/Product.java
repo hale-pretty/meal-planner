@@ -15,6 +15,10 @@ import java.time.LocalDate;
 @Table(name = "product")
 public class Product extends CatalogEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "ingredient_id", nullable = false)
+    private Ingredient ingredient;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "retailer_id", nullable = false)
     private Retailer retailer;
 
@@ -37,10 +41,15 @@ public class Product extends CatalogEntity {
     @Column(name = "verified_on", nullable = false)
     private LocalDate verifiedOn;
 
+    @Column(name = "ingredient_reviewed_on", nullable = false)
+    private LocalDate ingredientReviewedOn;
+
     protected Product() {
     }
 
-    public Product(Retailer retailer, String name, String productUrl, String packLabel, BigDecimal packQuantity, PackUnit packUnit, LocalDate verifiedOn) {
+    public Product(Ingredient ingredient, Retailer retailer, String name, String productUrl, String packLabel,
+            BigDecimal packQuantity, PackUnit packUnit, LocalDate verifiedOn, LocalDate ingredientReviewedOn) {
+        this.ingredient = ingredient;
         this.retailer = retailer;
         this.name = name;
         this.productUrl = productUrl;
@@ -48,6 +57,11 @@ public class Product extends CatalogEntity {
         this.packQuantity = packQuantity;
         this.packUnit = packUnit;
         this.verifiedOn = verifiedOn;
+        this.ingredientReviewedOn = ingredientReviewedOn;
+    }
+
+    public Ingredient getIngredient() {
+        return ingredient;
     }
 
     public Retailer getRetailer() {
@@ -76,5 +90,9 @@ public class Product extends CatalogEntity {
 
     public LocalDate getVerifiedOn() {
         return verifiedOn;
+    }
+
+    public LocalDate getIngredientReviewedOn() {
+        return ingredientReviewedOn;
     }
 }

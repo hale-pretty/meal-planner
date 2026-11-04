@@ -88,7 +88,7 @@ Weekly planning, accounts, shared lists, pantry inventory, nutrition targets, li
 
 ### Catalog Maintenance Flow
 
-The developer verifies product pages, records ingredient mappings and pack details, and updates the catalog through version-controlled seed data. An administration interface is outside the MVP.
+The developer verifies product pages, associates each product with one canonical ingredient identity, records pack details, and updates the catalog through version-controlled seed data. Ingredient codes describe distinct, non-interchangeable identities; aliases are alternative names for the same identity. An administration interface is outside the MVP.
 
 ## 3. Technology and Architecture
 
@@ -112,7 +112,7 @@ Use one repository with `frontend/`, `backend/`, and `docs/`. Develop locally fi
 
 ### Data Ownership
 
-- **PostgreSQL:** ingredients, aliases, retailers, products, ingredient-product mappings, and sample recipes tagged by cuisine.
+- **PostgreSQL:** ingredients, aliases, retailers, products associated with canonical ingredient identities, and sample recipes tagged by cuisine.
 - **Browser storage:** preferences, selected recipe, chosen products, and checklist progress.
 - **Server memory:** generated responses during request processing; no permanent visitor profiles or recipe history.
 

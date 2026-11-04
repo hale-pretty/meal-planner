@@ -8,10 +8,9 @@ import org.springframework.lang.Nullable;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
     @Query("""
-            select p from IngredientProductMapping m
-            join m.product p
+            select p from Product p
             join fetch p.retailer r
-            where m.ingredient.code = :ingredientCode
+            where p.ingredient.code = :ingredientCode
               and (:retailerCode is null or r.code = :retailerCode)
             order by r.code, p.id
             """)

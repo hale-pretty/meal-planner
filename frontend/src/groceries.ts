@@ -1,7 +1,8 @@
 import type { MealIngredient } from './api/mealSuggestions'
 
 export type GroceryStatus = 'needed' | 'have-it'
-export type GroceryItem = MealIngredient & { status: GroceryStatus; key: string }
+export type SelectedProduct = { retailerCode: string; productUrl: string }
+export type GroceryItem = MealIngredient & { status: GroceryStatus; key: string; selectedProduct?: SelectedProduct }
 
 function unitInfo(unit: string): { dimension: string; unit: string; factor: number } {
   switch (unit.trim().toUpperCase()) {
@@ -26,7 +27,7 @@ export function buildGroceryItems(ingredients: MealIngredient[], servings: numbe
     if (index === undefined) {
       indexes.set(identity, result.length)
       const old = previous.find((item) => item.key === key)
-      result.push({ ...ingredient, quantity: scaled, unit: info.unit, key, status: old?.status ?? 'needed' })
+      result.push({ ...ingredient, quantity: scaled, unit: info.unit, key, status: old?.status ?? 'needed', ...(old?.selectedProduct ? { selectedProduct: old.selectedProduct } : {}) })
     } else {
       result[index].quantity = Number((result[index].quantity + scaled).toFixed(3))
     }

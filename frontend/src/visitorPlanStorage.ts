@@ -3,7 +3,7 @@ import type { MealPreferences } from './api/mealSuggestions'
 import type { GroceryItem, GroceryStatus } from './groceries'
 
 export const VISITOR_PLAN_STORAGE_KEY = 'meal-planner.visitor-plan'
-export const VISITOR_PLAN_VERSION = 2
+export const VISITOR_PLAN_VERSION = 3
 
 export type VisitorPlan = {
   preferences: MealPreferences | null
@@ -56,7 +56,10 @@ function isGroceries(value: unknown, acceptsStatus: (value: unknown) => boolean)
   return Array.isArray(value) && value.every((item) => isRecord(item)
     && typeof item.code === 'string' && typeof item.name === 'string' && typeof item.form === 'string'
     && typeof item.quantity === 'number' && Number.isFinite(item.quantity) && item.quantity >= 0
-    && typeof item.unit === 'string' && typeof item.key === 'string' && acceptsStatus(item.status))
+    && typeof item.unit === 'string' && typeof item.key === 'string' && acceptsStatus(item.status)
+    && (item.selectedProduct === undefined || (isRecord(item.selectedProduct)
+      && typeof item.selectedProduct.retailerCode === 'string'
+      && typeof item.selectedProduct.productUrl === 'string' && item.selectedProduct.productUrl.startsWith('https://'))))
 }
 
 function isStoredVisitorPlan(value: unknown, acceptsStatus: (value: unknown) => boolean): value is StoredVisitorPlan {
@@ -71,9 +74,11 @@ export function isVisitorPlan(value: unknown): value is VisitorPlan {
   return isStoredVisitorPlan(value, isStatus)
 }
 
-function migrateVersionOnePlan(value: unknown): VisitorPlan | null {
-  const isOldStatus = (status: unknown) => status === 'needed' || status === 'owned' || status === 'purchased'
-  if (!isStoredVisitorPlan(value, isOldStatus)) return null
+function migrateOlderPlan(value: unknown, version: number): VisitorPlan | null {
+  const acceptsStatus = version === 1
+    ? (status: unknown) => status === 'needed' || status === 'owned' || status === 'purchased'
+    : isStatus
+  if (!isStoredVisitorPlan(value, acceptsStatus)) return null
   const migrated = {
     ...value,
     groceries: value.groceries.map((item) => ({ ...item, status: item.status === 'needed' ? 'needed' as const : 'have-it' as const })),
@@ -91,8 +96,8 @@ export function readVisitorPlan(): StorageReadResult {
   if (serialized === null) return { plan: emptyVisitorPlan, notice: null }
   let parsed: unknown
   try { parsed = JSON.parse(serialized) } catch { parsed = null }
-  if (isRecord(parsed) && parsed.version === 1) {
-    const migratedPlan = migrateVersionOnePlan(parsed.plan)
+  if (isRecord(parsed) && (parsed.version === 1 || parsed.version === 2)) {
+    const migratedPlan = migrateOlderPlan(parsed.plan, parsed.version)
     if (migratedPlan) {
       const saved = writeVisitorPlan(migratedPlan)
       return { plan: migratedPlan, notice: saved ? null : 'unavailable' }

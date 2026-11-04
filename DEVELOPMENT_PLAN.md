@@ -43,7 +43,8 @@ Secret-bearing third-party calls remain backend-only. Validate future API inputs
 | T05 | Ready for review | Preferences form uses the T04 options API; frontend tests, build, and lint passed; uncommitted |
 | T06–T08 | Committed | Sample suggestions, recipe details, and grocery checklist are implemented |
 | T09 | Ready for review | Versioned browser storage restores visitor preferences and checklist progress; frontend checks passed |
-| T10–T16 | Planned | Implementation has not begun |
+| T10 | In progress | Product matching implemented; fresh-database migrations now store each product's canonical ingredient directly; checks not rerun after the migration-history change |
+| T11–T17 | Planned | Implementation has not begun |
 
 T00–T04 are committed; T04 is `fcbc2ba`. T05 is implemented and awaiting review. Each subsequent task still requires its own plan, implementation, tests, and review.
 
@@ -117,7 +118,7 @@ See the [frontend guide](frontend/README.md) for installed dependency versions, 
 | Responsive browser inspection | Passed at 375px: no horizontal overflow, retry focusable, no browser runtime errors observed |
 | User visual and keyboard review | Localhost steps documented for review; screenshot comparisons are not required |
 
-These checks ran on 22 October 2026 with approved execution outside the read-only sandbox. The default shell lacked Node and selected Java 17; temporary Node tooling and an existing JDK 21 enabled verification. No dependency-download blocker remains for this verification run. The full backend `clean build` was not rerun. Browser checks used temporary tooling outside the repository; no screenshot testing suite was added. Production API hosting remains T16. T02 was subsequently committed as `06df3f1` (`set up frontend`). The user separately authorized T03 after agreeing its scope.
+These checks ran on 22 October 2026 with approved execution outside the read-only sandbox. The default shell lacked Node and selected Java 17; temporary Node tooling and an existing JDK 21 enabled verification. No dependency-download blocker remains for this verification run. The full backend `clean build` was not rerun. Browser checks used temporary tooling outside the repository; no screenshot testing suite was added. Production API hosting remains T17. T02 was subsequently committed as `06df3f1` (`set up frontend`). The user separately authorized T03 after agreeing its scope.
 
 ### T03 — Introduce PostgreSQL and catalog persistence
 
@@ -131,7 +132,7 @@ These checks ran on 22 October 2026 with approved execution outside the read-onl
 
 Implemented database-only Compose with PostgreSQL 17.11, a named volume and localhost-only port, Flyway schema/seed migrations, five catalog models plus their repositories, and bounded database-aware health. The existing success contract remains HTTP 200 with `{"status":"UP"}`; a database outage now returns HTTP 503 with `{"status":"DOWN"}`. Hibernate validates the Flyway-managed schema; Open Session in View is disabled. Product lookup uses bound ingredient/retailer parameters and does not expose entities through HTTP.
 
-The agreed seed contains **20 ingredients, 10 aliases, 2 retailers, 12 real products, and 12 reviewed mappings**. Six ingredient types have a verified product at each retailer; fourteen identities remain unmapped. [Catalog sources and review decisions](backend/CATALOG.md) document retailer pages, dated verification, tomato juice quantities, and unknown fixed quantities for loose onions. Shared ingredients do not add French or Italian cuisine choices. The larger 40-ingredient/60-product target remains T14.
+The agreed seed contains **20 ingredients, 10 aliases, 2 retailers, 12 real products, and 12 reviewed mappings**. Six ingredient types have a verified product at each retailer; fourteen identities remain unmapped. [Catalog sources and review decisions](backend/CATALOG.md) document retailer pages, dated verification, tomato juice quantities, and unknown fixed quantities for loose onions. Shared ingredients do not add French or Italian cuisine choices. The larger 40-ingredient/60-product target remains T15.
 
 Passwords have no committed defaults. Compose requires private configuration; the backend guide generates secrets directly into an ignored `.env` without printing them. The original implementation separated a read-only account and a migration owner; on 24 October the user requested the simpler single non-superuser backend account described below. Test credentials remain generated at runtime. No personal `.env` was created during verification.
 
@@ -262,12 +263,30 @@ Verification: frontend build, all **34 tests**, lint, and `git diff --check` pas
 ### T10 — Match ingredients to retailer products
 
 - **Depends on:** T03, T08–T09.
-- **Objective and changes:** implement `POST /api/v1/product-matches` and its UI. Add retailer filtering, product alternatives, compatible pack calculations, saved product choices, verification dates, and real external product links from the small verified catalog.
-- **Acceptance checks:** exact ingredient forms match reviewed mappings; pack counts round upward only for compatible quantities; unknown yields request manual checking; unmatched ingredients remain visible; links and retailer filters work. Verify units in isolation and matching against PostgreSQL.
+- **Objective and changes:** implement `POST /api/v1/product-matches` and its UI. Add retailer filtering, product alternatives, compatible pack calculations, saved product choices, verification dates, and real external product links from the small verified catalog. A product belongs to one distinct canonical ingredient; aliases resolve to that identity.
+- **Acceptance checks:** exact ingredient forms match reviewed product associations; pack counts round upward only for compatible quantities; unknown yields request manual checking; unmatched ingredients remain visible; links and retailer filters work. Verify units in isolation and matching against PostgreSQL.
 - **Learn:** domain identity, matching rules, database queries, and external-data limitations.
 - **Suggested commit:** `Add curated retailer product matching`.
 
-### T11 — Export the grocery checklist
+#### T10 Implementation and Verification — 3 November 2026
+
+Added `POST /api/v1/product-matches`, which accepts checklist entries and an optional retailer code, validates catalog identities, and returns only reviewed ingredient-to-product associations. Compatible quantities are converted to catalog units (g, ml, each) and pack counts round upward. Products with unknown pack sizes or incompatible dimensions remain visible with a manual-check notice; unmatched ingredients return an empty product list and stay on the checklist. Invalid ingredient or retailer codes receive a safe 400 response.
+
+The groceries page now filters by retailer, presents product alternatives with external links and verification dates, displays calculated pack counts or manual-check guidance, and lets the visitor select a product. Selections are saved on their checklist items in browser storage. The storage version advanced from 2 to 3; version 1 and 2 visitor plans migrate while retaining their checklist data and statuses.
+
+The catalog now defines ingredient codes as distinct, non-interchangeable identities. Each product has a foreign key to one canonical ingredient, while any number of retailer products can point to the same ingredient. V1 and V2 now express that relationship directly, and the separate mapping table is removed from the fresh-database migration history. Product verification and ingredient suitability review dates remain separate fields.
+
+Before the schema simplification below, `./gradlew test` passed with **52 tests, 0 failures, 0 errors, 0 skipped**, including product matching against PostgreSQL and unit calculation cases. `npm test` passed with **36 tests**; `npm run build` and `npm run lint` passed. The frontend checks remain applicable to the later database-only refactor. The backend checks need to be rerun against the direct product-to-ingredient schema before T10 is ready for review. External retailer availability and the current state of links are not checked live by the application; verification dates describe the reviewed catalog data.
+
+### T11 — Discover grocery-app cart integration options
+
+- **Depends on:** T10.
+- **Objective and changes:** investigate feasible, user-authorized ways for this MVP to stage matched grocery products in a retailer cart. Review official retailer documentation and terms for supported APIs or integrations, and assess a user-controlled browser extension or browser automation only where permitted. Document which retailers and flows are feasible, required permissions, product/pack-size limitations, reliability risks, and a recommended implementation path. This is discovery only; do not automate account access, add products to carts, or place orders in this task.
+- **Acceptance checks:** record dated sources and findings for each retailer; distinguish supported interfaces from unsupported or undocumented techniques; compare the viable options and their user-confirmation steps; make a clear go/no-go recommendation and define the next implementation task if a permitted path exists.
+- **Learn:** integration discovery, browser permissions, retailer constraints, and designing user-controlled automation.
+- **Suggested commit:** `Document grocery cart integration options`.
+
+### T12 — Export the grocery checklist
 
 - **Depends on:** T10.
 - **Objective and changes:** add plain-text copying, recovery when clipboard access is denied, and a readable print layout.
@@ -275,21 +294,21 @@ Verification: frontend build, all **34 tests**, lint, and `git diff --check` pas
 - **Learn:** browser APIs, graceful failure, and manual verification of browser-specific behavior.
 - **Suggested commit:** `Add grocery list copy and print actions`.
 
-**Phase exit:** the complete shopping flow works with a representative verified catalog: preferences → sample recipe → scaled checklist → product links → export. The final catalog-size target remains tracked in T14.
+**Phase exit:** the complete shopping flow works with a representative verified catalog: preferences → sample recipe → scaled checklist → product links → export. The final catalog-size target remains tracked in T15.
 
 ## Phase 4 — Add Live AI Safely
 
-### T12 — Add the live suggestion adapter
+### T13 — Add the live suggestion adapter
 
 - **Depends on:** T06, T10.
-- **Objective and changes:** implement a backend-only live provider using environment configuration, structured output, and the existing recipe contract. Validate generated content against supported ingredients and preferences. Keep the live path disabled by default and outside the normal visitor flow until T13 is complete.
+- **Objective and changes:** implement a backend-only live provider using environment configuration, structured output, and the existing recipe contract. Validate generated content against supported ingredients and preferences. Keep the live path disabled by default and outside the normal visitor flow until T14 is complete.
 - **Acceptance checks:** mocked provider tests cover valid, malformed, incomplete, refused, and incompatible responses; cuisine and exclusions reach the provider; credentials and provider internals do not enter frontend responses. The sample experience still works without a key.
 - **Learn:** external-service adapters, structured output, mocking, and validation beyond JSON structure.
 - **Suggested commit:** `Add structured live meal suggestion adapter`.
 
-### T13 — Complete guarded live generation and recovery
+### T14 — Complete guarded live generation and recovery
 
-- **Depends on:** T12.
+- **Depends on:** T13.
 - **Objective and changes:** expose configured live mode through the existing UI, enforce configurable anonymous usage limits, apply the 30-second generation timeout, and allow at most one repair attempt for invalid output. Provide an explicit sample action after failure and request/status/error-category logging without preference payloads.
 - **Acceptance checks:** limits apply before provider calls; timeout and repair are bounded; errors preserve preferences and never silently substitute samples. Test with mocks and a controllable clock where needed. When credentials are available, run a separately identified live smoke test and review meal quality.
 - **Learn:** reliability, anonymous resource limits, observability, and the distinction between deterministic tests and model evaluation.
@@ -299,25 +318,25 @@ Verification: frontend build, all **34 tests**, lint, and `git diff --check` pas
 
 ## Phase 5 — Prepare the Portfolio Demo
 
-### T14 — Expand and verify catalog coverage
+### T15 — Expand and verify catalog coverage
 
 - **Depends on:** T10.
 - **Objective and changes:** expand toward approximately 40 ingredients and 60 verified products across two Irish retailers, targeting Tesco Ireland and Dunnes Stores subject to usable product pages. Cover useful ingredients across all three cuisines rather than filling the catalog with redundant alternatives. Add developer maintenance instructions and catalog checks.
-- **Acceptance checks:** real URLs, pack labels, verification dates, mappings, aliases, and sample references pass review; no fabricated products or unverified placeholder links appear in visitor results; applied migrations remain immutable. Product information makes no live stock or price claims.
+- **Acceptance checks:** real URLs, pack labels, verification dates, ingredient associations, aliases, and sample references pass review; no fabricated products or unverified placeholder links appear in visitor results; applied migrations remain immutable. Product information makes no live stock or price claims.
 - **Learn:** data quality, provenance, coverage, and safe catalog migrations.
 - **Suggested commit:** `Expand verified Irish retailer catalog`.
 
-### T15 — Review accessibility and complete visitor journeys
+### T16 — Review accessibility and complete visitor journeys
 
-- **Depends on:** T11, T13–T14.
+- **Depends on:** T12, T14–T15.
 - **Objective and changes:** refine responsive layouts, keyboard interaction, focus, labels, empty/error states, and recipe dietary notices. Add Playwright journeys for sample mode, restoration, clear-data behavior, retailer matching, and mocked live failures.
 - **Acceptance checks:** critical desktop and mobile journeys pass; manual keyboard and print checks are recorded; changing cuisine or restrictions never silently presents incompatible replacement results as current. Review generated examples for culinary suitability separately from structural validation.
 - **Learn:** browser tests, accessibility review, and complete behavior-based acceptance testing.
 - **Suggested commit:** `Verify responsive and accessible meal planning journeys`.
 
-### T16 — Package and automate verification
+### T17 — Package and automate verification
 
-- **Depends on:** T15.
+- **Depends on:** T16.
 - **Objective and changes:** add frontend/backend container builds, a full-stack Compose setup behind one origin, CI checks, and a setup/run/test guide. Keep database-only development available. Document actual environment requirements and provider configuration.
 - **Acceptance checks:** a fresh environment can build and run sample mode from documented commands; CI runs frontend, backend, database, and browser checks; skipped checks are visible; secrets remain outside source and frontend assets. Hosting and publishing require a separate task.
 - **Learn:** reproducible builds, continuous integration, container networking, and release readiness.
@@ -329,18 +348,18 @@ Verification: frontend build, all **34 tests**, lint, and `git diff --check` pas
 
 | Requirement group | Owning tasks |
 | --- | --- |
-| Selected frontend/backend/database stack and local setup | T01–T04, T16 |
+| Selected frontend/backend/database stack and local setup | T01–T04, T17 |
 | Cuisine and other preferences | T04–T06 |
 | Sample mode and compatible meal suggestions | T06 |
 | Recipe details and serving scaling | T07 |
 | Checklist aggregation and handled-item state | T08 |
 | Browser persistence, clear data, and storage failure | T09–T10 |
 | Retailer filtering, product alternatives, exact forms, safe pack counts, unmatched items | T10 |
-| Copy and print | T11 |
-| Structured AI output, credentials, and business validation | T12 |
-| Timeout, request limits, repair, explicit recovery, and safe logs | T13 |
-| Catalog size, two retailers, aliases, verification, and maintenance | T03, T14 |
-| Accessibility, mobile usability, dietary notices, and full journeys | T05, T15 |
-| Automated checks, reproducible startup, and handoff documentation | Every implementation task; final integration in T16 |
+| Copy and print | T12 |
+| Structured AI output, credentials, and business validation | T13 |
+| Timeout, request limits, repair, explicit recovery, and safe logs | T14 |
+| Catalog size, two retailers, aliases, verification, and maintenance | T03, T15 |
+| Accessibility, mobile usability, dietary notices, and full journeys | T05, T16 |
+| Automated checks, reproducible startup, and handoff documentation | Every implementation task; final integration in T17 |
 
 Tests are part of each feature, not deferred to the final phase. Before starting any task, inspect the actual repository and agree on its detailed interfaces and checks; this roadmap does not authorize implementing every future task at once.

@@ -1,6 +1,7 @@
 package ie.mealplanner.api;
 
 import ie.mealplanner.preferences.InvalidPreferencesException;
+import ie.mealplanner.productmatches.InvalidProductMatchesException;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.dao.DataAccessException;
@@ -17,6 +18,11 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(InvalidPreferencesException.class)
     ResponseEntity<Object> invalidPreferences(InvalidPreferencesException exception) {
         return response(400, "INVALID_PREFERENCES", "Check your preferences", exception.fieldErrors());
+    }
+
+    @ExceptionHandler(InvalidProductMatchesException.class)
+    ResponseEntity<Object> invalidProductMatches(InvalidProductMatchesException exception) {
+        return response(400, "INVALID_PRODUCT_MATCH_REQUEST", "Check the product matching request", exception.fieldErrors());
     }
 
     @ExceptionHandler({DataAccessException.class, org.springframework.transaction.CannotCreateTransactionException.class})
@@ -36,13 +42,20 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         var fields = exception.getBindingResult().getFieldErrors().stream()
                 .map(error -> new FieldError(error.getField(), "Check this field"))
                 .distinct().sorted(java.util.Comparator.comparing(FieldError::field)).toList();
-        return response(400, "INVALID_PREFERENCES", "Check your preferences", fields);
+        boolean productMatchRequest = request.getDescription(false).contains("/api/v1/product-matches");
+        return response(400,
+                productMatchRequest ? "INVALID_PRODUCT_MATCH_REQUEST" : "INVALID_PREFERENCES",
+                productMatchRequest ? "Check the product matching request" : "Check your preferences",
+                fields);
     }
 
     @Override
     protected ResponseEntity<Object> handleExceptionInternal(Exception exception, Object body,
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        String code = status.value() == 400 ? "INVALID_PREFERENCES" : "REQUEST_ERROR";
+        boolean productMatchRequest = request.getDescription(false).contains("/api/v1/product-matches");
+        String code = status.value() == 400
+                ? (productMatchRequest ? "INVALID_PRODUCT_MATCH_REQUEST" : "INVALID_PREFERENCES")
+                : "REQUEST_ERROR";
         // Never serialize framework ProblemDetails, binding values, or exception messages.
         return new ResponseEntity<>(new ErrorResponse(code, "Check the request", UUID.randomUUID(), List.of()), headers, status);
     }

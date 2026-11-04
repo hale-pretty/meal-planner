@@ -18,12 +18,14 @@ function Probe() {
     <output aria-label="saved preferences">{plan.preferences?.cuisine ?? 'defaults'}</output>
     <output aria-label="selected recipe">{plan.selectedRecipe?.name ?? 'none'}</output>
     <output aria-label="checklist status">{plan.groceries[0]?.status ?? 'empty'}</output>
+    <output aria-label="selected product">{plan.groceries[0]?.selectedProduct?.productUrl ?? 'none'}</output>
     {plan.storageNotice && <p role="status">storage unavailable</p>}
     <button onClick={() => {
       plan.setPreferences(preferences)
       plan.setSelectedRecipe(recipe)
       plan.setServings(4)
       plan.setGroceries([{ ...recipe.ingredients[0], quantity: 2000, unit: 'g', key: 'potato\u0000Fresh\u0000mass', status: 'have-it' }])
+      plan.setSelectedProduct('potato\u0000Fresh\u0000mass', { retailerCode: 'tesco', productUrl: 'https://www.tesco.ie/potatoes' })
     }}>Save sample plan</button>
     <button onClick={plan.clearData}>Clear my data</button>
   </div>
@@ -40,6 +42,7 @@ describe('MealPlanProvider persistence', () => {
     expect(screen.getByLabelText('saved preferences')).toHaveTextContent('irish')
     expect(screen.getByLabelText('selected recipe')).toHaveTextContent('Soup')
     expect(screen.getByLabelText('checklist status')).toHaveTextContent('have-it')
+    expect(screen.getByLabelText('selected product')).toHaveTextContent('https://www.tesco.ie/potatoes')
     expect(JSON.parse(window.localStorage.getItem(VISITOR_PLAN_STORAGE_KEY) ?? '{}').plan.servings).toBe(4)
   })
 

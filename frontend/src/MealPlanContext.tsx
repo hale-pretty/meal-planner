@@ -2,7 +2,7 @@ import { createContext } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
 import type { MealSuggestionsResponse } from './api/mealSuggestions'
 import type { MealRecipe } from './api/mealSuggestions'
-import type { GroceryItem } from './groceries'
+import type { GroceryItem, SelectedProduct } from './groceries'
 import type { MealPreferences } from './api/mealSuggestions'
 
 export type MealPlanContextValue = {
@@ -14,6 +14,7 @@ export type MealPlanContextValue = {
   setServings: Dispatch<SetStateAction<number | null>>
   groceries: GroceryItem[]
   setGroceries: Dispatch<SetStateAction<GroceryItem[]>>
+  setSelectedProduct: (key: string, product: SelectedProduct | null) => void
   preferences: MealPreferences | null
   setPreferences: Dispatch<SetStateAction<MealPreferences | null>>
   storageNotice: 'unavailable' | 'invalid' | null

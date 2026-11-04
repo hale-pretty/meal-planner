@@ -1,6 +1,6 @@
 # Frontend — T05–T09
 
-React and TypeScript frontend for Meal Planner. It loads supported choices, submits preferences for sample meal suggestions, and lets visitors manage a grocery checklist. Preferences, the selected recipe, serving count, and checklist progress are saved in versioned browser storage; suggestion cards are not saved across reloads.
+React and TypeScript frontend for Meal Planner. It loads supported choices, submits preferences for sample meal suggestions, and lets visitors manage a grocery checklist with reviewed retailer product matches. Preferences, the selected recipe, serving count, checklist progress, and product choices are saved in versioned browser storage; suggestion cards are not saved across reloads.
 
 ## Prerequisites and Setup
 

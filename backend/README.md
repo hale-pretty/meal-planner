@@ -95,7 +95,7 @@ Fresh database volumes need no upgrade. If you already ran T03 with a read-only 
 docker compose exec -T postgres sh -c 'exec psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < backend/src/main/resources/database/upgrade-single-account.sql
 ```
 
-This transaction transfers ownership of the current application database, its five catalog tables, and Flyway history to `meal_planner_app`. PostgreSQL transfers their dependent identity sequences too. It does not change passwords, delete rows, modify unrelated tables, or rewrite applied migrations. The script can be rerun safely. Do not use a database reset or Flyway repair for this change. An agent must obtain approval before applying this ownership change to your existing database.
+This transaction transfers ownership of the current application database, its catalog and recipe tables, and Flyway history to `meal_planner_app`. PostgreSQL transfers their dependent identity sequences too. It does not change passwords, delete rows, modify unrelated tables, or rewrite applied migrations. The script can be rerun safely. Do not use a database reset or Flyway repair for this change. An agent must obtain approval before applying this ownership change to your existing database.
 
 Then restart the backend using the commands below. Keep using username `meal_planner_app` and your existing `APP_DB_PASSWORD` in pgAdmin; the account can now edit catalog data as well as read it.
 
@@ -166,7 +166,7 @@ The response includes all 28 ingredients (including unmapped ingredients) and tw
 
 Exclusions mean ingredients unwanted in recipes. They are separate from the later already-owned grocery checklist and do not guarantee allergy protection. T05 will filter the downloaded ingredient list by name/form as visitors type, confirm selections, and show removable tags. Free text, alias search, and server-side search are deferred.
 
-`RecipeIngredient` contains an ingredient code, a required positive decimal quantity, and `QuantityUnit` (`G`, `KG`, `ML`, `L`, `EACH`). Use Jakarta `Validator` directly or `@Valid` on enclosing fields for nested validation. Persistence `PackUnit` is unchanged. `POST /api/v1/meal-suggestions` accepts meal preferences (cuisine, meal type, servings, cooking-time limit, diet, and exclusions) and returns `{generationMode,message,recipes}`. It filters the Flyway-seeded sample recipes by meal, cuisine (`any` matches all), cooking time, diet, and exclusions. Retailer selection is deferred until a recipe is selected for shopping, where product mappings can be applied to that recipe's ingredients. The endpoint returns up to three recipes in stable code order, with catalog-backed ingredients scaled to requested servings using decimal arithmetic, plus numbered steps. Empty matches include an explanatory message. Every response uses `generationMode: "sample"`; no AI provider is called.
+`RecipeIngredient` contains an ingredient code, a required positive decimal quantity, and `QuantityUnit` (`G`, `KG`, `ML`, `L`, `EACH`). Use Jakarta `Validator` directly or `@Valid` on enclosing fields for nested validation. Persistence `PackUnit` is unchanged. `POST /api/v1/meal-suggestions` accepts meal preferences (cuisine, meal type, servings, cooking-time limit, diet, and exclusions) and returns `{generationMode,message,recipes}`. It filters the Flyway-seeded sample recipes by meal, cuisine (`any` matches all), cooking time, diet, and exclusions. Retailer selection is deferred until a recipe is selected for shopping, where product associations use the recipe ingredient's canonical identity. The endpoint returns up to three recipes in stable code order, with catalog-backed ingredients scaled to requested servings using decimal arithmetic, plus numbered steps. Empty matches include an explanatory message. Every response uses `generationMode: "sample"`; no AI provider is called.
 
 API errors contain only `code`, a safe `message`, a fresh server-generated UUID `requestId`, and `fieldErrors` (`field`/`message` pairs):
 
@@ -210,8 +210,8 @@ The `-plain.jar` artifact, when present, is not the executable Spring Boot packa
 - `HealthController` is a Spring-managed HTTP controller. `@GetMapping` connects the URL to its method, and Spring serializes the response to JSON.
 - `HealthResponse` is a small Java record defining the response fields. Records provide immutable data carriers with value-based equality.
 - `HealthEndpointTest` starts the application on a random port against real PostgreSQL and checks the HTTP health contract. `HealthUnavailableTest` verifies a sanitized 503 response when connection acquisition fails.
-- `catalog` contains internal JPA entities and repositories for ingredients, aliases, retailers, products, and reviewed mappings. `ProductRepository.findMatches` accepts a stable ingredient code and an optional retailer code; its query uses bound parameters.
-- `V1__create_catalog.sql` creates the schema and integrity constraints. Its original read-only grants remain unchanged for Flyway checksum compatibility; the application now owns the tables it creates, so those historical grants do not restrict its writes. `V2__seed_initial_catalog.sql` inserts the reviewed catalog. Flyway runs before Hibernate schema validation; Hibernate never creates or updates tables.
+- `catalog` contains internal JPA entities and repositories for ingredients, aliases, retailers, and products. Each product references one canonical ingredient; aliases point to that same ingredient identity. `ProductRepository.findMatches` accepts a stable ingredient code and an optional retailer code; its query uses bound parameters.
+- `V1__create_catalog.sql` creates the catalog schema and integrity constraints, with each product tied directly to one ingredient. `V2__seed_initial_catalog.sql` inserts the reviewed catalog, and `V3__seed_sample_recipes.sql` adds sample recipes. Flyway runs before Hibernate schema validation; Hibernate never creates or updates tables.
 - `CatalogPersistenceTest` checks real migrations, repository reads, invalid data rejection, rerun behavior, and application-owner permissions, including successful writes without superuser privileges. Fictional invalid records occur only in tests.
 
 The endpoint test is an integration test: it verifies several components working together. A unit test would exercise an isolated calculation or business rule. The health checks cover both real database access and the error response rather than repeating a constant controller return value.
@@ -236,12 +236,10 @@ Useful read-only queries:
 SELECT count(*) FROM ingredient;                  -- 28
 SELECT count(*) FROM recipe;                      -- 12
 SELECT count(*) FROM product;                     -- 12
-SELECT count(*) FROM ingredient_product_mapping;  -- 12
 SELECT version, description, success FROM flyway_schema_history ORDER BY installed_rank;
-SELECT i.code, r.code AS retailer, p.name, p.pack_label, p.verified_on
-FROM ingredient_product_mapping m
-JOIN ingredient i ON i.id = m.ingredient_id
-JOIN product p ON p.id = m.product_id
+SELECT i.code, r.code AS retailer, p.name, p.pack_label, p.verified_on, p.ingredient_reviewed_on
+FROM product p
+JOIN ingredient i ON i.id = p.ingredient_id
 JOIN retailer r ON r.id = p.retailer_id
 ORDER BY i.code, r.code;
 ```

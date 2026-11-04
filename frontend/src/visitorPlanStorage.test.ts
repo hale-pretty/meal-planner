@@ -8,11 +8,23 @@ beforeEach(() => {
 
 describe('visitor plan storage', () => {
   it('round trips a versioned plan', () => {
-    const plan = { ...emptyVisitorPlan, preferences: { cuisine: 'irish', mealType: 'dinner', servings: 4, maxCookingTimeMinutes: 30, diet: 'none', excludedIngredientCodes: ['tomato'] } }
+    const plan = { ...emptyVisitorPlan, preferences: { cuisine: 'irish', mealType: 'dinner', servings: 4, maxCookingTimeMinutes: 30, diet: 'none', excludedIngredientCodes: ['tomato'] }, selectedRecipe: { code: 'rice-bowl', name: 'Rice bowl', description: 'Simple meal.', cuisine: 'irish', mealType: 'dinner', servings: 2, cookingTimeMinutes: 20, dietLabels: [], ingredients: [], steps: [] }, servings: 4, groceries: [{ code: 'rice', name: 'Rice', form: 'Dry', quantity: 500, unit: 'g', key: 'rice-key', status: 'needed' as const, selectedProduct: { retailerCode: 'tesco', productUrl: 'https://www.tesco.ie/rice' } }] }
     expect(writeVisitorPlan(plan)).toBe(true)
     const stored = JSON.parse(window.localStorage.getItem(VISITOR_PLAN_STORAGE_KEY) ?? '{}')
     expect(stored.version).toBe(VISITOR_PLAN_VERSION)
     expect(readVisitorPlan()).toEqual({ plan, notice: null })
+  })
+
+  it('migrates version two plans while preserving checklist items', () => {
+    const legacyPlan = {
+      ...emptyVisitorPlan,
+      selectedRecipe: { code: 'soup', name: 'Soup', description: 'Warm soup.', cuisine: 'irish', mealType: 'dinner', servings: 2, cookingTimeMinutes: 20, dietLabels: [], ingredients: [], steps: [] },
+      servings: 2,
+      groceries: [{ code: 'potato', name: 'Potato', form: 'Fresh', quantity: 1000, unit: 'g', key: 'potato-key', status: 'have-it' }],
+    }
+    window.localStorage.setItem(VISITOR_PLAN_STORAGE_KEY, JSON.stringify({ version: 2, plan: legacyPlan }))
+    expect(readVisitorPlan().plan.groceries).toEqual(legacyPlan.groceries)
+    expect(JSON.parse(window.localStorage.getItem(VISITOR_PLAN_STORAGE_KEY) ?? '{}').version).toBe(VISITOR_PLAN_VERSION)
   })
 
   it.each(['{bad json', JSON.stringify({ version: 0, plan: emptyVisitorPlan }), JSON.stringify({ version: 1, plan: { groceries: 'not a list' } })])(

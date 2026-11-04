@@ -132,7 +132,7 @@ describe('preference options and form', () => {
       const [savedPreferences, setSavedPreferences] = useState<MealPlanContextValue['preferences']>(null)
       const context: MealPlanContextValue = {
         suggestions: null, setSuggestions: () => undefined, selectedRecipe: null, setSelectedRecipe: () => undefined,
-        servings: null, setServings: () => undefined, groceries: [], setGroceries: () => undefined,
+        servings: null, setServings: () => undefined, groceries: [], setGroceries: () => undefined, setSelectedProduct: () => undefined,
         preferences: savedPreferences, setPreferences: setSavedPreferences, storageNotice: null, clearRevision: 0,
         clearData: () => undefined, beginRequest: () => 0, isCurrentRequest: () => true,
       }

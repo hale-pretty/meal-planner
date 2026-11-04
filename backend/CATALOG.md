@@ -1,10 +1,10 @@
 # Initial Catalog and Verification
 
-T03 seeds 20 ingredient identities, 10 aliases, two retailers, 12 real products, and 12 reviewed mappings. T06 adds eight cooking ingredients and twelve sample recipes. Sample recipes are for preference filtering and are not product claims. Product pages were reviewed on **22 October 2026** using retailer-published identity, description, and pack details. This is a dated page review, not a physical inspection, availability guarantee, or allergen certification.
+The catalog contains 28 canonical ingredient identities, 10 aliases, two retailers, and 12 reviewed products. Each product belongs to exactly one canonical ingredient identity; several products may belong to the same ingredient. Aliases provide alternative names for the canonical ingredient and do not create separate product matches. Sample recipes are for preference filtering and are not product claims. Product pages were reviewed on **22 October 2026** using retailer-published identity, description, and pack details. This is a dated page review, not a physical inspection, availability guarantee, or allergen certification.
 
 ## Product Sources
 
-Each link is the source for the stored name, pack label, and ingredient-form mapping. Review dates are stored in `product.verified_on` and `ingredient_product_mapping.reviewed_on`.
+Each link is the source for the stored name, pack label, and ingredient-form association. Product details use `product.verified_on`; suitability for its canonical ingredient uses `product.ingredient_reviewed_on`.
 
 | Retailer | Ingredient code | Product source | Normalized pack |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Each link is the source for the stored name, pack label, and ingredient-form map
 - Tesco onions are loose and sold by weight. Estimated item weights do not establish a fixed pack: normalized quantity and unit remain null. Dunnes onions have a measured 1 kg pack; the number of onions is unknown.
 - Carrots are fresh and unprepared. Dunnes organic carrots were a suitable verified single-pack source; this does not claim exhaustive discovery of the retailer's smallest pack.
 - Both milk products are whole cow's milk, not skimmed or plant milk.
-- Fourteen ingredient identities intentionally have no verified product mapping yet. The later shopping flow must preserve them as unmatched.
+- Twenty-two ingredient identities intentionally have no verified product yet. The shopping flow preserves them as unmatched.
 
 This small seed favors suitable own-brand single packs where verified; it is not a search for every alternative or the absolute smallest pack. Loose Tesco onions demonstrate an unknown fixed pack. No prices, stock claims, or fabricated retailer URLs are stored.
 
@@ -37,6 +37,6 @@ This small seed favors suitable own-brand single packs where verified; it is not
 
 Before demos and when problems are reported, open the source and confirm the identity, form, pack label, usable quantity, and URL. A working URL alone does not establish suitability. Automated crawling and a recurring review schedule are outside T03.
 
-Use a **new Flyway migration** for corrections, updating verification and review dates only after checking sources. Never edit an applied migration. Preserve stable ingredient codes and distinguish materially different forms. Keep fictional products exclusively in transactional test fixtures.
+Use a **new Flyway migration** for corrections, updating verification and review dates only after checking sources. Never edit an applied migration. Preserve stable ingredient codes and treat distinct ingredient codes as non-interchangeable; use aliases only for alternative names of the same identity. Keep fictional products exclusively in transactional test fixtures.
 
 T14 targets approximately 40 ingredients and 60 verified products. No French or Italian cuisine choices are introduced here. Larger, frequently changing catalogs may later use a validated import workflow.

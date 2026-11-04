@@ -35,7 +35,7 @@ public class PreferenceValidator {
             errors.add(new FieldError("maxCookingTimeMinutes", "Choose a supported cooking time"));
         }
         if (!errors.isEmpty()) { throw invalid(errors); }
-        // One bound IN query for exclusions, including ingredients without product mappings.
+        // One bound IN query for exclusions, including ingredients without catalog products.
         var knownCodes = ingredients.findAllByCodeIn(request.excludedIngredientCodes()).stream()
                 .map(ingredient -> ingredient.getCode()).collect(java.util.stream.Collectors.toSet());
         if (!knownCodes.containsAll(request.excludedIngredientCodes())) {

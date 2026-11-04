@@ -37,7 +37,7 @@ The browser never connects to PostgreSQL or the AI provider directly. Opening a 
 | Server response state | TanStack Query | Loading, errors, and API response caching |
 | Interactive state | React state | Selected recipe, servings, and checklist changes |
 | Business API | Java 21, Spring Boot, Gradle | Validation and coordination of application services |
-| Persistence | Spring Data JPA, PostgreSQL | Curated ingredients, samples, products, and mappings |
+| Persistence | Spring Data JPA, PostgreSQL | Curated ingredients, samples, and products |
 | Database changes | Flyway | Versioned schema and seed-data migrations |
 | Live suggestions | Spring RestClient, OpenAI Responses API | Backend-only structured recipe generation |
 | Local environment | Docker Compose | Database initially; full-stack containers in the final phase |
@@ -84,13 +84,13 @@ Controllers should not contain recipe filtering or product-matching logic. Servi
 | Data | Owner | Lifetime |
 | --- | --- | --- |
 | Ingredients, forms, and aliases | PostgreSQL | Curated catalog |
-| Retailers, products, verification dates, and mappings | PostgreSQL | Curated catalog |
+| Retailers, products, ingredient associations, and verification dates | PostgreSQL | Curated catalog |
 | Sample recipes and their ingredient requirements | PostgreSQL | Curated fallback/demo data |
 | Preferences, chosen recipe, servings, product choices, and checklist progress | Browser storage | Until cleared by the visitor or browser |
 | Live generation inputs and responses | Backend memory during processing | Request processing only |
 | Provider credentials and model configuration | Backend environment | Runtime configuration |
 
-An ingredient has a stable identity that includes its relevant form. Canned chickpeas and dried chickpeas must be distinct identities. A retailer has many products. Reviewed mappings connect an ingredient to suitable products. A sample recipe contains ingredient quantities and cooking steps, and is tagged with cuisine, meal type, diet, servings, and time.
+An ingredient has a stable identity that includes its relevant form. Canned chickpeas and dried chickpeas must be distinct, non-interchangeable identities. Aliases provide other names for the same ingredient identity. Each curated product belongs to exactly one canonical ingredient, and an ingredient may have many products across retailers. A sample recipe contains ingredient quantities and cooking steps, and is tagged with cuisine, meal type, diet, servings, and time.
 
 Define exact tables and DTO fields in the relevant task plan. Use database constraints for relational integrity and catalog checks for referenced ingredient identities. Do not create visitor accounts, saved server-side plans, or permanent histories of live recipes.
 
