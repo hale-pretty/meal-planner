@@ -44,7 +44,9 @@ Secret-bearing third-party calls remain backend-only. Validate future API inputs
 | T06–T08 | Committed | Sample suggestions, recipe details, and grocery checklist are implemented |
 | T09 | Ready for review | Versioned browser storage restores visitor preferences and checklist progress; frontend checks passed |
 | T10 | In progress | Product matching implemented; fresh-database migrations now store each product's canonical ingredient directly; checks not rerun after the migration-history change |
-| T11–T17 | Planned | Implementation has not begun |
+| T11 | Ready for review | Reviewed official Tesco and Dunnes grocery flows and terms; no public third-party cart API documentation found in reviewed sources |
+| T12–T17 | Planned | Implementation has not begun |
+| T18 | In progress | Local, user-controlled Dunnes Chrome extension prototype; retailer permission and live-site behavior remain unverified |
 
 T00–T04 are committed; T04 is `fcbc2ba`. T05 is implemented and awaiting review. Each subsequent task still requires its own plan, implementation, tests, and review.
 
@@ -285,6 +287,36 @@ Before the schema simplification below, `./gradlew test` passed with **52 tests,
 - **Acceptance checks:** record dated sources and findings for each retailer; distinguish supported interfaces from unsupported or undocumented techniques; compare the viable options and their user-confirmation steps; make a clear go/no-go recommendation and define the next implementation task if a permitted path exists.
 - **Learn:** integration discovery, browser permissions, retailer constraints, and designing user-controlled automation.
 - **Suggested commit:** `Document grocery cart integration options`.
+
+#### T11 Discovery Findings — 4 November 2026
+
+Reviewed official retailer materials:
+
+- [Tesco Ireland terms](https://www.tesco.ie/shop/en-IE/zone/terms-and-conditions), [Tesco help: adding products to the basket](https://www.tesco.ie/shop/en-IE/zone/help), and [Tesco online shopping guide](https://www.tesco.ie/shop/en-IE/zone/how-to-shop-guide).
+- [Dunnes online grocery FAQ](https://www.dunnesstoresgrocery.com/faq-how-to-shop) and [Dunnes grocery website terms](https://www.dunnesstoresgrocery.com/sm/delivery/rsid/352/disclaimer).
+
+The official materials reviewed explain the customer-facing website flow: sign in, search or select products, add them to a basket, then review and check out. Dunnes also documents account-based shopping lists and says listed products depend on store availability. I found no public documentation for a third-party API that can add products to a customer's grocery cart. This is a finding about the sources reviewed, not proof that a private or partner API does not exist.
+
+| Approach | Finding | Assessment |
+| --- | --- | --- |
+| Retailer API | No public cart API documentation found for Tesco Ireland or Dunnes in the reviewed official sources. | Best technical route if a supported interface is identified; currently unconfirmed. |
+| Browser extension | Could use the customer's existing browser session and let them confirm matched products and pack counts before adding. | Technically plausible, but neither retailer's reviewed materials explicitly authorize automated cart changes. Tesco's terms are silent about browser automation; silence is not permission. Dunnes' grocery terms prohibit commercial screen scraping without a licence and restrict links to pages below the home page. Clarify permission before building; the Dunnes restrictions also warrant review of T10's deep product links. |
+| AI/browser agent | Would still operate through the retailer's website UI or an extension. | Carries the same permission and page-change concerns as an extension, with added risk of selecting the wrong product or quantity. It offers no integration path of its own. |
+| Manual product links | T10 already opens the reviewed product page; the visitor can add it through the retailer's normal flow. | Works now and leaves cart contents and checkout under the visitor's control. |
+
+Recommendation at discovery time: do not automate cart writes without first checking whether the retailer permits the approach. The user chose to proceed with a local, non-commercial learning prototype on Dunnes. The visitor chooses products in Meal Planner and explicitly triggers the batch add attempt; checkout and payment remain manual. The terms question remains unresolved; see T18. An AI agent can be considered after a deterministic extension proves reliable.
+
+Discovery is complete. T10 remains in progress because its backend tests have not been rerun after the database migration-history change.
+
+### T18 — Prototype a user-controlled Dunnes cart helper
+
+- **Depends on:** T10, T11.
+- **Objective and changes:** create an unpacked Chrome extension for the local Meal Planner development site. The visitor explicitly triggers cart additions from the checklist after selecting products; the extension attempts each selected Dunnes product and calculated pack count. Keep checkout and payment manual; do not read credentials or retailer account data.
+- **Acceptance checks:** the local app can hand off selected product URLs and pack counts; the extension accepts only local app messages and Dunnes product URLs; it attempts each selected product once, pauses for manual handling when product identity or the add button is ambiguous, and stops after a clear; unknown pack counts are excluded. Verify manually with a test account only after the user elects to try it. Retailer permission and live page behavior must be recorded as unresolved unless confirmed.
+- **Learn:** extension manifests, content scripts, message passing, explicit user actions, and page-structure fragility.
+- **Suggested commit:** `Prototype Dunnes grocery cart helper`.
+
+The initial JavaScript implementation was in `extensions/dunnes-cart-helper`; it has been refactored into the standalone WXT project in `extension/`. The extension is scoped to local Meal Planner hosts and Dunnes' grocery site. Clicking the grocery-page action starts the queue; the extension matches the selected product by its SKU, attempts the requested pack count, and confirms the page quantity before advancing. It stores the queue in temporary extension session storage and does not submit checkout or payment. The extension flow has passed unit tests and a Playwright test against a mocked storefront; live extension behavior and retailer permission remain unverified.
 
 ### T12 — Export the grocery checklist
 
