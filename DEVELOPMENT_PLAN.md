@@ -45,7 +45,9 @@ Secret-bearing third-party calls remain backend-only. Validate future API inputs
 | T09 | Ready for review | Versioned browser storage restores visitor preferences and checklist progress; frontend checks passed |
 | T10 | In progress | Product matching implemented; fresh-database migrations now store each product's canonical ingredient directly; checks not rerun after the migration-history change |
 | T11 | Ready for review | Reviewed official Tesco and Dunnes grocery flows and terms; no public third-party cart API documentation found in reviewed sources |
-| T12–T17 | Planned | Implementation has not begun |
+| T12 | Planned | Checklist export has not begun |
+| T13 | Ready for review | Internal live adapter implemented; sample HTTP flow preserved; mocked and PostgreSQL checks passed |
+| T14–T17 | Planned | Implementation has not begun |
 | T18 | In progress | Local, user-controlled Dunnes Chrome extension prototype; retailer permission and live-site behavior remain unverified |
 
 T00–T04 are committed; T04 is `fcbc2ba`. T05 is implemented and awaiting review. Each subsequent task still requires its own plan, implementation, tests, and review.
@@ -337,6 +339,14 @@ The initial JavaScript implementation was in `extensions/dunnes-cart-helper`; it
 - **Acceptance checks:** mocked provider tests cover valid, malformed, incomplete, refused, and incompatible responses; cuisine and exclusions reach the provider; credentials and provider internals do not enter frontend responses. The sample experience still works without a key.
 - **Learn:** external-service adapters, structured output, mocking, and validation beyond JSON structure.
 - **Suggested commit:** `Add structured live meal suggestion adapter`.
+
+#### T13 Implementation and Verification Record
+
+Implemented the shared `SuggestionProvider` boundary, extracted the sample provider, and added an internal OpenAI Responses API adapter using Spring `RestClient` and strict JSON Schema. Java validates the complete batch against preferences and the eligible catalog. A reviewed backend ingredient policy covers all 28 seeded ingredients, supplies diet/unit compatibility, and excludes unclassified codes. Catalog names/forms and derived diet labels replace model-supplied identities; no retailer information enters generation context. Existing migrations are unchanged.
+
+The adapter is disabled by default. Enabling it requires backend-only `OPENAI_API_KEY` and `OPENAI_MODEL`; optional settings work through the existing literal `.env` loader. Both visitor APIs remain on sample mode even with the adapter enabled. Each internal invocation makes one bounded-output request with five-second connect and 25-second read timeouts. T14 still owns live routing, usage limits, the 30-second overall deadline, repair, visitor errors, and logging. No paid provider calls, frontend changes, commits, or pushes were performed for T13.
+
+Verification on 10 November 2026: `./gradlew clean build` passed: 112 tests, zero failures/errors/skips, including Docker-backed PostgreSQL integration tests. Whitespace and changed-file secret-pattern checks passed; no checks failed or remained blocked. Mocked HTTP tests cover schema/preferences, malformed or incompatible output, refusal, incomplete generation, provider errors and timeout behavior without retry. Additional checks cover disabled/misconfigured adapters, catalog policy completeness, sanitized errors, and unchanged sample endpoints with the adapter enabled. See the backend guide for repeat commands and limitations. Real-provider smoke tests and culinary evaluation were not run and remain later live-evaluation work.
 
 ### T14 — Complete guarded live generation and recovery
 

@@ -1,4 +1,4 @@
-# Backend — T04
+# Backend
 
 Spring Boot backend with a PostgreSQL catalog, Flyway migrations, JPA repositories, a database-aware health endpoint, and sample meal suggestions. PostgreSQL is required; no AI key is needed. The catalog contains 28 ingredients, 12 sample recipes, and 12 reviewed retailer products. See [catalog sources and maintenance](CATALOG.md).
 
@@ -81,7 +81,7 @@ docker compose ps
 
 PostgreSQL is published only on `127.0.0.1:5432`. The named `catalog_data` volume preserves data when containers stop or are recreated. The initialization SQL creates `meal_planner_app` as a non-superuser and makes it the database owner. Flyway and normal backend queries use that same account; Flyway creates and seeds the catalog when the backend starts.
 
-Both Compose and `./gradlew bootRun` read the root `.env` automatically. The Gradle task passes only the application password and database URL to Spring Boot and removes exported Docker administrator credentials. You do not need to source `.env` in each terminal. Tests and builds do not load local credentials.
+Both Compose and `./gradlew bootRun` read the root `.env` automatically. The Gradle task passes application database settings and optional live adapter settings to Spring Boot and removes exported Docker administrator credentials. You do not need to source `.env` in each terminal. Tests and builds do not load local credentials.
 
 The supported file format is literal `KEY=value` with optional matching single/double quotes and full-line comments. Values are not executed or expanded as shell commands. Existing environment variables override file values. The database URL is derived from `POSTGRES_PORT` and `POSTGRES_DB`, unless `DATABASE_URL` is explicitly set. The URL should not contain credentials.
 
@@ -261,3 +261,36 @@ Before review/commit, check changed files for secrets and ensure only placeholde
 ## Verification Status
 
 See the [development plan](../DEVELOPMENT_PLAN.md) for actual T03/T04 results, including any remaining blockers. Earlier T01 sandbox failures remain historical records there; they do not describe the later successful JDK 21/Testcontainers runs.
+
+## T13: internal live suggestion adapter
+
+`POST /api/v1/meal-suggestions` and `GET /api/v1/options` remain sample-only, even when the internal adapter is enabled. No frontend changes are required. T14 will add routing, anonymous usage limits, a 30-second overall deadline, one bounded repair attempt, and explicit recovery before visitors can use live generation.
+
+The shared `SuggestionProvider` contract accepts validated preferences and returns the existing recipe response. `SampleSuggestionProvider` preserves sample filtering and serving scaling. The ingredient repository loads the catalog in a read-only transaction. `LiveSuggestionProvider` filters the rows after the query returns, then calls OpenAI through Spring `RestClient`. Call the provider outside any enclosing database transaction so the catalog transaction ends before the HTTP request.
+
+Optional backend environment settings (also supported by the ignored root `.env` during `bootRun`):
+
+| Setting | Default | Behavior |
+| --- | --- | --- |
+| `LIVE_GENERATION_ENABLED` | `false` | Registers the internal live provider only when true; does not enable an HTTP path |
+| `OPENAI_API_KEY` | Empty | Required and nonblank when enabled; backend-only |
+| `OPENAI_MODEL` | Empty | Required and nonblank when enabled; explicitly select a model supporting Structured Outputs |
+
+Do not place provider settings in frontend variables. Tests use fake credentials and mocked HTTP; they do not load `.env` or contact OpenAI. There is no live smoke-test command in T13, and no paid calls were performed.
+
+The adapter sends a non-streaming Responses API request with `store: false`, strict `text.format` JSON Schema, and a 6,000 output-token ceiling. Connect timeout is five seconds and read timeout is 25 seconds; these transport timeouts do not implement T14's end-to-end generation deadline. Each invocation makes one request without repair or retry. Refusals, incomplete generation, invalid output, and provider errors have internal categories; provider bodies and exception causes are discarded. The existing HTTP error handler sanitizes unexpected failures; visitor-facing generation errors belong to T14. `store: false` does not claim zero provider retention.
+
+Java revalidates structure and business rules before returning any recipes. Exactly three distinct recipe names are required, with supported cuisine, matching meal type/servings, bounded cooking time, positive quantities, supported units, contiguous instruction numbers, and compatible ingredient identities. A single invalid recipe rejects the entire batch. Ingredient names/forms and diet labels come from backend catalog/policy data; recipe IDs are assigned by the backend. Product links, pack information, and retailer data are excluded from generation context.
+
+`IngredientPolicy` explicitly classifies all 28 seeded ingredients. Fish sauce, meat and fish are not vegetarian; eggs and dairy are not vegan. Classification follows the project's generic ingredient/sample assumptions (including vegetarian cheddar); it is not a guarantee about a particular retail product or allergens. Solids use G/KG, liquids use ML/L, and eggs use whole EACH counts. New ingredient codes remain unavailable to live generation until classified. A database integration test requires policy coverage for the seeded catalog. Updating the policy requires review of the ingredient's exact form, diet assumptions, and units.
+
+Schema and Java checks cannot prove culinary suitability or detect every ingredient implied by free-text instructions. Real generated American, Irish and Vietnamese examples, cooking practicality, and instruction consistency still need evaluation when a live smoke test is separately authorized.
+
+Repeat checks from `backend/`:
+
+```sh
+./gradlew test --tests 'ie.mealplanner.suggestions.live.*' --tests 'ie.mealplanner.suggestions.MealSuggestionsServiceTest' --tests 'ie.mealplanner.suggestions.GenerationFailureResponseTest'
+./gradlew clean build
+```
+
+The full build requires Docker for disposable PostgreSQL integration tests. Mocked tests cover outgoing preferences/schema, malformed and incompatible output, refusal, incomplete generation, provider HTTP errors and transport timeouts, configuration, and sanitized failures. Integration tests verify catalog policy coverage and that enabling the adapter leaves the visitor APIs on sample mode without exposing provider configuration.

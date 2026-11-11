@@ -46,7 +46,8 @@ tasks.named('bootRun') {
     doFirst {
         def localSettings = [:]
         def envFile = rootProject.file('../.env')
-        def allowedKeys = ['APP_DB_PASSWORD', 'DATABASE_URL', 'POSTGRES_DB', 'POSTGRES_PORT']
+        def allowedKeys = ['APP_DB_PASSWORD', 'DATABASE_URL', 'POSTGRES_DB', 'POSTGRES_PORT',
+                           'LIVE_GENERATION_ENABLED', 'OPENAI_API_KEY', 'OPENAI_MODEL']
         if (envFile.isFile()) {
             envFile.eachLine('UTF-8') { line ->
                 def entry = line.trim()
@@ -84,6 +85,10 @@ tasks.named('bootRun') {
             databaseUrl = "jdbc:postgresql://localhost:${port}/${database}"
         }
         environment 'DATABASE_URL', databaseUrl
+        ['LIVE_GENERATION_ENABLED', 'OPENAI_API_KEY', 'OPENAI_MODEL'].each { key ->
+            def value = setting(key, null)
+            if (value != null) environment key, value
+        }
         // Do not pass bootstrap administrator credentials into the backend.
         environment.remove('POSTGRES_PASSWORD')
         environment.remove('POSTGRES_USER')
