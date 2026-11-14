@@ -6,15 +6,18 @@ import ie.mealplanner.preferences.*;
 import java.util.Arrays;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ie.mealplanner.suggestions.live.GuardedLiveGeneration;
 
 @Service
 public class OptionsService {
     private final IngredientRepository ingredients;
     private final RetailerRepository retailers;
+    private final GuardedLiveGeneration generation;
 
-    public OptionsService(IngredientRepository ingredients, RetailerRepository retailers) {
+    public OptionsService(IngredientRepository ingredients, RetailerRepository retailers, GuardedLiveGeneration generation) {
         this.ingredients = ingredients;
         this.retailers = retailers;
+        this.generation = generation;
     }
 
     @Transactional(readOnly = true)
@@ -29,6 +32,6 @@ public class OptionsService {
                         .map(v -> new OptionsResponse.IngredientOption(v.getCode(), v.getName(), v.getForm())).toList(),
                 retailers.findAllByOrderByNameAscCodeAsc().stream()
                         .map(v -> new OptionsResponse.RetailerOption(v.getCode(), v.getName())).toList(),
-                "sample", PreferenceChoices.defaults());
+                generation.defaultMode(), PreferenceChoices.defaults());
     }
 }

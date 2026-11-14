@@ -18,11 +18,11 @@ class GenerationFailureResponseTest {
     @MockitoBean MealSuggestionsService service;
 
     @ParameterizedTest @EnumSource(GenerationFailure.Category.class)
-    void internalFailureCategoriesDoNotLeakIntoHttpResponse(GenerationFailure.Category category) throws Exception {
-        when(service.suggest(any())).thenThrow(new GenerationFailure(category));
+    void returnsSafeGenerationErrors(GenerationFailure.Category category) throws Exception {
+        when(service.suggest(any(), any(), any())).thenThrow(new GenerationFailure(category));
         String body = mvc.perform(post("/api/v1/meal-suggestions").contentType("application/json").content("{}"))
-                .andExpect(status().isInternalServerError()).andExpect(jsonPath("$.code").value("INTERNAL_ERROR"))
+                .andExpect(status().is(category.status)).andExpect(jsonPath("$.code").value(category.code))
                 .andExpect(jsonPath("$.requestId").exists()).andReturn().getResponse().getContentAsString();
-        assertThat(body).doesNotContain(category.name(), "GenerationFailure", "provider", "Exception");
+        assertThat(body).doesNotContain("GenerationFailure", "provider", "Exception");
     }
 }

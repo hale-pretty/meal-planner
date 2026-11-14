@@ -14,6 +14,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 class MealSuggestionsEndpointTest extends PostgresIntegrationTest {
     @Autowired TestRestTemplate http;
 
+    @Test void explicitLiveRequestFailsWhenDisabled() {
+        var response = http.postForEntity("/api/v1/meal-suggestions", java.util.Map.of(
+                "cuisine", "any", "mealType", "dinner", "servings", 2, "maxCookingTimeMinutes", 30,
+                "diet", "none", "excludedIngredientCodes", List.of(), "generationMode", "live"), JsonNode.class);
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.SERVICE_UNAVAILABLE);
+        assertThat(response.getBody().get("code").asText()).isEqualTo("GENERATION_UNAVAILABLE");
+    }
+
     private JsonNode request(String cuisine, String meal, int servings, int time, String diet, List<String> excluded) {
         var body = new java.util.LinkedHashMap<String,Object>();
         body.put("cuisine", cuisine); body.put("mealType", meal); body.put("servings", servings);

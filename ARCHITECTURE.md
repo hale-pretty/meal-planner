@@ -39,7 +39,7 @@ The browser never connects to PostgreSQL or the AI provider directly. Opening a 
 | Business API | Java 21, Spring Boot, Gradle | Validation and coordination of application services |
 | Persistence | Spring Data JPA, PostgreSQL | Curated ingredients, samples, and products |
 | Database changes | Flyway | Versioned schema and seed-data migrations |
-| Live suggestions | Spring RestClient, OpenAI Responses API | Backend-only structured recipe generation |
+| Live suggestions | Spring RestClient, selectable OpenAI or DeepSeek Responses API | Backend-only structured recipe generation |
 | Local environment | Docker Compose | Database initially; full-stack containers in the final phase |
 
 Select and record compatible dependency versions during setup. Keep live AI disabled by default. No global frontend state library, message queue, or separate AI microservice is needed initially.

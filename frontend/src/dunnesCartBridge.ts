@@ -8,7 +8,7 @@ export type DunnesCartItem = {
 type BridgeResult = { status: 'started' } | { status: 'not-connected' } | { status: 'rejected'; reason?: string }
 
 export function stageDunnesCart(items: DunnesCartItem[]): Promise<BridgeResult> {
-  if (items.length === 0) return Promise.resolve({ status: 'rejected', reason: 'No selected Dunnes products have a known pack count.' })
+  if (items.length === 0) return Promise.resolve({ status: 'rejected', reason: 'Choose a Dunnes product with a confirmed pack quantity before adding it to your cart.' })
   const requestId = crypto.randomUUID()
   return new Promise((resolve) => {
     const timeout = window.setTimeout(() => finish({ status: 'not-connected' }), 5000)

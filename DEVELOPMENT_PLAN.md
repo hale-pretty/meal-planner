@@ -47,7 +47,8 @@ Secret-bearing third-party calls remain backend-only. Validate future API inputs
 | T11 | Ready for review | Reviewed official Tesco and Dunnes grocery flows and terms; no public third-party cart API documentation found in reviewed sources |
 | T12 | Planned | Checklist export has not begun |
 | T13 | Ready for review | Internal live adapter implemented; sample HTTP flow preserved; mocked and PostgreSQL checks passed |
-| T14–T17 | Planned | Implementation has not begun |
+| T14 | Ready for review | Guarded live flow implemented; automated checks passed; user will perform real-provider and culinary verification |
+| T15–T17 | Planned | Implementation has not begun |
 | T18 | In progress | Local, user-controlled Dunnes Chrome extension prototype; retailer permission and live-site behavior remain unverified |
 
 T00–T04 are committed; T04 is `fcbc2ba`. T05 is implemented and awaiting review. Each subsequent task still requires its own plan, implementation, tests, and review.
@@ -355,6 +356,18 @@ Verification on 10 November 2026: `./gradlew clean build` passed: 112 tests, zer
 - **Acceptance checks:** limits apply before provider calls; timeout and repair are bounded; errors preserve preferences and never silently substitute samples. Test with mocks and a controllable clock where needed. When credentials are available, run a separately identified live smoke test and review meal quality.
 - **Learn:** reliability, anonymous resource limits, observability, and the distinction between deterministic tests and model evaluation.
 - **Suggested commit:** `Add guarded live generation and explicit recovery`.
+
+#### T14 Implementation and Verification Record
+
+Implemented configured live routing through the existing suggestion endpoint and advertised default mode through options. Requests may explicitly select samples. A two-worker executor with no queue bounds concurrency, and a 30-second shared deadline covers the suggestion request through catalog loading, HTTP calls, repair and validation. Timeout cancels the worker and discards late results. The catalog query retains declarative read-only transactions.
+
+The user selected in-memory limits of five generations per UTC hour per connection IP and twenty per UTC day globally. Admission is atomic and failures consume an admitted slot. A generation may make two provider calls including one bounded recipe repair. Samples and requests rejected by validation, limits or capacity consume no slots. Counters reset on backend restart. Forwarded headers are disabled for this direct-server setup.
+
+Live generation also supports selecting `openai` or `deepseek` through `LIVE_GENERATION_PROVIDER`. The shared Responses API client uses the selected provider's fixed origin and separate credentials/model. DeepSeek's documented JSON Schema support enables the existing validation and repair flow. The provider has no public fallback value and must be supplied through private environment configuration when enabled. The explicit-provider follow-up passed 16 targeted configuration/options tests, including missing and blank provider cases. Missing selected-provider settings and unknown providers fail startup when enabled. The provider-selection update passed `./gradlew clean build` with 137 tests and zero failures/errors/skips, including intercepted requests verifying each provider’s endpoint, credentials and model. Real DeepSeek latency and meal quality remain for the user’s manual check. The `.env.example` template was repaired to give live settings and quota defaults complete, separate entries.
+
+Stable visitor-safe errors, Retry-After and correlated request IDs support recovery. Completion logs record status, latency, attempts and error categories without preferences or provider payloads. The frontend supports live/sample labels, explicit samples, retry, retained results and preferences, and a 35-second browser timeout with clear-data/unmount cancellation. Existing selected-recipe storage and checklist behavior support both modes.
+
+Verification on 11 November 2026 passed: `./gradlew clean build` ran 132 backend tests with zero failures, errors or skips, including PostgreSQL integration and delayed-header/body HTTP cancellation checks. Frontend `npm test` passed 41 tests; production build and lint passed. A local headless Chromium journey with intercepted APIs verified live recipe selection, serving scaling from 2 to 4, checklist restoration, rate-limit recovery through explicit samples, and a 390px layout without horizontal overflow or runtime errors. The browser connector timed out; the local Playwright runner completed the journey. Whitespace and changed-file key-pattern checks passed. The user chose manual real-provider testing. The backend guide supplies the steps, and model availability, actual latency and culinary evaluation remain pending that manual review. T14 changes are uncommitted for review.
 
 **Phase exit:** sample and live modes share the same visitor flow; configured live generation has tested validation, limits, and failure recovery. Record any unperformed real-provider checks explicitly.
 

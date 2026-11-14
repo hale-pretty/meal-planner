@@ -100,7 +100,7 @@ The developer verifies product pages, associates each product with one canonical
 | Backend | Java 21, Spring Boot, Gradle | Validation, AI orchestration, product matching |
 | Persistence | PostgreSQL, Spring Data JPA | Ingredient and retailer catalog |
 | Migrations | Flyway | Repeatable schema and catalog changes |
-| AI | OpenAI Responses API via Spring RestClient | Structured meal generation |
+| AI | OpenAI or DeepSeek Responses API via Spring RestClient | Structured meal generation |
 | Tests | Vitest, React Testing Library, JUnit, Testcontainers, Playwright | Unit, integration, and workflow verification |
 | Local environment | Docker Compose | PostgreSQL and repeatable full-stack startup |
 

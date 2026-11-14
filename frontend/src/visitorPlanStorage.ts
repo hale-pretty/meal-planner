@@ -1,4 +1,4 @@
-import type { MealRecipe } from './api/mealSuggestions'
+import { isMealRecipe, type MealRecipe } from './api/mealSuggestions'
 import type { MealPreferences } from './api/mealSuggestions'
 import type { GroceryItem, GroceryStatus } from './groceries'
 
@@ -30,21 +30,6 @@ function isPreferences(value: unknown): value is MealPreferences {
     && value.excludedIngredientCodes.every((code) => typeof code === 'string')
 }
 
-function isRecipe(value: unknown): value is MealRecipe {
-  return isRecord(value) && typeof value.code === 'string' && typeof value.name === 'string'
-    && typeof value.description === 'string' && typeof value.cuisine === 'string'
-    && typeof value.mealType === 'string' && Number.isInteger(value.servings)
-    && typeof value.servings === 'number' && Number.isInteger(value.cookingTimeMinutes)
-    && typeof value.cookingTimeMinutes === 'number' && Array.isArray(value.dietLabels)
-    && value.dietLabels.every((label) => typeof label === 'string')
-    && Array.isArray(value.ingredients) && value.ingredients.every((ingredient) =>
-      isRecord(ingredient) && typeof ingredient.code === 'string' && typeof ingredient.name === 'string'
-      && typeof ingredient.form === 'string' && typeof ingredient.quantity === 'number'
-      && Number.isFinite(ingredient.quantity) && ingredient.quantity > 0 && typeof ingredient.unit === 'string')
-    && Array.isArray(value.steps) && value.steps.every((step) => isRecord(step)
-      && Number.isInteger(step.number) && typeof step.instruction === 'string')
-}
-
 type StoredGrocery = Omit<GroceryItem, 'status'> & { status: string }
 type StoredVisitorPlan = Omit<VisitorPlan, 'groceries'> & { groceries: StoredGrocery[] }
 
@@ -64,7 +49,7 @@ function isGroceries(value: unknown, acceptsStatus: (value: unknown) => boolean)
 
 function isStoredVisitorPlan(value: unknown, acceptsStatus: (value: unknown) => boolean): value is StoredVisitorPlan {
   return isRecord(value) && (value.preferences === null || isPreferences(value.preferences))
-    && (value.selectedRecipe === null || isRecipe(value.selectedRecipe))
+    && (value.selectedRecipe === null || isMealRecipe(value.selectedRecipe))
     && (value.servings === null || (Number.isInteger(value.servings) && typeof value.servings === 'number' && value.servings >= 1 && value.servings <= 8))
     && isGroceries(value.groceries, acceptsStatus)
     && (value.selectedRecipe !== null || (value.servings === null && value.groceries.length === 0))

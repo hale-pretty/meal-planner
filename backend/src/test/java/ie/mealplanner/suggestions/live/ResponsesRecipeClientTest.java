@@ -22,10 +22,11 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 import static org.springframework.test.web.client.response.MockRestResponseCreators.*;
 import static ie.mealplanner.suggestions.live.GenerationFailure.Category.*;
 
-class OpenAiRecipeClientTest {
+class ResponsesRecipeClientTest {
     private final ObjectMapper mapper = new ObjectMapper();
     private MockRestServiceServer server;
-    private OpenAiRecipeClient client;
+    private ResponsesRecipeClient client;
+    private final List<java.time.Duration> timeouts = new java.util.ArrayList<>();
     private final PreferenceRequest preferences = new PreferenceRequest(Cuisine.IRISH, MealType.DINNER, 2, 30,
             Diet.VEGAN, List.of("milk-whole"), null);
     private final List<LiveSuggestionProvider.CatalogIngredient> catalog = List.of(
@@ -34,7 +35,11 @@ class OpenAiRecipeClientTest {
     @BeforeEach void setup() {
         var builder = RestClient.builder().baseUrl("https://provider.invalid/v1").defaultHeader("Authorization", "Bearer test-only");
         server = MockRestServiceServer.bindTo(builder).build();
-        client = new OpenAiRecipeClient(builder.build(), mapper, "test-model");
+        var transport = builder.build();
+        client = new ResponsesRecipeClient(timeout -> {
+            timeouts.add(timeout);
+            return transport;
+        }, mapper, "test-model");
     }
 
     private ObjectNode batch() throws Exception {
@@ -62,6 +67,11 @@ class OpenAiRecipeClientTest {
 
     private void respond(String response) {
         server.expect(requestTo("https://provider.invalid/v1/responses"))
+                .andRespond(withSuccess(response, MediaType.APPLICATION_JSON));
+    }
+
+    private void respondForRepair(String response) {
+        server.expect(org.springframework.test.web.client.ExpectedCount.twice(), requestTo("https://provider.invalid/v1/responses"))
                 .andRespond(withSuccess(response, MediaType.APPLICATION_JSON));
     }
 
@@ -120,27 +130,27 @@ class OpenAiRecipeClientTest {
     void rejectsIncompatibleAndMalformedRecipes(Consumer<ObjectNode> mutation) throws Exception {
         ObjectNode batch = batch();
         mutation.accept((ObjectNode) batch.at("/recipes/0"));
-        respond(envelope(batch.toString()));
+        respondForRepair(envelope(batch.toString()));
         fails(INVALID_OUTPUT, preferences, catalog);
-        server.verify(); // exactly one request, no hidden repair or fallback
+        server.verify(); // exactly two requests, including the bounded repair
     }
 
     @Test void rejectsWrongCount() throws Exception {
         ObjectNode batch = batch();
         ((ArrayNode) batch.get("recipes")).remove(0);
-        respond(envelope(batch.toString()));
+        respondForRepair(envelope(batch.toString()));
         fails(INVALID_OUTPUT, preferences, catalog);
     }
 
     @Test void rejectsDuplicateNames() throws Exception {
         ObjectNode batch = batch();
         ((ObjectNode) batch.at("/recipes/1")).put("name", " POTATO SOUP ");
-        respond(envelope(batch.toString()));
+        respondForRepair(envelope(batch.toString()));
         fails(INVALID_OUTPUT, preferences, catalog);
     }
 
     @Test void independentlyEnforcesExclusions() throws Exception {
-        respond(envelope(batch().toString()));
+        respondForRepair(envelope(batch().toString()));
         fails(INVALID_OUTPUT, new PreferenceRequest(Cuisine.IRISH, MealType.DINNER, 2, 30,
                 Diet.NONE, List.of("potato-fresh"), null), catalog);
     }
@@ -150,12 +160,13 @@ class OpenAiRecipeClientTest {
         ingredient((ObjectNode) batch.at("/recipes/0")).put("code", "chicken-breast-raw");
         var expanded = new java.util.ArrayList<>(catalog);
         expanded.add(new LiveSuggestionProvider.CatalogIngredient("chicken-breast-raw", "Chicken", "raw"));
-        respond(envelope(batch.toString()));
+        respondForRepair(envelope(batch.toString()));
         fails(INVALID_OUTPUT, preferences, expanded);
     }
 
     @Test void anyCuisineAcceptsSupportedCuisine() throws Exception {
-        respond(envelope(batch().toString()));
+        server.expect(requestTo("https://provider.invalid/v1/responses"))
+                .andRespond(withSuccess(envelope(batch().toString()), MediaType.APPLICATION_JSON));
         assertThat(client.generate(new PreferenceRequest(Cuisine.ANY, MealType.DINNER, 2, 30, Diet.VEGAN,
                 List.of(), null), catalog).recipes()).hasSize(3);
     }
@@ -165,7 +176,7 @@ class OpenAiRecipeClientTest {
         ingredient((ObjectNode) batch.at("/recipes/0")).put("code", "egg-whole").put("unit", "EACH").put("quantity", 1.5);
         var expanded = new java.util.ArrayList<>(catalog);
         expanded.add(new LiveSuggestionProvider.CatalogIngredient("egg-whole", "Eggs", "whole"));
-        respond(envelope(batch.toString()));
+        respondForRepair(envelope(batch.toString()));
         fails(INVALID_OUTPUT, new PreferenceRequest(Cuisine.IRISH, MealType.DINNER, 2, 30, Diet.NONE, List.of(), null), expanded);
     }
 
@@ -173,7 +184,7 @@ class OpenAiRecipeClientTest {
         return Stream.of("not json", "{}", "null", "{\"recipes\":[]}", "{} {}", "{\"recipes\":[],\"recipes\":[]}");
     }
     @ParameterizedTest @MethodSource("invalidPayloads") void rejectsMalformedOutput(String output) throws Exception {
-        respond(envelope(output));
+        respondForRepair(envelope(output));
         fails(INVALID_OUTPUT, preferences, catalog);
     }
 
@@ -216,13 +227,57 @@ class OpenAiRecipeClientTest {
         fails(PROVIDER_FAILURE, preferences, catalog);
         server.verify();
     }
-    @Test void classifiesTransportTimeoutWithoutRetry() {
+    static Stream<java.io.IOException> transportTimeouts() {
+        return Stream.of(new SocketTimeoutException("sensitive provider text"),
+                new java.net.http.HttpTimeoutException("sensitive provider text"),
+                new java.net.http.HttpConnectTimeoutException("sensitive provider text"),
+                new java.io.IOException("sensitive wrapper", new java.util.concurrent.TimeoutException("sensitive provider text")));
+    }
+
+    @ParameterizedTest @MethodSource("transportTimeouts")
+    void classifiesTransportTimeoutWithoutRetry(java.io.IOException exception) {
         server.expect(requestTo("https://provider.invalid/v1/responses"))
-                .andRespond(withException(new SocketTimeoutException("sensitive provider text")));
+                .andRespond(withException(exception));
+        fails(TIMEOUT, preferences, catalog);
+        server.verify();
+    }
+
+    @Test void otherTransportFailuresRemainProviderFailures() {
+        server.expect(requestTo("https://provider.invalid/v1/responses"))
+                .andRespond(withException(new java.io.IOException("sensitive provider text")));
         fails(PROVIDER_FAILURE, preferences, catalog);
         server.verify();
     }
     @Test void emptyCatalogMakesNoCall() { fails(INVALID_OUTPUT, preferences, List.of()); server.verify(); }
+
+    @Test void repairsOneInvalidBatchAndTracksBothAttemptsWithinTheSameDeadline() throws Exception {
+        var invalid = batch();
+        ((ObjectNode) invalid.at("/recipes/0")).put("cuisine", "american");
+        server.expect(requestTo("https://provider.invalid/v1/responses"))
+                .andRespond(withSuccess(envelope(invalid.toString()), MediaType.APPLICATION_JSON));
+        server.expect(requestTo("https://provider.invalid/v1/responses")).andExpect(request -> {
+            var body = mapper.readTree(((org.springframework.mock.http.client.MockClientHttpRequest) request).getBodyAsString());
+            var input = mapper.readTree(body.path("input").asText());
+            assertThat(input.path("candidate").asText()).contains("american");
+            assertThat(input.path("validationReason").asText()).contains("failed structure or preference validation");
+            assertThat(input.at("/context/preferences/cuisine").asText()).isEqualTo("irish");
+        }).andRespond(withSuccess(envelope(batch().toString()), MediaType.APPLICATION_JSON));
+        var context = new GenerationContext(java.time.Duration.ofSeconds(5));
+        assertThat(client.generate(preferences, catalog, context).recipes()).hasSize(3);
+        assertThat(context.attempts.get()).isEqualTo(2);
+        assertThat(context.validationFailures.get()).isEqualTo(1);
+        assertThat(timeouts).hasSize(2);
+        assertThat(timeouts.get(1)).isLessThan(timeouts.get(0));
+        server.verify();
+    }
+
+    @Test void expiredDeadlinePreventsAnyHttpAttempt() {
+        var context = new GenerationContext(java.time.Duration.ZERO);
+        assertThatThrownBy(() -> client.generate(preferences, catalog, context))
+                .isInstanceOfSatisfying(GenerationFailure.class, e -> assertThat(e.category()).isEqualTo(GenerationFailure.Category.TIMEOUT));
+        assertThat(context.attempts.get()).isZero();
+        server.verify();
+    }
 
     private void fails(GenerationFailure.Category category, PreferenceRequest request,
             List<LiveSuggestionProvider.CatalogIngredient> ingredients) {

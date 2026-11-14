@@ -10,7 +10,7 @@ export type OptionsResponse = {
   maxCookingTimeMinutes: number[]
   ingredients: IngredientOption[]
   retailers: RetailerOption[]
-  generationMode: string
+  generationMode: 'sample' | 'live'
   defaults: {
     cuisine: string
     mealType: string
@@ -50,7 +50,7 @@ export function isOptionsResponse(value: unknown): value is OptionsResponse {
     && value.maxCookingTimeMinutes.every((minutes) => typeof minutes === 'number')
     && Array.isArray(value.ingredients) && value.ingredients.every(isIngredient)
     && Array.isArray(value.retailers) && value.retailers.every(isRetailer)
-    && typeof value.generationMode === 'string'
+    && (value.generationMode === 'sample' || value.generationMode === 'live')
     && typeof defaults.cuisine === 'string' && typeof defaults.mealType === 'string'
     && typeof defaults.servings === 'number' && typeof defaults.maxCookingTimeMinutes === 'number'
     && typeof defaults.diet === 'string' && Array.isArray(defaults.excludedIngredientCodes)

@@ -11,7 +11,7 @@ import static org.mockito.Mockito.*;
 class LiveSuggestionProviderTest {
     @Test void sendsOnlyClassifiedCompatibleNonExcludedIngredients() {
         var repository = mock(IngredientRepository.class);
-        var client = mock(OpenAiRecipeClient.class);
+        var client = mock(ResponsesRecipeClient.class);
         when(repository.findAllByOrderByNameAscCodeAsc()).thenReturn(List.of(
                 new Ingredient("potato-fresh", "Potatoes", "fresh"),
                 new Ingredient("chicken-breast-raw", "Chicken", "raw"),
@@ -20,7 +20,7 @@ class LiveSuggestionProviderTest {
                 new Ingredient("unclassified", "New ingredient", "unknown")));
         var request = new PreferenceRequest(Cuisine.ANY, MealType.DINNER, 2, 30, Diet.VEGAN, List.of("soy-sauce"), null);
         new LiveSuggestionProvider(repository, client).suggest(request);
-        verify(client).generate(request, List.of(new LiveSuggestionProvider.CatalogIngredient("potato-fresh", "Potatoes", "fresh")));
+        verify(client).generate(eq(request), eq(List.of(new LiveSuggestionProvider.CatalogIngredient("potato-fresh", "Potatoes", "fresh"))), any(GenerationContext.class));
     }
 
     @Test void fishSauceIsNotVegetarianAndAnimalProductsAreNotVegan() {

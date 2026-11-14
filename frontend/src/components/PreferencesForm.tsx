@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { OptionsResponse } from '../api/options'
-import { fetchMealSuggestions, type MealPreferences } from '../api/mealSuggestions'
+import { fetchMealSuggestions, SuggestionsError, type GenerationMode, type MealPreferences } from '../api/mealSuggestions'
 import { Link } from 'react-router'
 import { useMealPlan } from '../useMealPlan'
+import { Badge, Icon } from './Design'
 
 type PreferencesFormProps = { options: OptionsResponse }
 
@@ -24,8 +25,13 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
   const [ingredientSearch, setIngredientSearch] = useState('')
   const [suggestionsPreferences, setSuggestionsPreferences] = useState<MealPreferences | null>(null)
   const [loading, setLoading] = useState(false)
-  const [requestError, setRequestError] = useState(false)
+  const [requestError, setRequestError] = useState<SuggestionsError | null>(null)
+  const [requestMode, setRequestMode] = useState<GenerationMode>(options.generationMode)
+  const abortRequest = useRef<AbortController | null>(null)
   const requestInFlight = useRef(false)
+  const form = useRef<HTMLFormElement | null>(null)
+
+  useEffect(() => () => abortRequest.current?.abort(), [])
 
   useEffect(() => {
     if (preferences && JSON.stringify(preferences) !== JSON.stringify(reconciledPreferences)) setPreferences(reconciledPreferences)
@@ -57,47 +63,59 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    await generate(options.generationMode)
+  }
+
+  async function generate(mode: GenerationMode) {
+    if (!form.current?.reportValidity()) return
     if (requestInFlight.current) return
     requestInFlight.current = true
+    const controller = new AbortController()
+    abortRequest.current = controller
+    setRequestMode(mode)
     const submittedPreferences: MealPreferences = reconciledPreferences
     const requestGeneration = beginRequest()
-    setLoading(true); setRequestError(false)
+    setLoading(true); setRequestError(null)
     try {
-      const response = await fetchMealSuggestions(submittedPreferences)
-      if (!isCurrentRequest(requestGeneration)) return
+      const response = await fetchMealSuggestions(submittedPreferences, mode, controller.signal)
+      if (controller.signal.aborted || !isCurrentRequest(requestGeneration)) return
       setSuggestions(response); setSuggestionsPreferences(submittedPreferences)
-    } catch {
-      if (isCurrentRequest(requestGeneration)) setRequestError(true)
+    } catch (error) {
+      if (!controller.signal.aborted && isCurrentRequest(requestGeneration)) {
+        setRequestError(error instanceof SuggestionsError ? error : new SuggestionsError('We couldn’t load meal ideas. Please try again.'))
+      }
     } finally {
       requestInFlight.current = false
-      if (isCurrentRequest(requestGeneration)) setLoading(false)
+      if (!controller.signal.aborted && isCurrentRequest(requestGeneration)) setLoading(false)
     }
   }
 
   return (
-    <section aria-labelledby="preferences-heading" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <h2 id="preferences-heading" className="text-2xl font-semibold text-slate-950">Your meal preferences</h2>
-      <p className="mt-2 leading-relaxed text-slate-600">Choose a few details to shape your meal ideas.</p>
+    <div className="discovery-layout">
+    <section aria-labelledby="preferences-heading" className="panel preferences-panel">
+      <p className="eyebrow"><Icon name="spark" /> MAKE IT YOURS</p>
+      <h2 id="preferences-heading" className="section-heading">Your meal preferences</h2>
+      <p className="mt-2 leading-relaxed text-muted">Tell us what you like and how long you have to cook.</p>
 
-      <form onSubmit={submit} className="mt-8 space-y-6">
-        <div className="grid gap-6 sm:grid-cols-2">
-          <label className="block font-medium text-slate-800">
+      <form ref={form} onSubmit={submit} className="preferences-form">
+        <div className="preference-fields">
+          <label className="block font-medium text-ink">
             Cuisine
             <select value={cuisine} onChange={(event) => updatePreferences({ cuisine: event.target.value })}
-              className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
+              className="mt-2 block w-full rounded-lg border border-line-strong bg-white px-3 py-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
               {options.cuisines.map((choice) => <option key={choice.code} value={choice.code}>{choice.label}</option>)}
             </select>
           </label>
 
-          <label className="block font-medium text-slate-800">
+          <label className="block font-medium text-ink">
             Meal type
             <select value={mealType} onChange={(event) => updatePreferences({ mealType: event.target.value })}
-              className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
+              className="mt-2 block w-full rounded-lg border border-line-strong bg-white px-3 py-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
               {options.mealTypes.map((choice) => <option key={choice.code} value={choice.code}>{choice.label}</option>)}
             </select>
           </label>
 
-          <label className="block font-medium text-slate-800">
+          <label className="block font-medium text-ink">
             Servings
             <input type="number" min={options.servings.min} max={options.servings.max} step={1} required inputMode="numeric"
               value={servingsInput} onChange={(event) => {
@@ -106,22 +124,22 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
                 const parsed = Number(value)
                 if (Number.isInteger(parsed) && parsed >= options.servings.min && parsed <= options.servings.max) updatePreferences({ servings: parsed })
               }}
-              className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800" />
-            <span className="mt-1 block text-sm font-normal text-slate-500">Choose {options.servings.min}–{options.servings.max} servings.</span>
+              className="mt-2 block w-full rounded-lg border border-line-strong bg-white px-3 py-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" />
+            <span className="mt-1 block text-sm font-normal text-muted">Choose {options.servings.min}–{options.servings.max} servings.</span>
           </label>
 
-          <label className="block font-medium text-slate-800">
+          <label className="block font-medium text-ink">
             Maximum cooking time
             <select value={cookingTime} onChange={(event) => updatePreferences({ maxCookingTimeMinutes: Number(event.target.value) })}
-              className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
+              className="mt-2 block w-full rounded-lg border border-line-strong bg-white px-3 py-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
               {options.maxCookingTimeMinutes.map((minutes) => <option key={minutes} value={minutes}>{minutes} minutes</option>)}
             </select>
           </label>
 
-          <label className="block font-medium text-slate-800">
+          <label className="block font-medium text-ink">
             Diet
             <select value={diet} onChange={(event) => updatePreferences({ diet: event.target.value })}
-              className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
+              className="mt-2 block w-full rounded-lg border border-line-strong bg-white px-3 py-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
               {options.diets.map((choice) => <option key={choice.code} value={choice.code}>{choice.label}</option>)}
             </select>
           </label>
@@ -129,41 +147,41 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
         </div>
 
         <div>
-          <label htmlFor="ingredient-search" className="block font-medium text-slate-800">Ingredients to exclude</label>
-          <p id="ingredient-help" className="mt-1 text-sm leading-relaxed text-slate-500">
-            Search by ingredient name or form, then choose it to add it to your exclusions.
+          <label htmlFor="ingredient-search" className="block font-medium text-ink">Ingredients to exclude</label>
+          <p id="ingredient-help" className="mt-1 text-sm leading-relaxed text-muted">
+            Choose ingredients to leave out of your meal ideas. Search by name or type, such as canned.
           </p>
           <input id="ingredient-search" type="search" autoComplete="off" value={ingredientSearch}
             onChange={(event) => setIngredientSearch(event.target.value)} aria-describedby="ingredient-help"
             placeholder="For example, tomato or canned"
-            className="mt-3 block w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-950 placeholder:text-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800" />
+            className="mt-3 block w-full rounded-lg border border-line-strong bg-white px-3 py-3 text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" />
 
           {search && (
             matchingIngredients.length > 0 ? (
-              <ul aria-label="Matching ingredients" className="mt-2 max-h-56 overflow-y-auto rounded-lg border border-slate-200 bg-white p-1">
+              <ul aria-label="Matching ingredients" className="mt-2 max-h-56 overflow-y-auto rounded-lg border border-line bg-white p-1">
                 {matchingIngredients.map((ingredient) => (
                   <li key={ingredient.code}>
                     <button type="button" onClick={() => addIngredient(ingredient.code)}
                       aria-label={`Add ${ingredient.name} (${ingredient.form}) to exclusions`}
-                      className="w-full rounded-md px-3 py-2 text-left text-slate-800 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-emerald-800">
+                      className="w-full rounded-md px-3 py-2 text-left text-ink hover:bg-orange-wash focus-visible:outline-2 focus-visible:outline-primary">
                       <span className="font-medium">{ingredient.name}</span>
-                      <span className="ml-2 text-sm text-slate-500">{ingredient.form}</span>
+                      <span className="ml-2 text-sm text-muted">{ingredient.form}</span>
                     </button>
                   </li>
                 ))}
               </ul>
-            ) : <p role="status" className="mt-2 text-sm text-slate-600">No matching ingredients.</p>
+            ) : <p role="status" className="mt-2 text-sm text-muted">No ingredients found. Try another name or type.</p>
           )}
 
           {selectedIngredients.length > 0 && (
             <ul aria-label="Excluded ingredients" className="mt-4 flex flex-wrap gap-2">
               {selectedIngredients.map((ingredient) => (
                 <li key={ingredient.code}>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 py-1 pl-3 pr-1 text-sm text-emerald-950">
-                    {ingredient.name} <span className="text-emerald-800">{ingredient.form}</span>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-orange-wash py-1 pl-3 pr-1 text-sm text-primary-hover">
+                    {ingredient.name} <span className="text-primary">{ingredient.form}</span>
                     <button type="button" onClick={() => removeIngredient(ingredient.code)}
                       aria-label={`Remove ${ingredient.name} ${ingredient.form} from exclusions`}
-                      className="rounded-full p-1 font-bold hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-emerald-800">×</button>
+                      className="rounded-full p-1 font-bold hover:bg-peach focus-visible:outline-2 focus-visible:outline-primary">×</button>
                   </span>
                 </li>
               ))}
@@ -171,27 +189,46 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
           )}
         </div>
         <button type="submit" disabled={loading}
-          className="rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-900 disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-800">
-          {loading ? 'Finding meal ideas…' : 'Find meal ideas'}
+          className="button-primary generate-button">
+          <Icon name="spark" />{loading ? 'Finding meal ideas…' : options.generationMode === 'live' ? 'Create AI meal ideas' : 'Find meal ideas'}
         </button>
-        {loading && <p role="status" className="text-slate-600">Finding sample meal ideas…</p>}
-        {requestError && <p role="alert" className="text-red-800">We couldn’t load meal ideas. Your preferences{suggestions ? ' and previous suggestions are still here' : ' are unchanged'}; please try again.</p>}
-        {suggestions && <section aria-labelledby="suggestions-heading" className="border-t border-slate-200 pt-6">
-          <h3 id="suggestions-heading" className="text-xl font-semibold text-slate-950">Sample meal ideas</h3>
-          {suggestionsPreferences && JSON.stringify(reconciledPreferences) !== JSON.stringify(suggestionsPreferences)
-            && <p className="mt-2 text-sm text-amber-800">These suggestions reflect your earlier preferences. Find meal ideas again to refresh them.</p>}
-          <p className="mt-2 text-slate-600">{suggestions.message}</p>
-          {suggestions.recipes.length === 0 ? <p role="status" className="mt-4 rounded-lg bg-slate-50 p-4 text-slate-700">No meals found. Try changing your preferences.</p>
-            : <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{suggestions.recipes.map((recipe) => <li key={recipe.code} className="rounded-xl border border-slate-200 p-5">
-              <span className="text-xs font-semibold uppercase tracking-wide text-emerald-800">Sample recipe</span>
-              <h4 className="mt-2 text-lg font-semibold text-slate-950">{recipe.name}</h4>
-              <p className="mt-2 text-sm text-slate-600">{recipe.description}</p>
-              <p className="mt-3 text-sm text-slate-700">{recipe.cuisine} · {recipe.mealType} · {recipe.cookingTimeMinutes} min · {recipe.servings} servings</p>
-              {recipe.dietLabels.length > 0 && <p className="mt-1 text-sm text-slate-600">{recipe.dietLabels.join(', ')}</p>}
-              <Link to={`/recipes/${encodeURIComponent(recipe.code)}`} className="mt-4 inline-block font-semibold text-emerald-800 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">View recipe: {recipe.name}</Link>
-            </li>)}</ul>}
-        </section>}
+        {options.generationMode === 'live' && <button type="button" disabled={loading} onClick={() => void generate('sample')}
+          className="sample-button">
+          Browse sample recipes
+        </button>}
+        {loading && <p role="status" className="text-muted loading-label">{requestMode === 'live' ? 'Creating recipes to match your choices…' : 'Looking for matching sample recipes…'}</p>}
+        {requestError && <div role="alert" className="notice notice-error space-y-2">
+          <p>{requestError.message} {suggestions ? 'Your preferences and previous meal ideas are unchanged.' : 'Your preferences are unchanged.'}</p>
+          {requestError.retryAfterSeconds && <p>Wait {requestError.retryAfterSeconds} seconds before trying AI recipes again, or browse sample recipes now.</p>}
+          {requestError.requestId && <p className="text-sm">Request ID: {requestError.requestId}</p>}
+          <button type="button" disabled={loading} className="font-semibold underline" onClick={() => void generate(requestMode)}>Retry meal ideas</button>
+        </div>}
       </form>
     </section>
+    <div className="discovery-results" aria-busy={loading}>
+        {suggestions ? <section aria-labelledby="suggestions-heading">
+          <div className="results-heading"><p className="eyebrow">PICK WHAT YOU’LL COOK</p><Badge sage>{suggestions.recipes.length} to choose from</Badge></div>
+          <h2 id="suggestions-heading" className="section-heading">{suggestions.generationMode === 'live' ? 'Your meal ideas' : 'Sample meal ideas'}</h2>
+          {suggestionsPreferences && JSON.stringify(reconciledPreferences) !== JSON.stringify(suggestionsPreferences)
+            && <p className="mt-2 text-sm text-amber-800">These recipes use your previous choices. Find meal ideas again to apply your changes.</p>}
+          <p className="mt-2 text-muted">{suggestions.message}</p>
+          {suggestions.recipes.length === 0 ? <p role="status" className="mt-4 rounded-lg bg-cream p-4 text-ink">No recipes match these choices. Try another cuisine or allow more cooking time.</p>
+            : <ul className="recipe-grid">{suggestions.recipes.map((recipe, index) => <li key={recipe.code} className="recipe-card">
+              <div className="recipe-card-photo"><img src={`/images/${index % 3 === 0 ? 'kitchen' : index % 3 === 1 ? 'pasta' : 'bowl'}-inspiration.jpg`} alt="" width="800" height="500" loading="lazy" /><span>Illustrative photo · not this recipe</span></div>
+              <div className="recipe-card-body">
+              <span className="text-xs font-semibold uppercase tracking-wide text-primary">{suggestions.generationMode === 'live' ? 'AI-generated recipe' : 'Sample recipe'}</span>
+              <h3 className="mt-2 text-lg font-semibold text-ink">{recipe.name}</h3>
+              <p className="mt-2 text-sm text-muted">{recipe.description}</p>
+              <div className="recipe-meta"><span><Icon name="clock" />{recipe.cookingTimeMinutes} min</span><span><Icon name="people" />{recipe.servings} {recipe.servings === 1 ? 'serving' : 'servings'}</span></div>
+              <p className="recipe-category">{recipe.cuisine} · {recipe.mealType}</p>
+              {recipe.dietLabels.length > 0 && <p className="mt-1 text-sm text-muted">{recipe.dietLabels.join(', ')}</p>}
+              <Link to={`/recipes/${encodeURIComponent(recipe.code)}`} className="recipe-link" aria-label={`View recipe: ${recipe.name}`}>View recipe <Icon name="arrow" /></Link></div>
+            </li>)}</ul>}
+        </section> : loading ? <div className="pending-results" aria-hidden="true"><p className="eyebrow">MATCHING YOUR PREFERENCES</p><h2 className="section-heading">Finding your next meal…</h2><div className="recipe-grid">{[0, 1].map((index) => <div className="panel recipe-skeleton" key={index}><div /><span /><span /><span /></div>)}</div></div> : <section className="ideas-empty" aria-labelledby="ideas-empty-heading">
+          <span className="empty-icon"><Icon name="ideas" /></span><p className="eyebrow uppercase">Pick a dish.</p><h2 id="ideas-empty-heading">We’ll help you shop.</h2><p>Choose your cuisine, cooking time, and diet to see recipes that fit.</p>
+          <div className="how-it-works"><span><b>01</b> Set preferences</span><span><b>02</b> Pick a recipe</span><span><b>03</b> Make your list</span></div>
+        </section>}
+    </div>
+    </div>
   )
 }

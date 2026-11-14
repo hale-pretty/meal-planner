@@ -76,10 +76,64 @@ beforeEach(() => {
 })
 
 describe('preference options and form', () => {
+  it('generates live recipes, preserves them on a limit error, and explicitly recovers with samples', async () => {
+    const user = userEvent.setup()
+    const recipe = { code: 'live-1', name: 'Generated soup', description: 'A meal.', cuisine: 'irish', mealType: 'dinner',
+      servings: 2, cookingTimeMinutes: 20, dietLabels: ['vegan'], ingredients: [], steps: [] }
+    fetchMock.mockResolvedValueOnce(optionsResponse({ ...options, generationMode: 'live' }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ generationMode: 'live', message: 'Generated meals.', recipes: [recipe] })))
+      .mockResolvedValueOnce(new Response('{}', { status: 429, headers: { 'Retry-After': '120', 'X-Request-ID': 'test-request' } }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ generationMode: 'sample', message: 'Sample meals.', recipes: [{ ...recipe, code: 'sample-1', name: 'Sample soup' }] })))
+    renderPage()
+    await user.click(await screen.findByRole('button', { name: 'Create AI meal ideas' }))
+    expect(await screen.findByRole('heading', { name: 'Your meal ideas' })).toBeInTheDocument()
+    expect(screen.getByText('AI-generated recipe')).toBeInTheDocument()
+    expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body)).generationMode).toBe('live')
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Cuisine' }), 'irish')
+    await user.click(screen.getByRole('button', { name: 'Create AI meal ideas' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('120 seconds')
+    expect(screen.getByRole('alert')).toHaveTextContent('test-request')
+    expect(screen.getByText('Generated soup')).toBeInTheDocument()
+    expect(screen.getByRole('combobox', { name: 'Cuisine' })).toHaveValue('irish')
+    await user.click(screen.getByRole('button', { name: 'Browse sample recipes' }))
+    expect(await screen.findByRole('heading', { name: 'Sample meal ideas' })).toBeInTheDocument()
+    expect(screen.getByText('Sample soup')).toBeInTheDocument()
+    expect(JSON.parse(String(fetchMock.mock.calls[3][1]?.body)).generationMode).toBe('sample')
+    expect(screen.queryByText('Generated soup')).not.toBeInTheDocument()
+  })
+
+  it('disables both actions during live work and aborts on unmount', async () => {
+    const user = userEvent.setup()
+    fetchMock.mockResolvedValueOnce(optionsResponse({ ...options, generationMode: 'live' }))
+      .mockReturnValueOnce(new Promise(() => {}))
+    const view = renderPage()
+    await user.click(await screen.findByRole('button', { name: 'Create AI meal ideas' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Creating recipes to match your choices')
+    expect(screen.getByRole('button', { name: 'Finding meal ideas…' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Browse sample recipes' })).toBeDisabled()
+    const signal = fetchMock.mock.calls[1][1]?.signal
+    view.unmount()
+    expect(signal?.aborted).toBe(true)
+  })
+
+  it('retries a failed live request only after the visitor clicks retry', async () => {
+    const user = userEvent.setup()
+    fetchMock.mockResolvedValueOnce(optionsResponse({ ...options, generationMode: 'live' }))
+      .mockResolvedValueOnce(new Response('{}', { status: 504 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ generationMode: 'live', message: 'Recovered', recipes: [] })))
+    renderPage()
+    await user.click(await screen.findByRole('button', { name: 'Create AI meal ideas' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('took too long')
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    await user.click(screen.getByRole('button', { name: 'Retry meal ideas' }))
+    expect(await screen.findByText('Recovered')).toBeInTheDocument()
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+  })
+
   it('shows a loading state while options are being fetched', () => {
     fetchMock.mockReturnValue(new Promise(() => {}))
     renderPage()
-    expect(screen.getByRole('status')).toHaveTextContent('Loading your options')
+    expect(screen.getByRole('status')).toHaveTextContent('Loading meal preferences')
     expect(fetchMock).toHaveBeenCalledWith('/api/v1/options', { signal: expect.any(AbortSignal) })
   })
 
@@ -226,7 +280,7 @@ describe('preference options and form', () => {
     renderPage()
     const search = await screen.findByRole('searchbox', { name: 'Ingredients to exclude' })
     await user.type(search, 'not-in-catalog')
-    expect(screen.getByRole('status')).toHaveTextContent('No matching ingredients')
+    expect(screen.getByRole('status')).toHaveTextContent('No ingredients found')
   })
 
   it('offers a manual retry after options cannot be loaded', async () => {
@@ -234,8 +288,8 @@ describe('preference options and form', () => {
     fetchMock.mockRejectedValueOnce(new TypeError('offline')).mockResolvedValueOnce(optionsResponse())
     renderPage()
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('couldn’t load the available choices')
-    await user.click(screen.getByRole('button', { name: 'Retry loading options' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('couldn’t load meal preferences')
+    await user.click(screen.getByRole('button', { name: 'Try again' }))
     expect(await screen.findByRole('combobox', { name: 'Cuisine' })).toHaveValue('any')
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
   })
@@ -243,7 +297,7 @@ describe('preference options and form', () => {
   it('reports a malformed options response as a retryable loading error', async () => {
     fetchMock.mockResolvedValue(optionsResponse({ cuisines: [] }))
     renderPage()
-    expect(await screen.findByRole('alert')).toHaveTextContent('couldn’t load the available choices')
+    expect(await screen.findByRole('alert')).toHaveTextContent('couldn’t load meal preferences')
   })
 
   it('submits preferences and renders sample suggestions', async () => {
@@ -275,10 +329,10 @@ describe('preference options and form', () => {
     expect(await screen.findByText('First idea')).toBeInTheDocument()
     await user.selectOptions(cuisine, 'vietnamese')
     await user.click(screen.getByRole('button', { name: 'Find meal ideas' }))
-    expect(await screen.findByRole('alert')).toHaveTextContent('previous suggestions are still here')
+    expect(await screen.findByRole('alert')).toHaveTextContent('previous meal ideas are unchanged')
     expect(cuisine).toHaveValue('vietnamese')
     expect(screen.getByText('First idea')).toBeInTheDocument()
-    expect(screen.getByText(/earlier preferences/)).toBeInTheDocument()
+    expect(screen.getByText(/previous choices/)).toBeInTheDocument()
   })
 
   it('shows loading and empty result states, then replaces them on regeneration', async () => {
@@ -288,9 +342,9 @@ describe('preference options and form', () => {
       .mockResolvedValueOnce(new Response(JSON.stringify({ generationMode: 'sample', message: 'Fresh ideas.', recipes: [{ code: 'next', name: 'New idea', description: 'Another meal.', cuisine: 'american', mealType: 'dinner', servings: 2, cookingTimeMinutes: 20, dietLabels: [], ingredients: [], steps: [] }] }), { status: 200 }))
     renderPage()
     await user.click(await screen.findByRole('button', { name: 'Find meal ideas' }))
-    expect(screen.getByRole('status')).toHaveTextContent('Finding sample meal ideas')
+    expect(screen.getByRole('status')).toHaveTextContent('Looking for matching sample recipes')
     release?.(new Response(JSON.stringify({ generationMode: 'sample', message: 'No sample meals match.', recipes: [] }), { status: 200 }))
-    expect(await screen.findByText('No meals found. Try changing your preferences.')).toBeInTheDocument()
+    expect(await screen.findByText('No recipes match these choices. Try another cuisine or allow more cooking time.')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Find meal ideas' }))
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3))
     expect(await screen.findByText('New idea')).toBeInTheDocument()

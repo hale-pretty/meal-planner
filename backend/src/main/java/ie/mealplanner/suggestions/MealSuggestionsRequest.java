@@ -8,7 +8,11 @@ import java.util.List;
 
 /** Meal discovery inputs. Retailer selection belongs to the later shopping step. */
 public record MealSuggestionsRequest(Cuisine cuisine, MealType mealType, Integer servings,
-        Integer maxCookingTimeMinutes, Diet diet, List<String> excludedIngredientCodes) {
+        Integer maxCookingTimeMinutes, Diet diet, List<String> excludedIngredientCodes, String generationMode) {
+    public MealSuggestionsRequest(Cuisine cuisine, MealType mealType, Integer servings,
+            Integer maxCookingTimeMinutes, Diet diet, List<String> excludedIngredientCodes) {
+        this(cuisine, mealType, servings, maxCookingTimeMinutes, diet, excludedIngredientCodes, null);
+    }
     PreferenceRequest toPreferenceRequest() {
         return new PreferenceRequest(cuisine, mealType, servings, maxCookingTimeMinutes,
                 diet, excludedIngredientCodes, null);

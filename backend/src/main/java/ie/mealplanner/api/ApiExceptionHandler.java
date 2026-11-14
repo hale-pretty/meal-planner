@@ -2,6 +2,10 @@ package ie.mealplanner.api;
 
 import ie.mealplanner.preferences.InvalidPreferencesException;
 import ie.mealplanner.productmatches.InvalidProductMatchesException;
+import ie.mealplanner.suggestions.live.GenerationFailure;
+import ie.mealplanner.suggestions.live.GenerationContext;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.dao.DataAccessException;
@@ -15,6 +19,16 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 
 @RestControllerAdvice
 public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
+    @ExceptionHandler(GenerationFailure.class)
+    ResponseEntity<Object> generationFailed(GenerationFailure failure) {
+        var category = failure.category();
+        var result = response(category.status, category.code, category.message, List.of());
+        if (failure.retryAfterSeconds() > 0) {
+            return ResponseEntity.status(category.status).header("Retry-After", Long.toString(failure.retryAfterSeconds()))
+                    .body(result.getBody());
+        }
+        return result;
+    }
     @ExceptionHandler(InvalidPreferencesException.class)
     ResponseEntity<Object> invalidPreferences(InvalidPreferencesException exception) {
         return response(400, "INVALID_PREFERENCES", "Check your preferences", exception.fieldErrors());
@@ -57,10 +71,19 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
                 ? (productMatchRequest ? "INVALID_PRODUCT_MATCH_REQUEST" : "INVALID_PREFERENCES")
                 : "REQUEST_ERROR";
         // Never serialize framework ProblemDetails, binding values, or exception messages.
-        return new ResponseEntity<>(new ErrorResponse(code, "Check the request", UUID.randomUUID(), List.of()), headers, status);
+        return new ResponseEntity<>(new ErrorResponse(code, "Check the request", requestId(code), List.of()), headers, status);
     }
 
     private ResponseEntity<Object> response(int status, String code, String message, List<FieldError> fields) {
-        return ResponseEntity.status(status).body(new ErrorResponse(code, message, UUID.randomUUID(), fields));
+        return ResponseEntity.status(status).body(new ErrorResponse(code, message, requestId(code), fields));
+    }
+
+    private UUID requestId(String code) {
+        if (RequestContextHolder.getRequestAttributes() instanceof ServletRequestAttributes attributes) {
+            var request = attributes.getRequest();
+            request.setAttribute("mealGenerationError", code);
+            if (request.getAttribute(GenerationContext.ATTRIBUTE) instanceof GenerationContext context) return context.requestId;
+        }
+        return UUID.randomUUID();
     }
 }

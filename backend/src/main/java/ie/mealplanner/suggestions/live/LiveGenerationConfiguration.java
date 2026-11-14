@@ -16,15 +16,32 @@ import ie.mealplanner.catalog.IngredientRepository;
 public class LiveGenerationConfiguration {
     @Bean
     LiveSuggestionProvider liveSuggestionProvider(Environment environment, IngredientRepository ingredients,
-            ObjectMapper mapper) {
-        String key = required(environment, "meal-planner.live.api-key");
-        String model = required(environment, "meal-planner.live.model");
-        var factory = new JdkClientHttpRequestFactory(HttpClient.newBuilder()
-                .connectTimeout(Duration.ofSeconds(5)).build());
-        factory.setReadTimeout(Duration.ofSeconds(25));
-        var client = RestClient.builder().baseUrl("https://api.openai.com/v1")
-                .defaultHeader("Authorization", "Bearer " + key).requestFactory(factory).build();
-        return new LiveSuggestionProvider(ingredients, new OpenAiRecipeClient(client, mapper, model));
+            ObjectMapper mapper, RestClient.Builder restClients) {
+        String provider = required(environment, "meal-planner.live.provider");
+        String prefix;
+        String baseUrl;
+        switch (provider) {
+            case "openai" -> {
+                prefix = "meal-planner.live";
+                baseUrl = "https://api.openai.com/v1";
+            }
+            case "deepseek" -> {
+                prefix = "meal-planner.live.deepseek";
+                baseUrl = "https://api.deepseek.com";
+            }
+            default -> throw new IllegalStateException("Set meal-planner.live.provider to openai or deepseek");
+        }
+        String key = required(environment, prefix + ".api-key");
+        String model = required(environment, prefix + ".model");
+        var configuredClient = restClients.clone().baseUrl(baseUrl)
+                .defaultHeader("Authorization", "Bearer " + key);
+        var http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
+        var recipes = new ResponsesRecipeClient(timeout -> {
+            var factory = new JdkClientHttpRequestFactory(http);
+            factory.setReadTimeout(timeout);
+            return configuredClient.clone().requestFactory(factory).build();
+        }, mapper, model);
+        return new LiveSuggestionProvider(ingredients, recipes);
     }
 
     private static String required(Environment environment, String property) {

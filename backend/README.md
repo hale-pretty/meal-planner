@@ -262,35 +262,71 @@ Before review/commit, check changed files for secrets and ensure only placeholde
 
 See the [development plan](../DEVELOPMENT_PLAN.md) for actual T03/T04 results, including any remaining blockers. Earlier T01 sandbox failures remain historical records there; they do not describe the later successful JDK 21/Testcontainers runs.
 
-## T13: internal live suggestion adapter
+## Live generation — T13/T14
 
-`POST /api/v1/meal-suggestions` and `GET /api/v1/options` remain sample-only, even when the internal adapter is enabled. No frontend changes are required. T14 will add routing, anonymous usage limits, a 30-second overall deadline, one bounded repair attempt, and explicit recovery before visitors can use live generation.
+The shared `SuggestionProvider` contract supports sample and live recipe responses. The ingredient repository loads the catalog using `@Transactional(readOnly = true)`. The live provider filters these ordinary column values after the query returns, then calls the selected provider through the shared `ResponsesRecipeClient` and Spring `RestClient`. The live worker runs outside an enclosing database transaction.
 
-The shared `SuggestionProvider` contract accepts validated preferences and returns the existing recipe response. `SampleSuggestionProvider` preserves sample filtering and serving scaling. The ingredient repository loads the catalog in a read-only transaction. `LiveSuggestionProvider` filters the rows after the query returns, then calls OpenAI through Spring `RestClient`. Call the provider outside any enclosing database transaction so the catalog transaction ends before the HTTP request.
-
-Optional backend environment settings (also supported by the ignored root `.env` during `bootRun`):
+Configure the backend using environment variables or the ignored root `.env` with `./gradlew bootRun`.
 
 | Setting | Default | Behavior |
 | --- | --- | --- |
-| `LIVE_GENERATION_ENABLED` | `false` | Registers the internal live provider only when true; does not enable an HTTP path |
-| `OPENAI_API_KEY` | Empty | Required and nonblank when enabled; backend-only |
-| `OPENAI_MODEL` | Empty | Required and nonblank when enabled; explicitly select a model supporting Structured Outputs |
+| `LIVE_GENERATION_ENABLED` | `false` | Enables live generation and makes it the default suggestion mode |
+| `LIVE_GENERATION_PROVIDER` | Empty | Required when enabled; selects `openai` or `deepseek` |
+| `OPENAI_API_KEY` | Empty | Required when enabled with `openai` |
+| `OPENAI_MODEL` | Empty | Required with `openai`, using a Structured Outputs compatible model |
+| `DEEPSEEK_API_KEY` | Empty | Required when enabled with `deepseek` |
+| `DEEPSEEK_MODEL` | Empty | Required with `deepseek`, using a Responses API compatible model |
+| `LIVE_REQUESTS_PER_IP_PER_HOUR` | `5` | Positive generation limit per connection IP per UTC hour |
+| `LIVE_REQUESTS_PER_DAY` | `20` | Positive generation limit across the backend per UTC day |
 
-Do not place provider settings in frontend variables. Tests use fake credentials and mocked HTTP; they do not load `.env` or contact OpenAI. There is no live smoke-test command in T13, and no paid calls were performed.
+`GET /api/v1/options` advertises the configured default in `generationMode`. `POST /api/v1/meal-suggestions` accepts an optional `generationMode` of `live` or `sample`. Omitting it selects the configured default. Explicit samples are always available. An explicit live request while disabled returns `503 GENERATION_UNAVAILABLE`; unknown modes return `400 INVALID_PREFERENCES`.
 
-The adapter sends a non-streaming Responses API request with `store: false`, strict `text.format` JSON Schema, and a 6,000 output-token ceiling. Connect timeout is five seconds and read timeout is 25 seconds; these transport timeouts do not implement T14's end-to-end generation deadline. Each invocation makes one request without repair or retry. Refusals, incomplete generation, invalid output, and provider errors have internal categories; provider bodies and exception causes are discarded. The existing HTTP error handler sanitizes unexpected failures; visitor-facing generation errors belong to T14. `store: false` does not claim zero provider retention.
+Anonymous counters live in memory per backend instance and reset on restart. Admission is atomic. An admitted live generation consumes one hourly and daily slot even if generation fails, and may make up to two provider calls including repair. Invalid preferences, samples, and requests rejected by limits or worker capacity consume no slots. UTC hour/day boundaries reset their corresponding counters. Twenty daily generations can therefore make up to forty provider calls. The positive limits can be adjusted in configuration.
 
-Java revalidates structure and business rules before returning any recipes. Exactly three distinct recipe names are required, with supported cuisine, matching meal type/servings, bounded cooking time, positive quantities, supported units, contiguous instruction numbers, and compatible ingredient identities. A single invalid recipe rejects the entire batch. Ingredient names/forms and diet labels come from backend catalog/policy data; recipe IDs are assigned by the backend. Product links, pack information, and retailer data are excluded from generation context.
+Provider selection uses fixed API origins, `https://api.openai.com/v1` and `https://api.deepseek.com`, with the `/responses` endpoint. Only the selected provider's key and model are used. Set `LIVE_GENERATION_PROVIDER` explicitly in private environment configuration when enabling live generation. Both providers use the shared recipe validation, deadline, repair and usage controls. Unsupported provider values fail startup when live generation is enabled.
 
-`IngredientPolicy` explicitly classifies all 28 seeded ingredients. Fish sauce, meat and fish are not vegetarian; eggs and dairy are not vegan. Classification follows the project's generic ingredient/sample assumptions (including vegetarian cheddar); it is not a guarantee about a particular retail product or allergens. Solids use G/KG, liquids use ML/L, and eggs use whole EACH counts. New ingredient codes remain unavailable to live generation until classified. A database integration test requires policy coverage for the seeded catalog. Updating the policy requires review of the ingredient's exact form, diet assumptions, and units.
+To switch locally, enter these values in the ignored root `.env` and restart the backend:
 
-Schema and Java checks cannot prove culinary suitability or detect every ingredient implied by free-text instructions. Real generated American, Irish and Vietnamese examples, cooking practicality, and instruction consistency still need evaluation when a live smoke test is separately authorized.
-
-Repeat checks from `backend/`:
-
-```sh
-./gradlew test --tests 'ie.mealplanner.suggestions.live.*' --tests 'ie.mealplanner.suggestions.MealSuggestionsServiceTest' --tests 'ie.mealplanner.suggestions.GenerationFailureResponseTest'
-./gradlew clean build
+```dotenv
+LIVE_GENERATION_ENABLED=true
+LIVE_GENERATION_PROVIDER=deepseek
+DEEPSEEK_API_KEY=your-key
+DEEPSEEK_MODEL=your-responses-compatible-model
 ```
 
-The full build requires Docker for disposable PostgreSQL integration tests. Mocked tests cover outgoing preferences/schema, malformed and incompatible output, refusal, incomplete generation, provider HTTP errors and transport timeouts, configuration, and sanitized failures. Integration tests verify catalog policy coverage and that enabling the adapter leaves the visitor APIs on sample mode without exposing provider configuration.
+DeepSeek documents `deepseek-flash` and `deepseek-v4-pro` for Responses API requests as reviewed on 11 November 2026. Select a model available to your account. DeepSeek's [Responses API guide](https://api-docs.deepseek.com/guides/responses_api/) documents compatible JSON Schema output and response envelopes. Provider latency and generated meal quality require the manual real-provider check below.
+
+Client identity uses the direct remote address, with forwarded headers disabled for the current direct-server setup. Visitors sharing an address share the hourly quota. Deployments behind a proxy or with multiple instances need a deliberate identity and shared-limit design.
+
+Two live workers run with no queue. Additional concurrent live work returns `503 GENERATION_BUSY`. A 30-second deadline, measured from the suggestion request filter, covers validation, catalog loading, both provider attempts and result validation. Each HTTP attempt gets the smaller of 25 seconds and the remaining budget, with a five-second connection timeout. Deadline expiry cancels and interrupts the worker, returns HTTP 504, and discards late results. The browser allows 35 seconds, cancels on clear-data/unmount, and ignores stale results.
+
+Each Responses API request supplies `store: false`, strict `text.format` JSON Schema, and a 6,000 output-token ceiling. One repair is allowed for malformed recipe JSON or incompatible recipe content. It reuses the eligible catalog, includes at most 65,536 characters of candidate text as untrusted data, and supplies a general structure/preference validation reason. A malformed provider envelope, refusal, incomplete generation, HTTP failure, or transport error ends the request immediately. The replacement batch passes the same full Java validation. Empty eligible catalogs fail before a provider call.
+
+Java requires three distinct recipe names, supported cuisine, matching meal type/servings, bounded cooking time, positive quantities, compatible units, contiguous instruction numbers, and supported ingredient identities. A single invalid recipe rejects the entire batch. Ingredient names/forms and diet labels come from the backend catalog/policy. `IngredientPolicy` covers all 28 seeded codes and requires explicit classification for new codes. Solids use G/KG, liquids ML/L, and eggs whole EACH counts. Diet classification follows generic ingredient/sample assumptions, including vegetarian cheddar, and requires checking actual retail labels.
+
+| HTTP status | Stable generation codes |
+| --- | --- |
+| 422 | `GENERATION_REFUSED`, `GENERATION_INCOMPLETE`, `GENERATION_INVALID_OUTPUT` |
+| 429 | `GENERATION_LIMIT_REACHED`, with `Retry-After` seconds |
+| 503 | `GENERATION_UNAVAILABLE`, `GENERATION_BUSY`, `GENERATION_PROVIDER_FAILURE` |
+| 504 | `GENERATION_TIMEOUT` |
+
+The existing error envelope contains `code`, `message`, `requestId`, and `fieldErrors`. Each suggestion request gets a server-generated `X-Request-ID`, reused in its error body and completion log. Logs include HTTP status, elapsed milliseconds, provider attempt count, validation failure count and final category. Preference payloads, addresses, credentials and provider bodies are excluded. Provider keys and model names stay backend-only.
+
+The UI shows live/sample labels, preserves preferences and previous successful results on failure, and provides retry and explicit sample actions. Serving adjustment, checklist creation and product matching use the same recipe contract. The selected recipe and checklist retain the existing browser persistence behavior.
+
+### Automated checks
+
+From `backend/`, run `./gradlew clean build`. Docker is required for disposable PostgreSQL tests. Tests use fake credentials and mocked HTTP, plus a local delayed HTTP server to verify deadline cancellation before headers and during body reading. Rate-limit tests cover UTC rollover and concurrent admission. Provider-selection tests intercept HTTP requests to verify the chosen host, key, model and schema. The suite makes no real provider calls.
+
+### Manual real-provider verification
+
+The user chose to run this separately. Select the provider and configure its key and model directly in the ignored `.env`, set `LIVE_GENERATION_ENABLED=true`, and restart with `./gradlew bootRun`. Start the frontend using its guide, then:
+
+1. Generate a live dinner and verify three recipes, ingredient quantities, cooking instructions and live labels. Review suitability for the selected cuisine and practical cooking time. Repeat for American, Irish and Vietnamese preferences as desired, within your API budget.
+2. Try vegan or vegetarian preferences and an exclusion. Check both the ingredient list and instruction text for compatibility. Structural validation cannot prove culinary quality or detect every ingredient implied by free text.
+3. Select a recipe, adjust servings and create a checklist. Confirm proportional quantities and curated product matching.
+4. Click **Use samples** and confirm clearly labeled sample results. With the default hourly limit, a sixth live request from the same IP in one UTC hour should return a retry delay. Failed admitted generations also count.
+5. Record the configured model, date, pass/fail observations, latency and any repair attempts from completion logs. Keep credentials out of the record.
+
+Real-provider availability, latency and culinary quality remain pending this manual check.

@@ -131,3 +131,11 @@ Verified on 27 October 2026:
 - Manual localhost visual and keyboard review: not performed; follow the browser steps above.
 
 Changes remain uncommitted for review.
+
+## T14 live generation and recovery
+
+The options API selects live generation as the main action when enabled in the backend. **Use samples** explicitly requests sample recipes. Result headings and recipe labels reflect the returned mode. Failure messages retain the form and previous results, expose a retry action, and show a rate-limit delay when supplied. Both actions are disabled during a request.
+
+The request deadline in the browser is 35 seconds. Clearing data or unmounting cancels the browser request and prevents stale results from restoring cleared state. The backend independently enforces its 30-second deadline. Recipe selection, serving adjustment, checklist progress and persistence also work with live recipes.
+
+Run `npm test`, `npm run build`, and `npm run lint` for automated checks. The backend guide includes the manual real-provider check selected for T14. Automated browser verification uses intercepted API responses so it can exercise live success, rate-limit recovery, explicit samples, serving scaling and checklist restoration without provider traffic.
