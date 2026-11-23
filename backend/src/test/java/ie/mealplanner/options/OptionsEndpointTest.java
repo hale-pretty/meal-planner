@@ -29,9 +29,9 @@ class OptionsEndpointTest extends PostgresIntegrationTest {
         JsonNode body = response.getBody();
         assertFields(body, "cuisines", "mealTypes", "diets", "servings", "maxCookingTimeMinutes", "ingredients", "retailers", "generationMode", "defaults");
         var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
-        assertThat(body.get("cuisines")).isEqualTo(mapper.readTree("""
-                [{"code":"any","label":"Any cuisine"},{"code":"american","label":"American"},{"code":"irish","label":"Irish"},{"code":"vietnamese","label":"Vietnamese"}]
-                """));
+        assertThat(body.get("cuisines").findValuesAsText("code")).containsExactly(
+                "any", "american", "chinese", "french", "german", "greek", "indian", "irish", "italian",
+                "japanese", "korean", "spanish", "thai", "vietnamese");
         assertThat(body.get("mealTypes")).isEqualTo(mapper.readTree("""
                 [{"code":"breakfast","label":"Breakfast"},{"code":"lunch","label":"Lunch"},{"code":"dinner","label":"Dinner"}]
                 """));
@@ -39,10 +39,10 @@ class OptionsEndpointTest extends PostgresIntegrationTest {
                 [{"code":"none","label":"None"},{"code":"vegetarian","label":"Vegetarian"},{"code":"vegan","label":"Vegan"}]
                 """));
         assertThat(body.get("servings")).isEqualTo(mapper.readTree("{\"min\":1,\"max\":8}"));
-        assertThat(body.get("maxCookingTimeMinutes")).isEqualTo(mapper.readTree("[15,30,45,60]"));
+        assertThat(body.get("maxCookingTimeMinutes")).isEqualTo(mapper.readTree("[0,15,30,45,60,120,240,720]"));
         assertThat(body.get("generationMode").asText()).isEqualTo("sample");
         assertThat(body.get("defaults")).isEqualTo(mapper.readTree("""
-                {"cuisine":"any","mealType":"dinner","servings":2,"maxCookingTimeMinutes":30,"diet":"none","excludedIngredientCodes":[],"retailerCode":null}
+                {"cuisine":"any","mealType":"dinner","servings":2,"maxCookingTimeMinutes":30,"diet":"none","excludedIngredientCodes":[],"retailerCode":null,"dishName":null}
                 """));
         assertThat(body.get("ingredients").size()).isEqualTo(28);
         assertThat(body.get("retailers").size()).isEqualTo(2);

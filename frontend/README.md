@@ -139,3 +139,7 @@ The options API selects live generation as the main action when enabled in the b
 The request deadline in the browser is 35 seconds. Clearing data or unmounting cancels the browser request and prevents stale results from restoring cleared state. The backend independently enforces its 30-second deadline. Recipe selection, serving adjustment, checklist progress and persistence also work with live recipes.
 
 Run `npm test`, `npm run build`, and `npm run lint` for automated checks. The backend guide includes the manual real-provider check selected for T14. Automated browser verification uses intercepted API responses so it can exercise live success, rate-limit recovery, explicit samples, serving scaling and checklist restoration without provider traffic.
+
+## Expanded meal preferences
+
+The main form offers all 13 supported cuisines, an optional dish name (120 characters maximum), longer cooking-time limits and Any time. Dish names are saved with visitor preferences and sent to AI generation. Existing saved plans without a dish name remain compatible.

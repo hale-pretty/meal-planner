@@ -12,6 +12,7 @@ export type OptionsResponse = {
   retailers: RetailerOption[]
   generationMode: 'sample' | 'live'
   defaults: {
+    dishName?: string | null
     cuisine: string
     mealType: string
     servings: number

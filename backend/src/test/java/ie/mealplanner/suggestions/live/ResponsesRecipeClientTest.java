@@ -109,6 +109,23 @@ class ResponsesRecipeClientTest {
         server.verify();
     }
 
+    @Test void expandedCuisinesAndDishNamesReachTheProviderAndPassOutputValidation() throws Exception {
+        var output = batch();
+        output.withArray("recipes").forEach(r -> ((ObjectNode) r).put("cuisine", "japanese"));
+        server.expect(requestTo("https://provider.invalid/v1/responses"))
+                .andExpect(request -> {
+                    var body = mapper.readTree(((org.springframework.mock.http.client.MockClientHttpRequest) request).getBodyAsString());
+                    JsonNode context = mapper.readTree(body.path("input").asText());
+                    assertThat(context.at("/preferences/dishName").asText()).isEqualTo("potato soup");
+                    assertThat(context.at("/preferences/cuisine").asText()).isEqualTo("japanese");
+                    assertThat(body.at("/text/format/schema/properties/recipes/items/properties/cuisine/enum").toString()).contains("japanese", "thai", "italian");
+                }).andRespond(withSuccess(envelope(output.toString()), MediaType.APPLICATION_JSON));
+        var result = client.generate(new PreferenceRequest(Cuisine.JAPANESE, MealType.DINNER, 2, 120,
+                Diet.VEGAN, List.of(), null, "potato soup"), catalog);
+        assertThat(result.recipes()).hasSize(3).allSatisfy(r -> assertThat(r.cuisine()).isEqualTo("japanese"));
+        server.verify();
+    }
+
     static Stream<Consumer<ObjectNode>> invalidRecipes() {
         return Stream.of(
                 r -> r.put("cuisine", "american"), r -> r.put("cuisine", "any"), r -> r.put("mealType", "lunch"),

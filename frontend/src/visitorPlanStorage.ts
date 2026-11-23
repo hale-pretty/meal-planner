@@ -23,7 +23,8 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function isPreferences(value: unknown): value is MealPreferences {
-  return isRecord(value) && typeof value.cuisine === 'string' && typeof value.mealType === 'string'
+  return isRecord(value) && (value.dishName === undefined || (typeof value.dishName === 'string' && value.dishName.length <= 120))
+    && typeof value.cuisine === 'string' && typeof value.mealType === 'string'
     && Number.isInteger(value.servings) && typeof value.servings === 'number'
     && Number.isInteger(value.maxCookingTimeMinutes) && typeof value.maxCookingTimeMinutes === 'number'
     && typeof value.diet === 'string' && Array.isArray(value.excludedIngredientCodes)

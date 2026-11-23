@@ -18,6 +18,7 @@ const options: OptionsResponse = {
     { code: 'any', label: 'Any cuisine' },
     { code: 'american', label: 'American' },
     { code: 'irish', label: 'Irish' },
+    { code: 'japanese', label: 'Japanese' },
     { code: 'vietnamese', label: 'Vietnamese' },
   ],
   mealTypes: [
@@ -31,7 +32,7 @@ const options: OptionsResponse = {
     { code: 'vegan', label: 'Vegan' },
   ],
   servings: { min: 1, max: 8 },
-  maxCookingTimeMinutes: [15, 30, 45, 60],
+  maxCookingTimeMinutes: [0, 15, 30, 45, 60, 120, 240, 720],
   ingredients: [
     { code: 'tomato-canned', name: 'Tomatoes', form: 'Canned' },
     { code: 'tomato-cherry', name: 'Cherry tomatoes', form: 'Fresh' },
@@ -100,6 +101,20 @@ describe('preference options and form', () => {
     expect(screen.getByText('Sample soup')).toBeInTheDocument()
     expect(JSON.parse(String(fetchMock.mock.calls[3][1]?.body)).generationMode).toBe('sample')
     expect(screen.queryByText('Generated soup')).not.toBeInTheDocument()
+  })
+
+  it('sends expanded preferences to AI generation and persists the dish name', async () => {
+    const user = userEvent.setup()
+    fetchMock.mockResolvedValueOnce(optionsResponse({ ...options, generationMode: 'live' }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ generationMode: 'live', message: 'Matching ideas.', recipes: [] })))
+    renderPage()
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'Cuisine' }), 'japanese')
+    await user.type(screen.getByRole('searchbox', { name: 'Dish name (optional)' }), 'rice')
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Maximum cooking time' }), '0')
+    await user.click(screen.getByRole('button', { name: 'Create AI meal ideas' }))
+    expect(await screen.findByText('Matching ideas.')).toBeInTheDocument()
+    expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toMatchObject({ cuisine: 'japanese', dishName: 'rice', maxCookingTimeMinutes: 0, generationMode: 'live' })
+    expect(JSON.parse(window.localStorage.getItem('meal-planner.visitor-plan')!).plan.preferences.dishName).toBe('rice')
   })
 
   it('disables both actions during live work and aborts on unmount', async () => {

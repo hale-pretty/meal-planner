@@ -7,6 +7,7 @@ export type MealRecipe = {
 export type GenerationMode = 'sample' | 'live'
 export type MealSuggestionsResponse = { generationMode: GenerationMode; message: string; recipes: MealRecipe[] }
 export type MealPreferences = {
+  dishName?: string
   cuisine: string; mealType: string; servings: number; maxCookingTimeMinutes: number
   diet: string; excludedIngredientCodes: string[]
 }

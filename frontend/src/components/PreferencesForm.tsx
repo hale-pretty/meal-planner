@@ -13,6 +13,7 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
   const reconciledPreferences = useMemo<MealPreferences>(() => {
     const validCodes = (choices: { code: string }[], value: string, fallback: string) => choices.some((choice) => choice.code === value) ? value : fallback
     return {
+      dishName: preferences?.dishName ?? options.defaults.dishName ?? '',
       cuisine: validCodes(options.cuisines, preferences?.cuisine ?? options.defaults.cuisine, options.defaults.cuisine),
       mealType: validCodes(options.mealTypes, preferences?.mealType ?? options.defaults.mealType, options.defaults.mealType),
       servings: typeof preferences?.servings === 'number' && Number.isInteger(preferences.servings) && preferences.servings >= options.servings.min && preferences.servings <= options.servings.max ? preferences.servings : options.defaults.servings,
@@ -108,6 +109,14 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
           </label>
 
           <label className="block font-medium text-ink">
+            Dish name (optional)
+            <input type="search" maxLength={120} value={reconciledPreferences.dishName ?? ''}
+              onChange={(event) => updatePreferences({ dishName: event.target.value })}
+              placeholder="For example, pho or pasta"
+              className="mt-2 block w-full rounded-lg border border-line-strong bg-white px-3 py-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" />
+          </label>
+
+          <label className="block font-medium text-ink">
             Meal type
             <select value={mealType} onChange={(event) => updatePreferences({ mealType: event.target.value })}
               className="mt-2 block w-full rounded-lg border border-line-strong bg-white px-3 py-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
@@ -132,7 +141,7 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
             Maximum cooking time
             <select value={cookingTime} onChange={(event) => updatePreferences({ maxCookingTimeMinutes: Number(event.target.value) })}
               className="mt-2 block w-full rounded-lg border border-line-strong bg-white px-3 py-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-              {options.maxCookingTimeMinutes.map((minutes) => <option key={minutes} value={minutes}>{minutes} minutes</option>)}
+              {options.maxCookingTimeMinutes.map((minutes) => <option key={minutes} value={minutes}>{minutes === 0 ? 'Any time' : `${minutes} minutes`}</option>)}
             </select>
           </label>
 

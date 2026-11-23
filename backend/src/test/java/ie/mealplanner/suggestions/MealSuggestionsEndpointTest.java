@@ -57,4 +57,11 @@ class MealSuggestionsEndpointTest extends PostgresIntegrationTest {
         assertThat(empty.get("recipes")).isEmpty();
         assertThat(empty.get("message").asText()).contains("No sample meals match");
     }
+    @Test void rejectsOverlongDishNames() {
+        var response = http.postForEntity("/api/v1/meal-suggestions", java.util.Map.of(
+                "cuisine", "japanese", "mealType", "dinner", "servings", 2, "maxCookingTimeMinutes", 30,
+                "diet", "none", "excludedIngredientCodes", List.of(), "dishName", "a".repeat(121)), JsonNode.class);
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
+        assertThat(response.getBody().get("code").asText()).isEqualTo("INVALID_PREFERENCES");
+    }
 }

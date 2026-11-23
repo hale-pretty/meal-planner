@@ -22,9 +22,9 @@ final class RecipeOutput {
     static Map<String, Object> schema(List<LiveSuggestionProvider.CatalogIngredient> catalog) {
         return object(Map.of("recipes", array(object(Map.of(
                 "name", text(200), "description", text(1000),
-                "cuisine", choice(List.of("american", "irish", "vietnamese")),
+                "cuisine", choice(java.util.Arrays.stream(Cuisine.values()).filter(c -> c != Cuisine.ANY).map(Cuisine::code).toList()),
                 "mealType", choice(List.of("breakfast", "lunch", "dinner")),
-                "servings", integer(1, 8), "cookingTimeMinutes", integer(1, 60),
+                "servings", integer(1, 8), "cookingTimeMinutes", integer(1, 720),
                 "ingredients", array(object(Map.of("code", choice(catalog.stream().map(i -> i.code()).toList()),
                         "quantity", Map.of("type", "number", "exclusiveMinimum", 0, "maximum", 100000),
                         "unit", choice(List.of("G", "KG", "ML", "L", "EACH")))), 1, 20),
@@ -45,7 +45,7 @@ final class RecipeOutput {
             require(request.cuisine() == Cuisine.ANY || cuisine.equals(request.cuisine().code()));
             require(recipe.get("mealType").asText().equals(request.mealType().code()));
             require(recipe.get("servings").intValue() == request.servings());
-            require(recipe.get("cookingTimeMinutes").intValue() <= request.maxCookingTimeMinutes());
+            require(request.maxCookingTimeMinutes() == 0 || recipe.get("cookingTimeMinutes").intValue() <= request.maxCookingTimeMinutes());
             List<MealSuggestionsResponse.Ingredient> ingredients = new ArrayList<>();
             Set<String> codes = new HashSet<>();
             boolean vegetarian = true;

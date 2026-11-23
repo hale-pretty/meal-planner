@@ -330,3 +330,7 @@ The user chose to run this separately. Select the provider and configure its key
 5. Record the configured model, date, pass/fail observations, latency and any repair attempts from completion logs. Keep credentials out of the record.
 
 Real-provider availability, latency and culinary quality remain pending this manual check.
+
+## Expanded meal preferences
+
+Meal suggestions accept 13 concrete cuisines plus `any`, and an optional `dishName` of up to 120 characters. Cooking-time choices are 0 (Any time), 15, 30, 45, 60, 120, 240 and 720 minutes. Live generation receives the dish name as data and is asked for three variations within the other preferences. Its schema supports the expanded cuisines; diet/exclusion and ingredient-catalog validation still apply.
