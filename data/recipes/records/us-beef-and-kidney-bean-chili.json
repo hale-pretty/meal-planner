@@ -1,0 +1,452 @@
+{
+  "schema_version": "1.0.0",
+  "id": "us-beef-and-kidney-bean-chili",
+  "name": "Beef and kidney bean chili",
+  "native_name": null,
+  "collection": "American",
+  "cuisine": "American",
+  "country_code": "US",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Regional attribution is retained only where the selected source supports it.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "spend-with-pennies",
+    "url": "https://www.spendwithpennies.com/the-best-chili-recipe/",
+    "author": "Holly Nilsson",
+    "title": "The Best Chili Recipe",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "rewritten-with-attribution",
+    "attribution": "Adapted in wording from Holly Nilsson; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "540b2622111dc1c6170e968208c7904097ac5deceec276d4141083467393b32d",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "8",
+      "8 servings"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT20M",
+      "minutes": 20
+    },
+    "cooking": {
+      "source_text": "PT45M",
+      "minutes": 45
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT65M",
+      "minutes": 65
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "2 pounds lean ground beef",
+          "source_quantity_text": "2 pounds",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "pounds",
+          "identity": {
+            "proposed_id": "beef-mince-raw",
+            "source_name": "lean ground beef",
+            "catalog_code": "beef-mince-raw",
+            "status": "candidate-match"
+          },
+          "form": "ground",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "1 onion",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "onion-fresh",
+            "source_name": "onion",
+            "catalog_code": "onion-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "diced",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "1 jalapeño",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "jalapeno",
+            "source_name": "jalapeño",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "seeded and finely diced",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "4 cloves garlic",
+          "source_quantity_text": "4 cloves",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": "cloves",
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "garlic",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "minced",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "2½ tablespoons chili powder",
+          "source_quantity_text": "2½ tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.5,
+            "maximum": 2.5
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "chili-powder",
+            "source_name": "chili powder",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "divided, or to taste",
+          "optional": false,
+          "alternative_notes": "divided, or to taste",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "1 teaspoon cumin",
+          "source_quantity_text": "1 teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "cumin-ground",
+            "source_name": "cumin",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "1 green bell pepper",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "green-bell-pepper",
+            "source_name": "green bell pepper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "seeded and diced",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i8",
+          "source_text": "1 (14.5 ounce) can crushed tomatoes",
+          "source_quantity_text": "1 (14.5 ounce) can",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "can",
+          "identity": {
+            "proposed_id": "tomato-crushed-canned",
+            "source_name": "crushed tomatoes",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i9",
+          "source_text": "1 (19 ounce) can canned red kidney beans",
+          "source_quantity_text": "1 (19 ounce) can",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "can",
+          "identity": {
+            "proposed_id": "kidney-bean-canned",
+            "source_name": "canned red kidney beans",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "canned",
+          "preparation": "drained and rinsed",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i10",
+          "source_text": "1 (14.5 ounce) can canned diced tomatoes",
+          "source_quantity_text": "1 (14.5 ounce) can",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "can",
+          "identity": {
+            "proposed_id": "tomato-canned",
+            "source_name": "canned diced tomatoes",
+            "catalog_code": "tomato-canned",
+            "status": "candidate-match"
+          },
+          "form": "canned",
+          "preparation": "with juices",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i11",
+          "source_text": "1½ cups beef broth",
+          "source_quantity_text": "1½ cups",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.5,
+            "maximum": 1.5
+          },
+          "unit": "cups",
+          "identity": {
+            "proposed_id": "beef-broth",
+            "source_name": "beef broth",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i12",
+          "source_text": "1 cup beer",
+          "source_quantity_text": "1 cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "beer",
+            "source_name": "beer",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i13",
+          "source_text": "1 tablespoon tomato paste",
+          "source_quantity_text": "1 tablespoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "tomato-paste",
+            "source_name": "tomato paste",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i14",
+          "source_text": "1 tablespoon brown sugar",
+          "source_quantity_text": "1 tablespoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "brown-sugar",
+            "source_name": "brown sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "optional",
+          "optional": true,
+          "alternative_notes": "optional",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i15",
+          "source_text": "salt and black pepper",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "salt-and-black-pepper-choice",
+            "source_name": "salt and black pepper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "to taste",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Mix beef with 1½ tbsp chili powder. Brown with onion, jalapeño and garlic in a large pot, then drain excess fat."
+    },
+    {
+      "number": 2,
+      "text": "Add remaining ingredients, including remaining chili powder and optional sugar. Boil, lower heat and simmer uncovered 45–60 minutes to the desired thickness."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g1-i8",
+    "g1-i10",
+    "g1-i11",
+    "g1-i13"
+  ],
+  "defining_techniques": [
+    "simmering",
+    "boiling",
+    "mixing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i5",
+      "source_note": "divided, or to taste"
+    },
+    {
+      "ingredient_id": "g1-i14",
+      "source_note": "optional"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 15
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Card cooking time gives 45 minutes; method permits 45–60. Optional serving toppings in article are not required ingredients."
+    ]
+  }
+}

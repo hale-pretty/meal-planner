@@ -1,0 +1,795 @@
+{
+  "schema_version": "1.0.0",
+  "id": "kr-mixed-rice-bowl-with-beef-and-vegetables",
+  "name": "Mixed rice bowl with beef and vegetables",
+  "native_name": "비빔밥",
+  "collection": "Other Asian",
+  "cuisine": "Korean",
+  "country_code": "KR",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Regional attribution is retained only where the selected source supports it.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "korean-bapsang",
+    "url": "https://www.koreanbapsang.com/bibimbap/",
+    "author": "Hyosun",
+    "title": "Bibimbap",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Hyosun; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "b012746da06a865e8c5a0b307084546962e38a66263495c4cfb354c56bdb1f4e",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "4",
+      "4 servings"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT25M",
+      "minutes": 25
+    },
+    "cooking": {
+      "source_text": "PT30M",
+      "minutes": 30
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT55M",
+      "minutes": 55
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Rice:",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "3 cups short grain rice",
+          "source_quantity_text": "3 cups",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "cups",
+          "identity": {
+            "proposed_id": "white-rice-short-grain-dry",
+            "source_name": "short grain rice",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Meat:",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "8 ounces thinly sliced tender beef (rib eye, sirloin, etc. or ground beef)",
+          "source_quantity_text": "8 ounces",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 8.0,
+            "maximum": 8.0
+          },
+          "unit": "ounces",
+          "identity": {
+            "proposed_id": "tender-beef",
+            "source_name": "thinly sliced tender beef (rib eye, sirloin, etc. or ground beef)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "ground",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "1.5 tablespoons soy sauce",
+          "source_quantity_text": "1.5 tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.5,
+            "maximum": 1.5
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "soy-sauce",
+            "source_name": "soy sauce",
+            "catalog_code": "soy-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i3",
+          "source_text": "2 teaspoons sugar",
+          "source_quantity_text": "2 teaspoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "teaspoons",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i4",
+          "source_text": "2 teaspoons sesame oil",
+          "source_quantity_text": "2 teaspoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "teaspoons",
+          "identity": {
+            "proposed_id": "sesame-oil",
+            "source_name": "sesame oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i5",
+          "source_text": "2 teaspoons cooking rice wine (Mirin or Mirim)",
+          "source_quantity_text": "2 teaspoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "teaspoons",
+          "identity": {
+            "proposed_id": "mirin-or-mirim-choice",
+            "source_name": "cooking rice wine (Mirin or Mirim)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i6",
+          "source_text": "1 teaspoon minced garlic",
+          "source_quantity_text": "1 teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "minced garlic",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "(This recipes needs 2.5 teaspoons minced garlic in total. Mince it all at once for efficiency.)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i7",
+          "source_text": "1 tablespoon chopped scallion",
+          "source_quantity_text": "1 tablespoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "scallion-fresh",
+            "source_name": "chopped scallion",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(This recipe needs 4 tablespoons, 1 or 2 scallions depending on the size, in total. Chop them all once for efficiency.)",
+          "optional": false,
+          "alternative_notes": "(This recipe needs 4 tablespoons, 1 or 2 scallions depending on the size, in total. Chop them all once for efficiency.)",
+          "produced_by": null
+        },
+        {
+          "id": "g2-i8",
+          "source_text": "pepper to taste",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "pepper-unspecified",
+            "source_name": "pepper to taste",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Vegetables and eggs:",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g3-i1",
+          "source_text": "8 ounces mung bean sprouts (sukju, 숙주)",
+          "source_quantity_text": "8 ounces",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 8.0,
+            "maximum": 8.0
+          },
+          "unit": "ounces",
+          "identity": {
+            "proposed_id": "mung-bean-sprouts",
+            "source_name": "mung bean sprouts (sukju, 숙주)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "or soybean sprouts (kongnamul, 콩나물) - see more vegetable options below.",
+          "optional": false,
+          "alternative_notes": "or soybean sprouts (kongnamul, 콩나물) - see more vegetable options below.",
+          "produced_by": null
+        },
+        {
+          "id": "g3-i2",
+          "source_text": "1 bunch spinach, about 8 ounces",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "spinach-fresh",
+            "source_name": "bunch spinach, about 8 ounces",
+            "catalog_code": "spinach-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i3",
+          "source_text": "2 small cucumbers, about 5 ounces",
+          "source_quantity_text": "2",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "cucumber",
+            "source_name": "small cucumbers, about 5 ounces",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i4",
+          "source_text": "4 ounces mushrooms (shiitake, white, cremini, etc.)",
+          "source_quantity_text": "4 ounces",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": "ounces",
+          "identity": {
+            "proposed_id": "mushrooms",
+            "source_name": "mushrooms (shiitake, white, cremini, etc.)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i5",
+          "source_text": "2 medium carrots, about 5 ounces",
+          "source_quantity_text": "2",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "carrot-fresh",
+            "source_name": "medium carrots, about 5 ounces",
+            "catalog_code": "carrot-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i6",
+          "source_text": "1.5 teaspoons minced garlic,",
+          "source_quantity_text": "1.5 teaspoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.5,
+            "maximum": 1.5
+          },
+          "unit": "teaspoons",
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "minced garlic,",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "divided",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i7",
+          "source_text": "3 3 tablespoons chopped scallion,",
+          "source_quantity_text": "3",
+          "quantity": {
+            "kind": "unparsed",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "scallion-fresh",
+            "source_name": "3 tablespoons chopped scallion,",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "divided",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i8",
+          "source_text": "sesame oil",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "sesame-oil",
+            "source_name": "sesame oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i9",
+          "source_text": "sesame seeds",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "sesame-seeds",
+            "source_name": "sesame seeds",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i10",
+          "source_text": "salt",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i11",
+          "source_text": "4 eggs - optional",
+          "source_quantity_text": "4",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "egg-whole",
+            "source_name": "eggs - optional",
+            "catalog_code": "egg-whole",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i12",
+          "source_text": "cooking oil",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "cooking-oil-choice",
+            "source_name": "cooking oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "More vegetable options",
+      "choice_set": "additional-vegetables",
+      "ingredients": [
+        {
+          "id": "g4-i1",
+          "source_text": "8 ounces Kongnamul (soybean sprouts)",
+          "source_quantity_text": "8 ounces",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 8.0,
+            "maximum": 8.0
+          },
+          "unit": "ounces",
+          "identity": {
+            "proposed_id": "kongnamul",
+            "source_name": "Kongnamul (soybean sprouts)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i2",
+          "source_text": "10 ounces mu (Korean radish)",
+          "source_quantity_text": "10 ounces",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 10.0,
+            "maximum": 10.0
+          },
+          "unit": "ounces",
+          "identity": {
+            "proposed_id": "korean-radish-fresh",
+            "source_name": "mu (Korean radish)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "name": "Bibimbap sauce",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g5-i1",
+          "source_text": "4 tablespoons gochujang, 고추장",
+          "source_quantity_text": "4 tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "gochujang",
+            "source_name": "gochujang, 고추장",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g5-i2",
+          "source_text": "2 teaspoons sugar - adjust to taste, 1-3 teaspoons",
+          "source_quantity_text": "2 teaspoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "teaspoons",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "sugar - adjust to taste, 1-3 teaspoons",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g5-i3",
+          "source_text": "1 tablespoon sesame oil",
+          "source_quantity_text": "1 tablespoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "sesame-oil",
+            "source_name": "sesame oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g5-i4",
+          "source_text": "1 tablespoon water",
+          "source_quantity_text": "1 tablespoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "name": "Method-only ingredients",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g6-i1",
+          "source_text": "water",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "for rice and blanching; method only",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Cook rice with slightly less water than usual. Cut beef into strips, mix with meat seasonings and marinate 20 minutes, then sauté over high heat 2–3 minutes."
+    },
+    {
+      "number": 2,
+      "text": "Blanch mung sprouts about 1 minute and spinach 40 seconds; cool, drain and squeeze spinach. Season each with allocated garlic, sesame oil, seeds and salt. Salt cucumber slices 10–15 minutes, squeeze and season similarly."
+    },
+    {
+      "number": 3,
+      "text": "Sauté mushrooms and carrot separately in a little oil 1–2 minutes, salting lightly. Mix sauce ingredients and fry optional eggs."
+    },
+    {
+      "number": 4,
+      "text": "Arrange beef and prepared vegetables over rice; drizzle sesame oil, add optional egg and serve with sauce. Documented soybean-sprout and spicy-radish alternatives are separate choices."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g2-i1",
+    "g2-i5",
+    "g5-i1"
+  ],
+  "defining_techniques": [
+    "marinating",
+    "blanching",
+    "frying",
+    "sautéing",
+    "mixing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g2-i7",
+      "source_note": "(This recipe needs 4 tablespoons, 1 or 2 scallions depending on the size, in total. Chop them all once for efficiency.)"
+    },
+    {
+      "ingredient_id": "g3-i1",
+      "source_note": "or soybean sprouts (kongnamul, 콩나물) - see more vegetable options below."
+    },
+    {
+      "ingredient_id": "g3-i11",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g4-i1",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g4-i2",
+      "source_note": "Explicitly optional in source group."
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 27
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Source has a duplicated “3” in its scallion quantity; preserve and flag it. Alternative vegetable seasonings are not mixed into the selected base.",
+      "Some quantity text is compound or approximate; retain text and review before scaling."
+    ]
+  }
+}

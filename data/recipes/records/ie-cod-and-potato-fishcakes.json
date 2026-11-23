@@ -1,0 +1,478 @@
+{
+  "schema_version": "1.0.0",
+  "id": "ie-cod-and-potato-fishcakes",
+  "name": "Cod and potato fishcakes",
+  "native_name": null,
+  "collection": "Irish",
+  "cuisine": "Irish",
+  "country_code": "IE",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Regional attribution is retained only where the selected source supports it.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "irish-american-mom",
+    "url": "https://www.irishamericanmom.com/irish-cod-fish-cakes/",
+    "author": "Irish American Mom",
+    "title": "Irish Cod Fishcakes",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Irish American Mom; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "86d28b69237d16b3931c1b913ee474e27a65e9c9c1892fffcec3d91770cc5506",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "4"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT20M",
+      "minutes": 20
+    },
+    "cooking": {
+      "source_text": "PT20M",
+      "minutes": 20
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT40M",
+      "minutes": 40
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "To Poach The Fish",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "1 pound cod fillets",
+          "source_quantity_text": "1 pound",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "pound",
+          "identity": {
+            "proposed_id": "cod-fillet-raw",
+            "source_name": "cod fillets",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "¼ teaspoon black peppercorns",
+          "source_quantity_text": "¼ teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.25,
+            "maximum": 0.25
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "black-peppercorns",
+            "source_name": "black peppercorns",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "1 small onion",
+          "source_quantity_text": "1 small",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "small",
+          "identity": {
+            "proposed_id": "onion-fresh",
+            "source_name": "onion",
+            "catalog_code": "onion-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "peeled and sliced",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "1 cup whole milk",
+          "source_quantity_text": "1 cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "milk-whole",
+            "source_name": "whole milk",
+            "catalog_code": "milk-whole",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "To Make The Fish Cakes",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "2 cups mashed potatoes",
+          "source_quantity_text": "2 cups",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "cups",
+          "identity": {
+            "proposed_id": "mashed-potatoes",
+            "source_name": "mashed potatoes",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "1 pound cod",
+          "source_quantity_text": "1 pound",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "pound",
+          "identity": {
+            "proposed_id": "cod-cooked",
+            "source_name": "cod",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "flaked poached cod",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": "parent:g1"
+        },
+        {
+          "id": "g2-i3",
+          "source_text": "2 tablespoons parsley",
+          "source_quantity_text": "2 tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "parsley-fresh",
+            "source_name": "parsley",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "finely chopped",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i4",
+          "source_text": "2 cloves garlic",
+          "source_quantity_text": "2 cloves",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "cloves",
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "garlic",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "minced",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i5",
+          "source_text": "1 medium egg",
+          "source_quantity_text": "1 medium",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "medium",
+          "identity": {
+            "proposed_id": "egg-whole",
+            "source_name": "egg",
+            "catalog_code": "egg-whole",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "for binding the fish cakes",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i6",
+          "source_text": "¼ teaspoon black pepper",
+          "source_quantity_text": "¼ teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.25,
+            "maximum": 0.25
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "black-pepper-ground",
+            "source_name": "black pepper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i7",
+          "source_text": "½ teaspoon salt",
+          "source_quantity_text": "½ teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i8",
+          "source_text": "½ cup all-purpose flour",
+          "source_quantity_text": "½ cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "wheat-flour-plain",
+            "source_name": "all-purpose flour",
+            "catalog_code": "wheat-flour-plain",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "for dusting the fish cakes",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i9",
+          "source_text": "2 large eggs",
+          "source_quantity_text": "2 large",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "large",
+          "identity": {
+            "proposed_id": "egg-whole",
+            "source_name": "eggs",
+            "catalog_code": "egg-whole",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "beaten for coating the fish cakes",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i10",
+          "source_text": "1 cup breadcrumbs",
+          "source_quantity_text": "1 cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "breadcrumbs",
+            "source_name": "breadcrumbs",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "finely crumbed for coating the fish cakes",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i11",
+          "source_text": "½ cup parmesan cheese",
+          "source_quantity_text": "½ cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "parmesan-cheese",
+            "source_name": "parmesan cheese",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "finely grated - optional",
+          "optional": true,
+          "alternative_notes": "finely grated - optional",
+          "produced_by": null
+        },
+        {
+          "id": "g2-i12",
+          "source_text": "3 tablespoons canola oil",
+          "source_quantity_text": "3 tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "canola-oil",
+            "source_name": "canola oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "for frying the fish cakes",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Simmer milk with sliced onion and peppercorns 5 minutes. Add cod and poach gently 7–10 minutes; cool in liquid, then remove and flake, checking for bones. Reserve milk."
+    },
+    {
+      "number": 2,
+      "text": "Combine flaked cod, mashed potato, parsley, garlic, salt, pepper and optional Parmesan. Bind with the single egg; add reserved milk if dry or a little flour if wet."
+    },
+    {
+      "number": 3,
+      "text": "Shape eight cakes. Coat successively in flour, beaten coating eggs and breadcrumbs. Fry in oil in two batches, about 5 minutes on the first side and 4–5 on the second until golden and hot."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g2-i1",
+    "g2-i5",
+    "g2-i8",
+    "g2-i9"
+  ],
+  "defining_techniques": [
+    "simmering",
+    "frying"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g2-i11",
+      "source_note": "finely grated - optional"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 16
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "The cooked cod entry is the output of the poaching group; do not buy an additional pound."
+    ]
+  }
+}

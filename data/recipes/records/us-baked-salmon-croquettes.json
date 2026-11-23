@@ -1,0 +1,430 @@
+{
+  "schema_version": "1.0.0",
+  "id": "us-baked-salmon-croquettes",
+  "name": "Baked salmon croquettes",
+  "native_name": null,
+  "collection": "American",
+  "cuisine": "American",
+  "country_code": "US",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Regional attribution is retained only where the selected source supports it.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "spend-with-pennies",
+    "url": "https://www.spendwithpennies.com/salmon-croquettes/",
+    "author": "Holly Nilsson",
+    "title": "Salmon Croquettes",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "rewritten-with-attribution",
+    "attribution": "Adapted in wording from Holly Nilsson; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "94e022eb27168d7d927317d902040539d1de8e1d468e90f7c40030a5c56d1af2",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "9",
+      "9 patties"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT20M",
+      "minutes": 20
+    },
+    "cooking": {
+      "source_text": "PT10M",
+      "minutes": 10
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT30M",
+      "minutes": 30
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "2½ cups flaked salmon",
+          "source_quantity_text": "2½ cups",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.5,
+            "maximum": 2.5
+          },
+          "unit": "cups",
+          "identity": {
+            "proposed_id": "flaked-salmon",
+            "source_name": "flaked salmon",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "or 14.75",
+          "optional": false,
+          "alternative_notes": "or 14.75",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "1 cup Panko bread crumbs",
+          "source_quantity_text": "1 cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "breadcrumbs-panko",
+            "source_name": "Panko bread crumbs",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "1 large egg",
+          "source_quantity_text": "1 large",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "large",
+          "identity": {
+            "proposed_id": "egg-whole",
+            "source_name": "egg",
+            "catalog_code": "egg-whole",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "whisked",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "1 clove garlic",
+          "source_quantity_text": "1 clove",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "clove",
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "garlic",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "minced, or ½",
+          "optional": false,
+          "alternative_notes": "minced, or ½",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "2 tablespoons chopped fresh chives",
+          "source_quantity_text": "2 tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "chive-fresh",
+            "source_name": "chopped fresh chives",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "fresh",
+          "preparation": "or ¼",
+          "optional": false,
+          "alternative_notes": "or ¼",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "2 tablespoons finely diced red bell pepper",
+          "source_quantity_text": "2 tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "red-bell-pepper",
+            "source_name": "finely diced red bell pepper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "2 tablespoons mayonnaise",
+          "source_quantity_text": "2 tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "mayonnaise",
+            "source_name": "mayonnaise",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i8",
+          "source_text": "1 tablespoon chopped fresh parsley",
+          "source_quantity_text": "1 tablespoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "parsley-fresh",
+            "source_name": "chopped fresh parsley",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "fresh",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i9",
+          "source_text": "1 tablespoon Dijon mustard",
+          "source_quantity_text": "1 tablespoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "dijon-mustard",
+            "source_name": "Dijon mustard",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i10",
+          "source_text": "1 tablespoon fresh lemon juice",
+          "source_quantity_text": "1 tablespoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "lemon-juice",
+            "source_name": "fresh lemon juice",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "fresh",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i11",
+          "source_text": "2 teaspoons lemon zest",
+          "source_quantity_text": "2 teaspoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "teaspoons",
+          "identity": {
+            "proposed_id": "lemon-zest",
+            "source_name": "lemon zest",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i12",
+          "source_text": "¼ teaspoon kosher salt",
+          "source_quantity_text": "¼ teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.25,
+            "maximum": 0.25
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "kosher-salt",
+            "source_name": "kosher salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i13",
+          "source_text": "¼ teaspoon black pepper",
+          "source_quantity_text": "¼ teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.25,
+            "maximum": 0.25
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "black-pepper-ground",
+            "source_name": "black pepper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i14",
+          "source_text": "3 tablespoons olive oil",
+          "source_quantity_text": "3 tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "olive-oil",
+            "source_name": "olive oil",
+            "catalog_code": "olive-oil",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "divided",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Heat oven to 425°F and line a tray with parchment. Gently mix salmon with all other patty ingredients, using 1 tbsp of the listed olive oil."
+    },
+    {
+      "number": 2,
+      "text": "Form nine firm patties using a slightly heaped ¼-cup measure. Bake 13–15 minutes until lightly browned and cooked through."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g1-i3"
+  ],
+  "defining_techniques": [
+    "baking",
+    "mixing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i1",
+      "source_note": "or 14.75"
+    },
+    {
+      "ingredient_id": "g1-i4",
+      "source_note": "minced, or ½"
+    },
+    {
+      "ingredient_id": "g1-i5",
+      "source_note": "or ¼"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 14
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Card lists 3 tbsp oil but baking method uses 1 tbsp; remaining oil belongs to another cooking option. Card cook time is 10 minutes versus 13–15 in baking method."
+    ]
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "schema_version": "1.0.0",
+  "id": "de-cheese-spaetzle-with-fried-onions",
+  "name": "Cheese spaetzle with fried onions",
+  "native_name": "Käsespätzle",
+  "collection": "European",
+  "cuisine": "German",
+  "country_code": "DE",
+  "region": "Swabia",
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Regional attribution is retained only where the selected source supports it.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "dirndl-kitchen",
+    "url": "https://dirndlkitchen.com/easy-kasespatzle-german-cheese-spatzle/",
+    "author": "Sophie Sadler",
+    "title": "Easy Käsespätzle Recipe (German Cheese Spätzle)",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Sophie Sadler; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "ad96aca992245619122be83fd48e032e9e54ec71ee9c3ec24fbc8a94d21e9d28",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "4",
+      "4 servings"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT10M",
+      "minutes": 10
+    },
+    "cooking": {
+      "source_text": "PT10M",
+      "minutes": 10
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT20M",
+      "minutes": 20
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "200 grams Spätzle noodles (uncooked)",
+          "source_quantity_text": "200 grams",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 200.0,
+            "maximum": 200.0
+          },
+          "unit": "grams",
+          "identity": {
+            "proposed_id": "spatzle-noodles",
+            "source_name": "Spätzle noodles (uncooked)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "uncooked",
+          "preparation": "or one batch of homemade Spätzle - so worth it!",
+          "optional": false,
+          "alternative_notes": "or one batch of homemade Spätzle - so worth it!",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "30 grams butter",
+          "source_quantity_text": "30 grams",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 30.0,
+            "maximum": 30.0
+          },
+          "unit": "grams",
+          "identity": {
+            "proposed_id": "butter",
+            "source_name": "butter",
+            "catalog_code": "butter",
+            "status": "candidate-match"
+          },
+          "form": "cooked",
+          "preparation": "for coating your cooked Spätzle in",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "150 grams cheese",
+          "source_quantity_text": "150 grams",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 150.0,
+            "maximum": 150.0
+          },
+          "unit": "grams",
+          "identity": {
+            "proposed_id": "cheese",
+            "source_name": "cheese",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "Grated Emmentaler with Bergkäse or Gruyère; young and aged Gouda are another documented choice.",
+          "optional": false,
+          "alternative_notes": "shredded, use a mixture of Emmentaler and Bergkäse (Swiss mountain cheese) or Gruyère. I also like using a mixture of young and aged Gouda (about half and half), especially when making this meal for kids.",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "1 large yellow onion",
+          "source_quantity_text": "1 large",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "large",
+          "identity": {
+            "proposed_id": "onion-yellow-fresh",
+            "source_name": "yellow onion",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "cut into thin rings or half rings",
+          "optional": false,
+          "alternative_notes": "cut into thin rings or half rings",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "1 Tablespoon all-purpose flour",
+          "source_quantity_text": "1 Tablespoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "Tablespoon",
+          "identity": {
+            "proposed_id": "wheat-flour-plain",
+            "source_name": "all-purpose flour",
+            "catalog_code": "wheat-flour-plain",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "for coating the sliced onion",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "45 grams butter",
+          "source_quantity_text": "45 grams",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 45.0,
+            "maximum": 45.0
+          },
+          "unit": "grams",
+          "identity": {
+            "proposed_id": "butter",
+            "source_name": "butter",
+            "catalog_code": "butter",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "to cook your onion slices in",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "chives",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "chive-fresh",
+            "source_name": "chives",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "finely chopped, as garnish",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Method-only ingredients",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "water",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "for boiling noodles; method only",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "salt",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "for noodle cooking water; method only",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Cook purchased dry spätzle in salted water following its packet. Slice onion into thin rings and coat with flour."
+    },
+    {
+      "number": 2,
+      "text": "Fry onion in its 45 g butter over medium to medium-high for 5–10 minutes until browned and crisp. Drain spätzle and immediately toss with the separate 30 g butter."
+    },
+    {
+      "number": 3,
+      "text": "Layer hot noodles with grated cheese in a serving bowl, ending with noodles. Top with fried onion and chopped chives."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g1-i3",
+    "g1-i5"
+  ],
+  "defining_techniques": [
+    "frying",
+    "mixing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i1",
+      "source_note": "or one batch of homemade Spätzle - so worth it!"
+    },
+    {
+      "ingredient_id": "g1-i3",
+      "source_note": "shredded, use a mixture of Emmentaler and Bergkäse (Swiss mountain cheese) or Gruyère. I also like using a mixture of young and aged Gouda (about half and half), especially when making this meal for kids."
+    },
+    {
+      "ingredient_id": "g1-i4",
+      "source_note": "cut into thin rings or half rings"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 7
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Purchased uncooked spätzle is the selected source option; no homemade dough has been silently added."
+    ]
+  }
+}

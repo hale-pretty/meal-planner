@@ -1,0 +1,901 @@
+{
+  "schema_version": "1.0.0",
+  "id": "vn-rice-noodle-salad-with-marinated-chicken",
+  "name": "Rice noodle salad with marinated chicken",
+  "native_name": null,
+  "collection": "Vietnamese",
+  "cuisine": "Vietnamese",
+  "country_code": "VN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Vietnamese diaspora family preparation published by Hungry Huy.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "hungry-huy",
+    "url": "https://www.hungryhuy.com/noodle-salad/",
+    "author": "Huy @ Hungry Huy",
+    "title": "Vietnamese Noodle Salad (w/ chicken)",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Huy @ Hungry Huy; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "3594384af2404afc2e709a2815ebe326ad2c09c395894a2c8a40865ebd7efca4",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "3"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT30M",
+      "minutes": 30
+    },
+    "cooking": {
+      "source_text": "PT20M",
+      "minutes": 20
+    },
+    "resting_marinating": {
+      "minimum_minutes": 480,
+      "maximum_minutes": 720,
+      "source_note": "Marinade 8–12 hours; source also specifies 1 hour before baking and 10 minutes after."
+    },
+    "total": {
+      "source_text": "PT530M",
+      "minutes": 530
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Meat",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "12 oz chicken thigh",
+          "source_quantity_text": "12 oz",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 12.0,
+            "maximum": 12.0
+          },
+          "unit": "oz",
+          "identity": {
+            "proposed_id": "chicken-thigh-raw",
+            "source_name": "chicken thigh",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "with skin, boneless",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "1.5 tbsp minced shallot",
+          "source_quantity_text": "1.5 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.5,
+            "maximum": 1.5
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "shallot-fresh",
+            "source_name": "minced shallot",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "1.5 tbsp minced garlic",
+          "source_quantity_text": "1.5 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.5,
+            "maximum": 1.5
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "minced garlic",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "2 tbsp granulated sugar",
+          "source_quantity_text": "2 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "granulated sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "1.5 tbsp neutral cooking oil",
+          "source_quantity_text": "1.5 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.5,
+            "maximum": 1.5
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "neutral-oil-choice",
+            "source_name": "neutral cooking oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "3 tsp fish sauce",
+          "source_quantity_text": "3 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "fish-sauce",
+            "source_name": "fish sauce",
+            "catalog_code": "fish-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "¾ tsp caramel color",
+          "source_quantity_text": "¾ tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.75,
+            "maximum": 0.75
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "caramel-color",
+            "source_name": "caramel color",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": "nuoc-mau"
+        },
+        {
+          "id": "g1-i8",
+          "source_text": "¾ tsp ground black pepper",
+          "source_quantity_text": "¾ tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.75,
+            "maximum": 0.75
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "black-pepper-ground",
+            "source_name": "ground black pepper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "ground",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Noodle salad",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "6 oz rice noodles",
+          "source_quantity_text": "6 oz",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 6.0,
+            "maximum": 6.0
+          },
+          "unit": "oz",
+          "identity": {
+            "proposed_id": "rice-noodles-unspecified",
+            "source_name": "rice noodles",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "2 c thinly chopped green leaf lettuce",
+          "source_quantity_text": "2 c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "green-leaf-lettuce",
+            "source_name": "thinly chopped green leaf lettuce",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i3",
+          "source_text": "1 c thinly chopped herbs",
+          "source_quantity_text": "1 c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "herbs",
+            "source_name": "thinly chopped herbs",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "cilantro, rau ram, mint, Thai basil",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i4",
+          "source_text": "⅓ c chopped cucumber",
+          "source_quantity_text": "⅓ c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.3333333333333333,
+            "maximum": 0.3333333333333333
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "cucumber",
+            "source_name": "chopped cucumber",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i5",
+          "source_text": "½ c pickled daikon and carrots",
+          "source_quantity_text": "½ c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "do-chua-prepared",
+            "source_name": "pickled daikon and carrots",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": "do-chua"
+        },
+        {
+          "id": "g2-i6",
+          "source_text": "¼ c sliced green onions",
+          "source_quantity_text": "¼ c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.25,
+            "maximum": 0.25
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "scallion-fresh",
+            "source_name": "sliced green onions",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i7",
+          "source_text": "fried shallots",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "shallot-fried",
+            "source_name": "fried shallots",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "topping",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i8",
+          "source_text": "chopped roasted peanuts",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "peanut-roasted",
+            "source_name": "chopped roasted peanuts",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "topping",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Dressing",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g3-i1",
+          "source_text": "1 tbsp regular soy sauce",
+          "source_quantity_text": "1 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "soy-sauce",
+            "source_name": "regular soy sauce",
+            "catalog_code": "soy-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i2",
+          "source_text": "2 tbsp rice vinegar",
+          "source_quantity_text": "2 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "rice-vinegar",
+            "source_name": "rice vinegar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i3",
+          "source_text": "1 tbsp neutral oil",
+          "source_quantity_text": "1 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "neutral-oil-choice",
+            "source_name": "neutral oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i4",
+          "source_text": "1 tsp fish sauce",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "fish-sauce",
+            "source_name": "fish sauce",
+            "catalog_code": "fish-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i5",
+          "source_text": "1 tsp honey",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "honey",
+            "source_name": "honey",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i6",
+          "source_text": "½ tbsp lemon juice",
+          "source_quantity_text": "½ tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "lemon-juice",
+            "source_name": "lemon juice",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i7",
+          "source_text": "¼ tsp minced garlic",
+          "source_quantity_text": "¼ tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.25,
+            "maximum": 0.25
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "minced garlic",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Whisk the meat marinade until the sugar dissolves. Coat the chicken and refrigerate 8–12 hours. The source brings it out an hour before baking."
+    },
+    {
+      "number": 2,
+      "text": "Heat the oven to 375°F. Bake chicken with marinade about 10 minutes to 165°F, then broil 2–4 minutes for browning. Rest 10 minutes and shred."
+    },
+    {
+      "number": 3,
+      "text": "Cook the noodles as directed on the packet. Mix the salad group, whisk the dressing and toss together; add chicken, fried shallots and peanuts."
+    }
+  ],
+  "components": [
+    {
+      "id": "nuoc-mau",
+      "name": "Vietnamese Caramel Sauce (Nước Màu)",
+      "source_url": "https://www.hungryhuy.com/how-to-make-nuoc-mau-caramel/",
+      "source_sha256": "5997a4e2b25b54e190089d9b8d94a8b48c40fe94e2edaa9fe4a159289311d526",
+      "accessed_on": "2026-11-15",
+      "original_yield": [
+        "1",
+        "1 cup"
+      ],
+      "ingredient_groups": [
+        {
+          "id": "nuoc-mau-g1",
+          "name": "Main",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "nuoc-mau-g1-i1",
+              "source_text": "4 tbsp sugar",
+              "source_quantity_text": "4 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 4.0,
+                "maximum": 4.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "granulated-sugar",
+                "source_name": "sugar",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "nuoc-mau-g1-i2",
+              "source_text": "1/2 c filtered warm water",
+              "source_quantity_text": "1/2 c",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "c",
+              "identity": {
+                "proposed_id": "filtered-warm-water",
+                "source_name": "filtered warm water",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": "(or half for a thicker sauce)",
+              "optional": false,
+              "alternative_notes": "(or half for a thicker sauce)",
+              "produced_by": null
+            }
+          ]
+        }
+      ],
+      "instructions": [
+        {
+          "number": 1,
+          "text": "Heat sugar over medium heat, stirring for even melting and browning, about 8–10 minutes. Once very dark and beginning to smoke, continue stirring 20–40 seconds. Remove from heat and carefully add warm water to stop cooking; stir until dissolved."
+        }
+      ],
+      "notes": [
+        "Original source batch; make ahead and use only the amount the parent needs. Remaining batch is not an extra serving of the parent."
+      ]
+    },
+    {
+      "id": "do-chua",
+      "name": "Vietnamese Daikon & Carrot Pickles Recipe (Đồ Chua)",
+      "source_url": "https://www.hungryhuy.com/vietnamese-pickled-daikon-carrot-recipe-do-chua/",
+      "source_sha256": "4d142d699d5c1862b6d3f0cc0ca6c76d91b94c8d49dc9ece59c66305525662de",
+      "accessed_on": "2026-11-15",
+      "original_yield": [
+        "3",
+        "3 small jars"
+      ],
+      "ingredient_groups": [
+        {
+          "id": "do-chua-g1",
+          "name": "Main",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "do-chua-g1-i1",
+              "source_text": "1/2 lb daikon radish",
+              "source_quantity_text": "1/2 lb",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "lb",
+              "identity": {
+                "proposed_id": "daikon-radish",
+                "source_name": "daikon radish",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g1-i2",
+              "source_text": "1/2 lb carrots",
+              "source_quantity_text": "1/2 lb",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "lb",
+              "identity": {
+                "proposed_id": "carrot-fresh",
+                "source_name": "carrots",
+                "catalog_code": "carrot-fresh",
+                "status": "candidate-match"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g1-i3",
+              "source_text": "1 tbsp salt",
+              "source_quantity_text": "1 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 1.0,
+                "maximum": 1.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "salt",
+                "source_name": "salt",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        },
+        {
+          "id": "do-chua-g2",
+          "name": "Vinegar Solution",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "do-chua-g2-i1",
+              "source_text": "1/2 c water",
+              "source_quantity_text": "1/2 c",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "c",
+              "identity": {
+                "proposed_id": "water",
+                "source_name": "water",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g2-i2",
+              "source_text": "5 tbsp granulated white sugar",
+              "source_quantity_text": "5 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 5.0,
+                "maximum": 5.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "granulated-sugar",
+                "source_name": "granulated white sugar",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g2-i3",
+              "source_text": "4 tbsp distilled vinegar",
+              "source_quantity_text": "4 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 4.0,
+                "maximum": 4.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "distilled-vinegar",
+                "source_name": "distilled vinegar",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g2-i4",
+              "source_text": "filtered water",
+              "source_quantity_text": null,
+              "quantity": {
+                "kind": "unspecified",
+                "minimum": null,
+                "maximum": null
+              },
+              "unit": null,
+              "identity": {
+                "proposed_id": "water",
+                "source_name": "filtered water",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        }
+      ],
+      "instructions": [
+        {
+          "number": 1,
+          "text": "Julienne daikon and carrot, toss with salt and stand 15 minutes. Rinse and squeeze dry; pack into jars. Boil the measured water, dissolve sugar and add vinegar. Divide among jars and top up with filtered water to submerge. The source leaves jars at a sunny window, checking every 12–24 hours for 2–5 days, then refrigerates; this handling requires human review."
+        }
+      ],
+      "notes": [
+        "Original source batch; make ahead and use only the amount the parent needs. Remaining batch is not an extra serving of the parent.",
+        "Handling requires human review."
+      ]
+    }
+  ],
+  "defining_ingredients": [
+    "g1-i1",
+    "g2-i1",
+    "g3-i2"
+  ],
+  "defining_techniques": [
+    "broiling",
+    "frying",
+    "baking",
+    "mixing"
+  ],
+  "optional_variations": [],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 23
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "The stated total omits some counter and resting time.",
+      "Embedded components keep source batch quantities and may require advance preparation; parent card times exclude their work unless stated."
+    ]
+  }
+}

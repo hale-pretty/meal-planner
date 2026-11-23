@@ -1,0 +1,847 @@
+{
+  "schema_version": "1.0.0",
+  "id": "vn-crab-pork-and-tomato-noodle-soup",
+  "name": "Crab, pork and tomato noodle soup",
+  "native_name": "Bún riêu",
+  "collection": "Vietnamese",
+  "cuisine": "Vietnamese",
+  "country_code": "VN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Vietnamese diaspora family preparation published by Hungry Huy.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "hungry-huy",
+    "url": "https://www.hungryhuy.com/bun-rieu-recipe/",
+    "author": "Huy Vu",
+    "title": "Bún Riêu (Vietnamese Crab, Pork & Tomato Noodle Soup)",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Huy Vu; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "2684a801289edf9ff16cfc7aba2768c7cbddea7e42ed07d6f6afa8e2d1226b74",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "5",
+      "5 bowls"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT30M",
+      "minutes": 30
+    },
+    "cooking": {
+      "source_text": "PT90M",
+      "minutes": 90
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT120M",
+      "minutes": 120
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Soup",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "50 g shallots",
+          "source_quantity_text": "50 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 50.0,
+            "maximum": 50.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "shallot-fresh",
+            "source_name": "shallots",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "about four large cloves, thinly sliced",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "2 tbsp neutral cooking oil",
+          "source_quantity_text": "2 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "neutral-oil-choice",
+            "source_name": "neutral cooking oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "2 lb tomatoes",
+          "source_quantity_text": "2 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "tomato-fresh",
+            "source_name": "tomatoes",
+            "catalog_code": "tomato-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "quartered (any type)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "1 tsp fermented shrimp paste – Lee Kum Kee",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "fermented-shrimp-paste-lee-kum-kee",
+            "source_name": "fermented shrimp paste – Lee Kum Kee",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "diluted in a small bowl w a bit of water for even dispersion",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "3 tbsp fish sauce",
+          "source_quantity_text": "3 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "fish-sauce",
+            "source_name": "fish sauce",
+            "catalog_code": "fish-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "1 tsp salt",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "1-2 tbsp rock sugar",
+          "source_quantity_text": "1-2 tbsp",
+          "quantity": {
+            "kind": "range",
+            "minimum": 1.0,
+            "maximum": 2.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "rock-sugar",
+            "source_name": "rock sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "granulated is ok too",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i8",
+          "source_text": "4 tbsp ketchup",
+          "source_quantity_text": "4 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "ketchup",
+            "source_name": "ketchup",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i9",
+          "source_text": "43.5 oz chicken broth",
+          "source_quantity_text": "43.5 oz",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 43.5,
+            "maximum": 43.5
+          },
+          "unit": "oz",
+          "identity": {
+            "proposed_id": "chicken-broth",
+            "source_name": "chicken broth",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "or make your own broth with water and 1 lb pork ribs",
+          "optional": false,
+          "alternative_notes": "or make your own broth with water and 1 lb pork ribs",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i10",
+          "source_text": "43.5 oz water",
+          "source_quantity_text": "43.5 oz",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 43.5,
+            "maximum": 43.5
+          },
+          "unit": "oz",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i11",
+          "source_text": "1-2 tsp monosodium glutamate seasoning",
+          "source_quantity_text": "1-2 tsp",
+          "quantity": {
+            "kind": "range",
+            "minimum": 1.0,
+            "maximum": 2.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "msg",
+            "source_name": "monosodium glutamate seasoning",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Riêu / Gach / Meatballs",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "25 g shallot",
+          "source_quantity_text": "25 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 25.0,
+            "maximum": 25.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "shallot-fresh",
+            "source_name": "shallot",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "sliced (about two large cloves)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "1/8 lb raw shrimp",
+          "source_quantity_text": "1/8 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.125,
+            "maximum": 0.125
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "shrimp-raw",
+            "source_name": "raw shrimp",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "raw",
+          "preparation": "shells removed, deveined.",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i3",
+          "source_text": "2/3 lb ground pork",
+          "source_quantity_text": "2/3 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.6666666666666666,
+            "maximum": 0.6666666666666666
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "pork-mince-raw",
+            "source_name": "ground pork",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "ground",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i4",
+          "source_text": "5.6 oz canned minced prawn",
+          "source_quantity_text": "5.6 oz",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 5.6,
+            "maximum": 5.6
+          },
+          "unit": "oz",
+          "identity": {
+            "proposed_id": "canned-minced-prawn",
+            "source_name": "canned minced prawn",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "canned",
+          "preparation": "or minced crab with spices. Lee brand.",
+          "optional": false,
+          "alternative_notes": "or minced crab with spices. Lee brand.",
+          "produced_by": null
+        },
+        {
+          "id": "g2-i5",
+          "source_text": "57 g steamed or canned crab",
+          "source_quantity_text": "57 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 57.0,
+            "maximum": 57.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "steamed-or-canned-crab",
+            "source_name": "steamed or canned crab",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "canned",
+          "preparation": "optional. If using frozen or canned, lightly squeeze to remove excess moisture.",
+          "optional": true,
+          "alternative_notes": "optional. If using frozen or canned, lightly squeeze to remove excess moisture.",
+          "produced_by": null
+        },
+        {
+          "id": "g2-i6",
+          "source_text": "2 large eggs",
+          "source_quantity_text": "2",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "egg-whole",
+            "source_name": "large eggs",
+            "catalog_code": "egg-whole",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i7",
+          "source_text": "1 tsp pepper",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "pepper-unspecified",
+            "source_name": "pepper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i8",
+          "source_text": "1 tsp sugar",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i9",
+          "source_text": "1 tbsp fish sauce",
+          "source_quantity_text": "1 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "fish-sauce",
+            "source_name": "fish sauce",
+            "catalog_code": "fish-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i10",
+          "source_text": "5 stalks green onions",
+          "source_quantity_text": "5 stalks",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 5.0,
+            "maximum": 5.0
+          },
+          "unit": "stalks",
+          "identity": {
+            "proposed_id": "scallion-fresh",
+            "source_name": "green onions",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "cut into 1.5″ pieces",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Accoutrement (all optional)",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g3-i1",
+          "source_text": "1 lb deep fried tofu",
+          "source_quantity_text": "1 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "tofu-fried",
+            "source_name": "deep fried tofu",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i2",
+          "source_text": "1/2 lb raw bean sprouts",
+          "source_quantity_text": "1/2 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "bean-sprout-fresh",
+            "source_name": "raw bean sprouts",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "raw",
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i3",
+          "source_text": "1 bunch kinh gioi / Vietnamese balm",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "vietnamese-balm-fresh",
+            "source_name": "bunch kinh gioi / Vietnamese balm",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i4",
+          "source_text": "1 bunch mint",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "mint-fresh",
+            "source_name": "bunch mint",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i5",
+          "source_text": "1 bunch tia to / purple perilla",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "perilla-vietnamese-fresh",
+            "source_name": "bunch tia to / purple perilla",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i6",
+          "source_text": "shrimp paste on the side",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "shrimp-paste-on-the-side",
+            "source_name": "shrimp paste on the side",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i7",
+          "source_text": "sliced limes",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "lime-fresh",
+            "source_name": "sliced limes",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i8",
+          "source_text": "4 thai chiles",
+          "source_quantity_text": "4",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "thai-chile",
+            "source_name": "thai chiles",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Noodles",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g4-i1",
+          "source_text": "1 lb dried rice vermicelli sticks",
+          "source_quantity_text": "1 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "rice-vermicelli-dry",
+            "source_name": "dried rice vermicelli sticks",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "dried",
+          "preparation": "small noodle size. Thap Chua brand (but any will do)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Cook noodles according to packet and divide into bowls. Sauté soup shallots in oil until lightly browned, then tomatoes for 3–5 minutes. Add remaining soup ingredients; boil 5 minutes and lower to a gentle boil."
+    },
+    {
+      "number": 2,
+      "text": "Pulse meatball shallot, then shrimp in a processor; mix in the remaining meatball ingredients except crab and scallion. Fold optional crab in by hand."
+    },
+    {
+      "number": 3,
+      "text": "Drop 1–2 tbsp portions into soup. Return to a boil, then simmer up to 20 minutes, checking centers are cooked. Add scallions in the last 5 minutes. Divide over noodles with fried tofu and offer optional accompaniments."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i3",
+    "g1-i4",
+    "g1-i9",
+    "g2-i2",
+    "g2-i3",
+    "g2-i6",
+    "g4-i1"
+  ],
+  "defining_techniques": [
+    "simmering",
+    "boiling",
+    "frying",
+    "sautéing",
+    "mixing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i9",
+      "source_note": "or make your own broth with water and 1 lb pork ribs"
+    },
+    {
+      "ingredient_id": "g2-i4",
+      "source_note": "or minced crab with spices. Lee brand."
+    },
+    {
+      "ingredient_id": "g2-i5",
+      "source_note": "optional. If using frozen or canned, lightly squeeze to remove excess moisture."
+    },
+    {
+      "ingredient_id": "g3-i1",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g3-i2",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g3-i3",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g3-i4",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g3-i5",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g3-i6",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g3-i7",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g3-i8",
+      "source_note": "Explicitly optional in source group."
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 30
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Source lists fried tofu among accompaniments; warm it in the bowl with the broth."
+    ]
+  }
+}

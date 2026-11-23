@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0.0",
+  "id": "vn-vietnamese-savoury-pork-pastries",
+  "name": "Vietnamese savoury pork pastries",
+  "native_name": "Bánh patê sô",
+  "collection": "Vietnamese",
+  "cuisine": "Vietnamese",
+  "country_code": "VN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Vietnamese diaspora family preparation published by Hungry Huy.",
+  "meal_types": [
+    "breakfast",
+    "snack"
+  ],
+  "source": {
+    "publisher_id": "hungry-huy",
+    "url": "https://www.hungryhuy.com/pate-chaud/",
+    "author": "Huy Vu",
+    "title": "Pâté Chaud Recipe (Bánh Patê Sô)",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Huy Vu; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "721b36b034bcff81020253c097842dffe312174065266c8312b60c3c97d52be1",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "12",
+      "12 pastries"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT20M",
+      "minutes": 20
+    },
+    "cooking": {
+      "source_text": "PT25M",
+      "minutes": 25
+    },
+    "resting_marinating": {
+      "minimum_minutes": 60,
+      "maximum_minutes": 120,
+      "source_note": "Pastry thawing 1–2 hours."
+    },
+    "total": {
+      "source_text": "PT165M",
+      "minutes": 165
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Dough & sealer",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "1 pack puff pastry",
+          "source_quantity_text": "1 pack",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "pack",
+          "identity": {
+            "proposed_id": "puff-pastry",
+            "source_name": "puff pastry",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "Pepperidge Farm has 2 sheets of 10×15”, but any brand will do",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "1 extra large egg",
+          "source_quantity_text": "1 extra large",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "extra large",
+          "identity": {
+            "proposed_id": "egg-whole",
+            "source_name": "egg",
+            "catalog_code": "egg-whole",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "egg whites and yolk separated into two bowls and lightly beaten",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Filling",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "1 lb ground pork",
+          "source_quantity_text": "1 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "pork-mince-raw",
+            "source_name": "ground pork",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "ground",
+          "preparation": "or ground chicken",
+          "optional": false,
+          "alternative_notes": "or ground chicken",
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "⅔ c chopped onion",
+          "source_quantity_text": "⅔ c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.6666666666666666,
+            "maximum": 0.6666666666666666
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "onion-fresh",
+            "source_name": "chopped onion",
+            "catalog_code": "onion-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "sweated with 2 tbsp oil until fragrant, then cooled",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i3",
+          "source_text": "1 tsp salt",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i4",
+          "source_text": "2 tsp sugar",
+          "source_quantity_text": "2 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i5",
+          "source_text": "1 tsp ground pepper",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "pepper-unspecified",
+            "source_name": "ground pepper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "ground",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i6",
+          "source_text": "⅓ tsp MSG (monosodium glutamate)",
+          "source_quantity_text": "⅓ tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.3333333333333333,
+            "maximum": 0.3333333333333333
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "msg",
+            "source_name": "MSG (monosodium glutamate)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "or chicken bouillon",
+          "optional": false,
+          "alternative_notes": "or chicken bouillon",
+          "produced_by": null
+        },
+        {
+          "id": "g2-i7",
+          "source_text": "1 tsp potato starch",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "potato-starch",
+            "source_name": "potato starch",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "or 2 tbsp bread crumbs",
+          "optional": false,
+          "alternative_notes": "or 2 tbsp bread crumbs",
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Method-only ingredients",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g3-i1",
+          "source_text": "2 tbsp oil",
+          "source_quantity_text": "2 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "cooking-oil-choice",
+            "source_name": "oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "for sweating onion; quantity in filling onion note",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Thaw pastry 1–2 hours while keeping it firm. Sweat the filling onion in its noted 2 tbsp oil about 5 minutes, then cool. Combine with the remaining filling ingredients."
+    },
+    {
+      "number": 2,
+      "text": "Heat oven to 350°F. Cut pastry into 3-inch squares; add about 1½–2 tbsp filling to half. Brush edges with egg white, cover with remaining squares and seal with a fork. Brush tops with yolk."
+    },
+    {
+      "number": 3,
+      "text": "Bake on parchment 20–25 minutes until golden and the filling is cooked."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i2",
+    "g2-i1",
+    "g2-i7"
+  ],
+  "defining_techniques": [
+    "baking"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g2-i1",
+      "source_note": "or ground chicken"
+    },
+    {
+      "ingredient_id": "g2-i6",
+      "source_note": "or chicken bouillon"
+    },
+    {
+      "ingredient_id": "g2-i7",
+      "source_note": "or 2 tbsp bread crumbs"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 9
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Card specifies one extra-large egg; method mentions two small eggs. Keep the card quantity and flag the discrepancy.",
+      "Oil occurs in the onion note and is included as a method/note ingredient."
+    ]
+  }
+}

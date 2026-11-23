@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0.0",
+  "id": "us-seasoned-baked-chicken-breasts",
+  "name": "Seasoned baked chicken breasts",
+  "native_name": null,
+  "collection": "American",
+  "cuisine": "American",
+  "country_code": "US",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Regional attribution is retained only where the selected source supports it.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "spend-with-pennies",
+    "url": "https://www.spendwithpennies.com/oven-baked-chicken-breasts/",
+    "author": "Holly Nilsson",
+    "title": "Baked Chicken Breast",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "rewritten-with-attribution",
+    "attribution": "Adapted in wording from Holly Nilsson; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "4b976070f0fcff2e296eca6ec9c812c6f116f688e7e133467aa2dda894009187",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "4",
+      "4 servings"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT5M",
+      "minutes": 5
+    },
+    "cooking": {
+      "source_text": "PT22M",
+      "minutes": 22
+    },
+    "resting_marinating": {
+      "minimum_minutes": 5,
+      "maximum_minutes": 5,
+      "source_note": "Chicken rests 5 minutes."
+    },
+    "total": {
+      "source_text": "PT32M",
+      "minutes": 32
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "4 boneless skinless chicken breasts",
+          "source_quantity_text": "4",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "chicken-breast-raw",
+            "source_name": "boneless skinless chicken breasts",
+            "catalog_code": "chicken-breast-raw",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "about 6 oz each",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "2 tablespoons olive oil",
+          "source_quantity_text": "2 tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "olive-oil",
+            "source_name": "olive oil",
+            "catalog_code": "olive-oil",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "1 teaspoon Italian seasoning",
+          "source_quantity_text": "1 teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "italian-seasoning",
+            "source_name": "Italian seasoning",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "1 teaspoon paprika",
+          "source_quantity_text": "1 teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "paprika",
+            "source_name": "paprika",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "½ teaspoon seasoned salt",
+          "source_quantity_text": "½ teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "seasoned-salt",
+            "source_name": "seasoned salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "or table salt",
+          "optional": false,
+          "alternative_notes": "or table salt",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "¼ teaspoon black pepper",
+          "source_quantity_text": "¼ teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.25,
+            "maximum": 0.25
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "black-pepper-ground",
+            "source_name": "black pepper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Heat oven to 400°F and prepare a greased or parchment-lined tray. Coat chicken in oil and all listed seasonings."
+    },
+    {
+      "number": 2,
+      "text": "Bake uncovered 21–26 minutes until centers reach 165°F. Rest 5 minutes on a board; slice and spoon over the cooking juices."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1"
+  ],
+  "defining_techniques": [
+    "baking"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i5",
+      "source_note": "or table salt"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 6
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": []
+  }
+}

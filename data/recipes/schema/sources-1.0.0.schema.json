@@ -1,0 +1,115 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "accessed_on",
+    "publishers"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "accessed_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "publishers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "publisher",
+          "authors",
+          "website",
+          "expertise",
+          "expertise_url",
+          "status",
+          "reuse_policy"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "website": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "expertise": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expertise_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "status": {
+            "enum": [
+              "selected",
+              "reference-only"
+            ]
+          },
+          "reuse_policy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "status",
+              "summary",
+              "checked_on",
+              "permission_obtained"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "status": {
+                "enum": [
+                  "rewritten-with-attribution",
+                  "cc-by-nc-sa-4.0",
+                  "no-instruction-license-found",
+                  "permission-required",
+                  "inaccessible"
+                ]
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "checked_on": {
+                "type": "string",
+                "format": "date"
+              },
+              "permission_obtained": {
+                "const": false
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:meal-planner:recipe-sources:1.0.0",
+  "title": "Recipe publisher registry 1.0.0"
+}

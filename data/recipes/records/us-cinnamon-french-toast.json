@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.0.0",
+  "id": "us-cinnamon-french-toast",
+  "name": "Cinnamon French toast",
+  "native_name": null,
+  "collection": "American",
+  "cuisine": "American",
+  "country_code": "US",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Regional attribution is retained only where the selected source supports it.",
+  "meal_types": [
+    "breakfast"
+  ],
+  "source": {
+    "publisher_id": "spend-with-pennies",
+    "url": "https://www.spendwithpennies.com/french-toast/",
+    "author": "Holly Nilsson",
+    "title": "French Toast Recipe",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "rewritten-with-attribution",
+    "attribution": "Adapted in wording from Holly Nilsson; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "1ae9500a87c2714b62538192142a1a6b2b2d3c20520a823af33a212612d139cb",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "8",
+      "8 servings"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT10M",
+      "minutes": 10
+    },
+    "cooking": {
+      "source_text": "PT20M",
+      "minutes": 20
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT30M",
+      "minutes": 30
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "8 slices thick sliced bread",
+          "source_quantity_text": "8 slices",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 8.0,
+            "maximum": 8.0
+          },
+          "unit": "slices",
+          "identity": {
+            "proposed_id": "thick-sliced-bread",
+            "source_name": "thick sliced bread",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "brioche or other breads",
+          "optional": false,
+          "alternative_notes": "brioche or other breads",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "4 large eggs",
+          "source_quantity_text": "4 large",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": "large",
+          "identity": {
+            "proposed_id": "egg-whole",
+            "source_name": "eggs",
+            "catalog_code": "egg-whole",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "1 cup whole milk",
+          "source_quantity_text": "1 cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "milk-whole",
+            "source_name": "whole milk",
+            "catalog_code": "milk-whole",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "1 tablespoon granulated sugar",
+          "source_quantity_text": "1 tablespoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "granulated sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "1 teaspoon vanilla extract",
+          "source_quantity_text": "1 teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "vanilla-extract",
+            "source_name": "vanilla extract",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "½ teaspoon cinnamon",
+          "source_quantity_text": "½ teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "cinnamon",
+            "source_name": "cinnamon",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "1 pinch salt",
+          "source_quantity_text": "1 pinch",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "pinch",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i8",
+          "source_text": "2 tablespoons butter",
+          "source_quantity_text": "2 tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "butter",
+            "source_name": "butter",
+            "catalog_code": "butter",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "more as needed",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Whisk eggs, milk, sugar, vanilla, cinnamon and salt in a shallow bowl. Melt 1 tbsp butter in a skillet over medium-low heat."
+    },
+    {
+      "number": 2,
+      "text": "Dip each bread slice on both sides until it has absorbed some custard. Cook about 4 minutes each side until cooked through, adding the remaining butter as needed."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i2"
+  ],
+  "defining_techniques": [
+    "mixing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i1",
+      "source_note": "brioche or other breads"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 8
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Selected as the American breakfast version; no claim of historical invention in the United States."
+    ]
+  }
+}

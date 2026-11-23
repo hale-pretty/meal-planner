@@ -1,0 +1,421 @@
+{
+  "schema_version": "1.0.0",
+  "id": "jp-chicken-and-egg-rice-bowls",
+  "name": "Chicken and egg rice bowls",
+  "native_name": "親子丼",
+  "collection": "Other Asian",
+  "cuisine": "Japanese",
+  "country_code": "JP",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Regional attribution is retained only where the selected source supports it.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "just-one-cookbook",
+    "url": "https://www.justonecookbook.com/oyakodon/",
+    "author": "Namiko Hirasawa Chen",
+    "title": "Oyakodon (Chicken and Egg Rice Bowl)",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "cc-by-nc-sa-4.0",
+    "attribution": "Adapted in wording from Namiko Hirasawa Chen; ingredient choices and cooking facts follow the linked source.",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "html_sha256": "d5e7fecd25cc24298e623f1874aec3d9766dfac91ad1cba4157a4adddc5217ab",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "2"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT15M",
+      "minutes": 15
+    },
+    "cooking": {
+      "source_text": "PT10M",
+      "minutes": 10
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT25M",
+      "minutes": 25
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "½ yellow onion",
+          "source_quantity_text": "½",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "onion-yellow-fresh",
+            "source_name": "yellow onion",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(4",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "10 oz boneless, skinless chicken thighs",
+          "source_quantity_text": "10 oz",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 10.0,
+            "maximum": 10.0
+          },
+          "unit": "oz",
+          "identity": {
+            "proposed_id": "chicken-thigh-raw",
+            "source_name": "boneless, skinless chicken thighs",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(1–2",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "1 Tbsp sake",
+          "source_quantity_text": "1 Tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "Tbsp",
+          "identity": {
+            "proposed_id": "sake",
+            "source_name": "sake",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "dry",
+          "preparation": "(substitute with Chinese rice wine or dry sherry, or omit)",
+          "optional": false,
+          "alternative_notes": "(substitute with Chinese rice wine or dry sherry, or omit)",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "3-4 large eggs (50 g each w/o shell)",
+          "source_quantity_text": "3-4",
+          "quantity": {
+            "kind": "range",
+            "minimum": 3.0,
+            "maximum": 4.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "egg-whole",
+            "source_name": "large eggs (50 g each w/o shell)",
+            "catalog_code": "egg-whole",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "(room temperature; substitute JUST Egg for vegan)",
+          "optional": false,
+          "alternative_notes": "(room temperature; substitute JUST Egg for vegan)",
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "For the Seasonings",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "½ cup dashi (Japanese soup stock)",
+          "source_quantity_text": "½ cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "dashi",
+            "source_name": "dashi (Japanese soup stock)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(use Homemade Dashi, dashi packet or powder, or Vegan Dashi)",
+          "optional": false,
+          "alternative_notes": "(use Homemade Dashi, dashi packet or powder, or Vegan Dashi)",
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "2 Tbsp soy sauce",
+          "source_quantity_text": "2 Tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "Tbsp",
+          "identity": {
+            "proposed_id": "soy-sauce",
+            "source_name": "soy sauce",
+            "catalog_code": "soy-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i3",
+          "source_text": "2 Tbsp mirin",
+          "source_quantity_text": "2 Tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "Tbsp",
+          "identity": {
+            "proposed_id": "mirin",
+            "source_name": "mirin",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i4",
+          "source_text": "2 tsp sugar",
+          "source_quantity_text": "2 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "For Serving",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g3-i1",
+          "source_text": "2 servings cooked Japanese short-grain rice",
+          "source_quantity_text": "2 servings",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "servings",
+          "identity": {
+            "proposed_id": "cooked-japanese-short-grain-rice",
+            "source_name": "cooked Japanese short-grain rice",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "cooked",
+          "preparation": "(⅔ cups or 250 g per serving)",
+          "optional": false,
+          "alternative_notes": "(⅔ cups or 250 g per serving)",
+          "produced_by": null
+        },
+        {
+          "id": "g3-i2",
+          "source_text": "4 sprigs mitsuba (Japanese parsley)",
+          "source_quantity_text": "4 sprigs",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": "sprigs",
+          "identity": {
+            "proposed_id": "mitsuba",
+            "source_name": "mitsuba (Japanese parsley)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(or green onions)",
+          "optional": false,
+          "alternative_notes": "(or green onions)",
+          "produced_by": null
+        },
+        {
+          "id": "g3-i3",
+          "source_text": "shichimi togarashi (Japanese seven spice)",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "shichimi-togarashi",
+            "source_name": "shichimi togarashi (Japanese seven spice)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(optional)",
+          "optional": true,
+          "alternative_notes": "(optional)",
+          "produced_by": null
+        },
+        {
+          "id": "g3-i4",
+          "source_text": "Japanese sansho pepper",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "japanese-sansho-pepper",
+            "source_name": "Japanese sansho pepper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(optional)",
+          "optional": true,
+          "alternative_notes": "(optional)",
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Mix the seasoning liquids and sugar. Slice onion; cut chicken across the grain into bite-size pieces and leave with sake 5 minutes. Lightly separate egg whites with chopsticks, keeping yolks partly distinct."
+    },
+    {
+      "number": 2,
+      "text": "Arrange onion and seasoning mixture in a medium pan. Simmer, add chicken and cook uncovered over medium-low about 5 minutes, turning midway, until chicken is cooked."
+    },
+    {
+      "number": 3,
+      "text": "Add two-thirds of egg, mainly whites, to the simmering sauce. Once setting, add remaining yolks and mitsuba and cook to desired egg doneness. Spoon over cooked short-grain rice with optional shichimi and sansho."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i2",
+    "g1-i4",
+    "g3-i1"
+  ],
+  "defining_techniques": [
+    "simmering",
+    "mixing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i3",
+      "source_note": "(substitute with Chinese rice wine or dry sherry, or omit)"
+    },
+    {
+      "ingredient_id": "g1-i4",
+      "source_note": "(room temperature; substitute JUST Egg for vegan)"
+    },
+    {
+      "ingredient_id": "g2-i1",
+      "source_note": "(use Homemade Dashi, dashi packet or powder, or Vegan Dashi)"
+    },
+    {
+      "ingredient_id": "g3-i1",
+      "source_note": "(⅔ cups or 250 g per serving)"
+    },
+    {
+      "ingredient_id": "g3-i2",
+      "source_note": "(or green onions)"
+    },
+    {
+      "ingredient_id": "g3-i3",
+      "source_note": "(optional)"
+    },
+    {
+      "ingredient_id": "g3-i4",
+      "source_note": "(optional)"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 12
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Source rice note disagrees with serving-volume text; preserve serving amount without reconciling cup conversions.",
+      "CC BY-NC-SA 4.0 applies to this adapted record."
+    ]
+  }
+}

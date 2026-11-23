@@ -1,0 +1,433 @@
+{
+  "schema_version": "1.0.0",
+  "id": "vn-chicken-glass-noodle-soup",
+  "name": "Chicken glass noodle soup",
+  "native_name": "Miến gà",
+  "collection": "Vietnamese",
+  "cuisine": "Vietnamese",
+  "country_code": "VN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Vietnamese diaspora family preparation published by Hungry Huy.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "hungry-huy",
+    "url": "https://www.hungryhuy.com/mien-ga/",
+    "author": "Huy Vu",
+    "title": "Miến Gà - Vietnamese Chicken Soup w/ Glass Noodles",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Huy Vu; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "2cdbc01c8ceff59f4a85ed50d6b9b2763f9a49a5ee65a09968f432c7f6e8ed19",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "5",
+      "5 medium bowls"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT8M",
+      "minutes": 8
+    },
+    "cooking": {
+      "source_text": "PT40M",
+      "minutes": 40
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT48M",
+      "minutes": 48
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "2 lb organic, free range chicken",
+          "source_quantity_text": "2 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "chicken-cut-unspecified",
+            "source_name": "organic, free range chicken",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "leg and thigh (or any cuts you prefer)",
+          "optional": false,
+          "alternative_notes": "leg and thigh (or any cuts you prefer)",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "1 tbsp salt",
+          "source_quantity_text": "1 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "for cleaning",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "tap water",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "tap water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "for cleaning",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Noodles",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "~12.5 oz glass noodles (dry weight)",
+          "source_quantity_text": "~12.5 oz",
+          "quantity": {
+            "kind": "unparsed",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": "oz",
+          "identity": {
+            "proposed_id": "glass-noodles",
+            "source_name": "glass noodles (dry weight)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "dry",
+          "preparation": "aka cellophane noodles, mung bean noodles, bean thread. Each bowl needs about 2.5 oz dry weight.",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "filtered water",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "filtered water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Soup Broth (scale seasoning as needed proportional to water)",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g3-i1",
+          "source_text": "8 c filtered water",
+          "source_quantity_text": "8 c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 8.0,
+            "maximum": 8.0
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "filtered water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i2",
+          "source_text": "3 tsp salt",
+          "source_quantity_text": "3 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i3",
+          "source_text": "3 tsp sugar",
+          "source_quantity_text": "3 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i4",
+          "source_text": ".5 tsp monosodium glutamate / MSG",
+          "source_quantity_text": ".5 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "msg",
+            "source_name": "monosodium glutamate / MSG",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Garnish",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g4-i1",
+          "source_text": "1 bunch cilantro",
+          "source_quantity_text": "1 bunch",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "bunch",
+          "identity": {
+            "proposed_id": "coriander-leaf-fresh",
+            "source_name": "cilantro",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "roughly chopped",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i2",
+          "source_text": "1 bunch green onions",
+          "source_quantity_text": "1 bunch",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "bunch",
+          "identity": {
+            "proposed_id": "scallion-fresh",
+            "source_name": "green onions",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "roughly chopped",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i3",
+          "source_text": ".25 red onion sliced paper thin",
+          "source_quantity_text": ".25",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.25,
+            "maximum": 0.25
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "onion-red-fresh",
+            "source_name": "red onion sliced paper thin",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "optional",
+          "optional": true,
+          "alternative_notes": "optional",
+          "produced_by": null
+        },
+        {
+          "id": "g4-i4",
+          "source_text": "5 tbsp deep fried shallots",
+          "source_quantity_text": "5 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 5.0,
+            "maximum": 5.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "shallot-fried",
+            "source_name": "deep fried shallots",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "optional",
+          "optional": true,
+          "alternative_notes": "optional",
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Boil chicken in cleaning water and salt for 2–3 minutes, then discard water and rinse. Cover with the broth water and proportional broth seasonings; gently boil about 30 minutes until cooked."
+    },
+    {
+      "number": 2,
+      "text": "Soak glass noodles in warm water about 10 minutes to the desired tenderness; rinse and drain. Chop garnishes."
+    },
+    {
+      "number": 3,
+      "text": "Remove and cool chicken, covered, then shred. Assemble noodles, chicken and boiling broth, finishing with cilantro, scallions and optional onion and shallots."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g2-i1"
+  ],
+  "defining_techniques": [
+    "simmering",
+    "boiling"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i1",
+      "source_note": "leg and thigh (or any cuts you prefer)"
+    },
+    {
+      "ingredient_id": "g4-i3",
+      "source_note": "optional"
+    },
+    {
+      "ingredient_id": "g4-i4",
+      "source_note": "optional"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 13
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Some quantity text is compound or approximate; retain text and review before scaling."
+    ]
+  }
+}

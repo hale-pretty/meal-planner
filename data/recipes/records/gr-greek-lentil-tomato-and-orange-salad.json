@@ -1,0 +1,368 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gr-greek-lentil-tomato-and-orange-salad",
+  "name": "Greek lentil, tomato and orange salad",
+  "native_name": null,
+  "collection": "European",
+  "cuisine": "Greek",
+  "country_code": "GR",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Regional attribution is retained only where the selected source supports it.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "olive-tomato",
+    "url": "https://www.olivetomato.com/greek-mediterranean-lentil-salad/",
+    "author": "Elena Paravantes, MS, RD",
+    "title": "Greek Mediterranean Lentil Salad",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Elena Paravantes, MS, RD; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "e988748d1a21ed746f4b26d203f6d3d19dab2382e2857683f8b5a2a57848c9a5",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "2",
+      "2 -4"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT10M",
+      "minutes": 10
+    },
+    "cooking": {
+      "source_text": "PT25M",
+      "minutes": 25
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "Chill preferably overnight; no fixed duration supplied."
+    },
+    "total": {
+      "source_text": null,
+      "minutes": null
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "1 cup dry lentils",
+          "source_quantity_text": "1 cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "lentil-type-unspecified-dry",
+            "source_name": "dry lentils",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "dry",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "1 garlic clove",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "garlic clove",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "1 bay leaf",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "bay-leaf",
+            "source_name": "bay leaf",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "1 ½ cup of cherry tomatoes",
+          "source_quantity_text": "1 ½ cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.5,
+            "maximum": 1.5
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "tomato-cherry-fresh",
+            "source_name": "of cherry tomatoes",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "1 orange",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "orange",
+            "source_name": "orange",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "or grapefruit cut in chunks",
+          "optional": false,
+          "alternative_notes": "or grapefruit cut in chunks",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "½ diced onion",
+          "source_quantity_text": "½",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "onion-fresh",
+            "source_name": "diced onion",
+            "catalog_code": "onion-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "½ cup chopped fresh parsley",
+          "source_quantity_text": "½ cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "parsley-fresh",
+            "source_name": "chopped fresh parsley",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "fresh",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i8",
+          "source_text": "3 tablespoons Biolea extra virgin olive oil",
+          "source_quantity_text": "3 tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "olive-oil-extra-virgin",
+            "source_name": "Biolea extra virgin olive oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "plus more for drizzling",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i9",
+          "source_text": "1 ½ tablespoons red wine vinegar",
+          "source_quantity_text": "1 ½ tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.5,
+            "maximum": 1.5
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "red-wine-vinegar",
+            "source_name": "red wine vinegar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "you can also use lemon instead",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i10",
+          "source_text": "salt and pepper as needed",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "salt-and-pepper-choice",
+            "source_name": "salt and pepper as needed",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Method-only ingredients",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "2-3 cups water",
+          "source_quantity_text": "2-3 cups",
+          "quantity": {
+            "kind": "range",
+            "minimum": 2.0,
+            "maximum": 3.0
+          },
+          "unit": "cups",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "for lentils, more as needed; method only",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Cover lentils with 2–3 cups water, halved garlic and bay. Simmer about 25 minutes until tender but holding shape, topping up water if needed. Drain, discard bay and garlic and rinse cold."
+    },
+    {
+      "number": 2,
+      "text": "Halve tomatoes, dice onion and orange and chop parsley. Toss with lentils. Whisk oil, vinegar, salt and pepper and mix through."
+    },
+    {
+      "number": 3,
+      "text": "Cover and chill, preferably overnight; drizzle with olive oil and adjust seasoning before serving."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g1-i4"
+  ],
+  "defining_techniques": [
+    "simmering",
+    "mixing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i5",
+      "source_note": "or grapefruit cut in chunks"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 10
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Yield text is 2–4, not a definite two. Chilling is additional to card preparation and cooking times.",
+      "One or more card times are absent; null is not zero. Method durations remain in instructions."
+    ]
+  }
+}

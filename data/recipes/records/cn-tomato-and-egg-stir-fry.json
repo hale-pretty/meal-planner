@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0.0",
+  "id": "cn-tomato-and-egg-stir-fry",
+  "name": "Tomato and egg stir-fry",
+  "native_name": "西红柿炒鸡蛋",
+  "collection": "Other Asian",
+  "cuisine": "Chinese",
+  "country_code": "CN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Regional attribution is retained only where the selected source supports it.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "woks-of-life",
+    "url": "https://thewoksoflife.com/stir-fried-tomato-and-egg/",
+    "author": "Sarah",
+    "title": "Chinese Tomato Egg Stir-fry",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Sarah; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "5dc7b7d92d748ab515776f334f392dc28798ed7eb832a2c6b99528e95da4df0a",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "2"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT5M",
+      "minutes": 5
+    },
+    "cooking": {
+      "source_text": "PT5M",
+      "minutes": 5
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT10M",
+      "minutes": 10
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "4 small to medium tomatoes",
+          "source_quantity_text": "4",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "tomato-fresh",
+            "source_name": "small to medium tomatoes",
+            "catalog_code": "tomato-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "(about 500 g, 1 pound)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "1 scallion",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "scallion-fresh",
+            "source_name": "scallion",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "4 eggs",
+          "source_quantity_text": "4",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "egg-whole",
+            "source_name": "eggs",
+            "catalog_code": "egg-whole",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "3/4 tsp salt",
+          "source_quantity_text": "3/4 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.75,
+            "maximum": 0.75
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(divided, or to taste)",
+          "optional": false,
+          "alternative_notes": "(divided, or to taste)",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "1/4 tsp white pepper",
+          "source_quantity_text": "1/4 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.25,
+            "maximum": 0.25
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "white-pepper-ground",
+            "source_name": "white pepper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "1/2 tsp sesame oil",
+          "source_quantity_text": "1/2 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "sesame-oil",
+            "source_name": "sesame oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "1 tsp shaoxing wine",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "shaoxing-wine",
+            "source_name": "shaoxing wine",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i8",
+          "source_text": "3 tbsp vegetable oil",
+          "source_quantity_text": "3 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "vegetable-oil",
+            "source_name": "vegetable oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(divided)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i9",
+          "source_text": "2 tsp sugar",
+          "source_quantity_text": "2 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i10",
+          "source_text": "1/4-1/2 cup water",
+          "source_quantity_text": "1/4-1/2 cup",
+          "quantity": {
+            "kind": "range",
+            "minimum": 0.25,
+            "maximum": 0.5
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Cut tomatoes into wedges and chop scallion. Beat eggs with ¼ tsp salt, white pepper, sesame oil and Shaoxing wine."
+    },
+    {
+      "number": 2,
+      "text": "Heat wok over medium, add 2 tbsp oil and scramble eggs briefly; remove. Add remaining oil and stir-fry tomatoes and scallion over high heat 1 minute."
+    },
+    {
+      "number": 3,
+      "text": "Add sugar, remaining salt and ¼ cup water, with more if needed. Return eggs, cover 1–2 minutes until tomatoes soften, then uncover and reduce sauce as desired."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g1-i3"
+  ],
+  "defining_techniques": [
+    "frying",
+    "sautéing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i4",
+      "source_note": "(divided, or to taste)"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 10
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": []
+  }
+}

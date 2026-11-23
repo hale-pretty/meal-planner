@@ -1,0 +1,728 @@
+{
+  "schema_version": "1.0.0",
+  "id": "vn-lemongrass-pork-chops",
+  "name": "Lemongrass pork chops",
+  "native_name": "Sườn nướng",
+  "collection": "Vietnamese",
+  "cuisine": "Vietnamese",
+  "country_code": "VN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Vietnamese diaspora family preparation published by Hungry Huy.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "hungry-huy",
+    "url": "https://www.hungryhuy.com/vietnamese-pork-chops/",
+    "author": "Huy Vu",
+    "title": "Vietnamese Pork Chops (Sườn Nướng)",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Huy Vu; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "e129723b6f9147c0295f3a0b3510fc802231ec4fa9e2ccbb1794141d9006ccb4",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "6",
+      "6 chops"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT190M",
+      "minutes": 190
+    },
+    "cooking": {
+      "source_text": "PT15M",
+      "minutes": 15
+    },
+    "resting_marinating": {
+      "minimum_minutes": 180,
+      "maximum_minutes": null,
+      "source_note": "At least 3 hours marinade, ideally overnight; source also takes chops out an hour before cooking."
+    },
+    "total": {
+      "source_text": "PT205M",
+      "minutes": 205
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "2 lb pork chops",
+          "source_quantity_text": "2 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "pork-chop-raw",
+            "source_name": "pork chops",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "about 6 chops",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "kosher salt",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "kosher-salt",
+            "source_name": "kosher salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "for scrubbing",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Marinade",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "3 Tbsp sugar",
+          "source_quantity_text": "3 Tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "Tbsp",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "2 Tbsp soy sauce",
+          "source_quantity_text": "2 Tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "Tbsp",
+          "identity": {
+            "proposed_id": "soy-sauce",
+            "source_name": "soy sauce",
+            "catalog_code": "soy-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i3",
+          "source_text": "2 Tbsp fish sauce",
+          "source_quantity_text": "2 Tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "Tbsp",
+          "identity": {
+            "proposed_id": "fish-sauce",
+            "source_name": "fish sauce",
+            "catalog_code": "fish-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i4",
+          "source_text": "1/2 tsp monosodium glutamate (MSG)",
+          "source_quantity_text": "1/2 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "msg",
+            "source_name": "monosodium glutamate (MSG)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i5",
+          "source_text": "4 Tbsp neutral cooking oil",
+          "source_quantity_text": "4 Tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": "Tbsp",
+          "identity": {
+            "proposed_id": "neutral-oil-choice",
+            "source_name": "neutral cooking oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Aromatics",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g3-i1",
+          "source_text": "6 Tbsp minced lemongrass",
+          "source_quantity_text": "6 Tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 6.0,
+            "maximum": 6.0
+          },
+          "unit": "Tbsp",
+          "identity": {
+            "proposed_id": "lemongrass-fresh",
+            "source_name": "minced lemongrass",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i2",
+          "source_text": "2 Tbsp minced garlic (about 6 cloves)",
+          "source_quantity_text": "2 Tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "Tbsp",
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "minced garlic (about 6 cloves)",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i3",
+          "source_text": "2 Tbsp minced shallots",
+          "source_quantity_text": "2 Tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "Tbsp",
+          "identity": {
+            "proposed_id": "shallot-fresh",
+            "source_name": "minced shallots",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Veggies & Garnish",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g4-i1",
+          "source_text": "white rice",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "white-rice-cooked",
+            "source_name": "white rice",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i2",
+          "source_text": "1 sliced tomato",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "tomato-fresh",
+            "source_name": "sliced tomato",
+            "catalog_code": "tomato-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i3",
+          "source_text": "1 sliced Persian cucumber",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "cucumber-persian-fresh",
+            "source_name": "sliced Persian cucumber",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i4",
+          "source_text": "6 leaves green leaf lettuce",
+          "source_quantity_text": "6 leaves",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 6.0,
+            "maximum": 6.0
+          },
+          "unit": "leaves",
+          "identity": {
+            "proposed_id": "green-leaf-lettuce",
+            "source_name": "green leaf lettuce",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i5",
+          "source_text": "3 Tbsp scallion & oil (mỡ hành)",
+          "source_quantity_text": "3 Tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "Tbsp",
+          "identity": {
+            "proposed_id": "mo-hanh-prepared",
+            "source_name": "scallion & oil (mỡ hành)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": "mo-hanh"
+        },
+        {
+          "id": "g4-i6",
+          "source_text": "3 Tbsp dipping fish sauce (nước chấm)",
+          "source_quantity_text": "3 Tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "Tbsp",
+          "identity": {
+            "proposed_id": "dipping-fish-sauce",
+            "source_name": "dipping fish sauce (nước chấm)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": "nuoc-cham"
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Clean and pat dry the chops as the source describes. Dissolve marinade sugar and MSG in its liquids, then mix in the aromatics. Refrigerate chops in this mixture at least 3 hours, preferably overnight."
+    },
+    {
+      "number": 2,
+      "text": "The source takes chops out an hour before cooking; drain and discard excess marinade. Grill with space between chops, searing over high heat then finishing over medium while turning, to 145°F internally."
+    },
+    {
+      "number": 3,
+      "text": "Serve with white rice, tomato, cucumber, lettuce, scallion oil and dipping sauce."
+    }
+  ],
+  "components": [
+    {
+      "id": "mo-hanh",
+      "name": "Vietnamese Scallion & Oil Garnish Recipe (Cách Làm Mỡ Hành)",
+      "source_url": "https://www.hungryhuy.com/vietnamese-scallions-oil-garnish-recipe-cach-lam-mo-hanh/",
+      "source_sha256": "1675f9b87d7ef8307e41101322234ca77e9ec51d69dff7d549c8cff72061e895",
+      "accessed_on": "2026-11-15",
+      "original_yield": [
+        "10"
+      ],
+      "ingredient_groups": [
+        {
+          "id": "mo-hanh-g1",
+          "name": "Main",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "mo-hanh-g1-i1",
+              "source_text": "4 stalks scallion",
+              "source_quantity_text": "4",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 4.0,
+                "maximum": 4.0
+              },
+              "unit": null,
+              "identity": {
+                "proposed_id": "stalks-scallion",
+                "source_name": "stalks scallion",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": "green onion",
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "mo-hanh-g1-i2",
+              "source_text": "1/4 cup oil",
+              "source_quantity_text": "1/4 cup",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.25,
+                "maximum": 0.25
+              },
+              "unit": "cup",
+              "identity": {
+                "proposed_id": "cooking-oil-choice",
+                "source_name": "oil",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": "neutral one like vegetable, canola oil",
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        }
+      ],
+      "instructions": [
+        {
+          "number": 1,
+          "text": "Wash and thinly slice scallions. Warm oil over medium heat about 30 seconds until a test piece sizzles; add remaining scallions and stir about 30 seconds until softened."
+        }
+      ],
+      "notes": [
+        "Original source batch; make ahead and use only the amount the parent needs. Remaining batch is not an extra serving of the parent."
+      ]
+    },
+    {
+      "id": "nuoc-cham",
+      "name": "Vietnamese Dipping Fish Sauce Recipe (Nước Chấm/Nước Mắm Chấm)",
+      "source_url": "https://www.hungryhuy.com/vietnamese-dipping-fish-sauce-recipe-nuoc-cham-nuoc-mam-cham/",
+      "source_sha256": "14036ba8fc4af0fd9d307666eeb0f87d8d728e71b8467cc6ec826e45e5daa35d",
+      "accessed_on": "2026-11-15",
+      "original_yield": [
+        "3"
+      ],
+      "ingredient_groups": [
+        {
+          "id": "nuoc-cham-g1",
+          "name": "Main",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "nuoc-cham-g1-i1",
+              "source_text": "6 tbsp water",
+              "source_quantity_text": "6 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 6.0,
+                "maximum": 6.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "water",
+                "source_name": "water",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "nuoc-cham-g1-i2",
+              "source_text": "2 tbsp sugar",
+              "source_quantity_text": "2 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 2.0,
+                "maximum": 2.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "granulated-sugar",
+                "source_name": "sugar",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "nuoc-cham-g1-i3",
+              "source_text": "1.5 tbsp freshly squeezed lime or lemon juice",
+              "source_quantity_text": "1.5 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 1.5,
+                "maximum": 1.5
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "squeezed-lime-or-lemon-juice",
+                "source_name": "freshly squeezed lime or lemon juice",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "nuoc-cham-g1-i4",
+              "source_text": "2 tbsp fish sauce",
+              "source_quantity_text": "2 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 2.0,
+                "maximum": 2.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "fish-sauce",
+                "source_name": "fish sauce",
+                "catalog_code": "fish-sauce",
+                "status": "candidate-match"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        },
+        {
+          "id": "nuoc-cham-g2",
+          "name": "Optional Ingredients",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "nuoc-cham-g2-i1",
+              "source_text": "1/2 clove minced garlic",
+              "source_quantity_text": "1/2 clove",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "clove",
+              "identity": {
+                "proposed_id": "garlic-fresh",
+                "source_name": "minced garlic",
+                "catalog_code": "garlic-fresh",
+                "status": "candidate-match"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": true,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "nuoc-cham-g2-i2",
+              "source_text": "1/2 minced bird's eye or Thai chile",
+              "source_quantity_text": "1/2",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": null,
+              "identity": {
+                "proposed_id": "bird-s-eye-or-thai-chile",
+                "source_name": "minced bird's eye or Thai chile",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": true,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        }
+      ],
+      "instructions": [
+        {
+          "number": 1,
+          "text": "Mix water and sugar until dissolved, then add citrus juice and fish sauce gradually to taste. Add optional minced garlic and chile."
+        }
+      ],
+      "notes": [
+        "Original source batch; make ahead and use only the amount the parent needs. Remaining batch is not an extra serving of the parent."
+      ]
+    }
+  ],
+  "defining_ingredients": [
+    "g1-i1",
+    "g4-i1",
+    "g4-i2"
+  ],
+  "defining_techniques": [
+    "grilling",
+    "mixing"
+  ],
+  "optional_variations": [],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 16
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Other documented cooking options: pan-fry, or bake at 375°F then broil, always to the stated 145°F endpoint.",
+      "Embedded components keep source batch quantities and may require advance preparation; parent card times exclude their work unless stated."
+    ]
+  }
+}

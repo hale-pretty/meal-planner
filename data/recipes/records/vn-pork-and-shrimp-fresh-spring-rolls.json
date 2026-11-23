@@ -1,0 +1,572 @@
+{
+  "schema_version": "1.0.0",
+  "id": "vn-pork-and-shrimp-fresh-spring-rolls",
+  "name": "Pork and shrimp fresh spring rolls",
+  "native_name": "Gỏi cuốn",
+  "collection": "Vietnamese",
+  "cuisine": "Vietnamese",
+  "country_code": "VN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Vietnamese diaspora family preparation published by Hungry Huy.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "hungry-huy",
+    "url": "https://www.hungryhuy.com/how-to-make-goi-cuon-vietnamese-spring-rolls/",
+    "author": "Hungry Huy",
+    "title": "Vietnamese Spring Rolls Recipe (Goi Cuon)",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Hungry Huy; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "ad3f1765a36476205dc4911fdcd0e368340c74ef494eded912925831e4537a95",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "10",
+      "10 rolls"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT30M",
+      "minutes": 30
+    },
+    "cooking": {
+      "source_text": "PT50M",
+      "minutes": 50
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT80M",
+      "minutes": 80
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Pork",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "1/2 lb pork belly",
+          "source_quantity_text": "1/2 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "pork-belly",
+            "source_name": "pork belly",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "1 medium onion",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "onion-fresh",
+            "source_name": "medium onion",
+            "catalog_code": "onion-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "halved",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "1 tsp sugar",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "1 tsp salt",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Shrimp",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "1/2 lb shrimp",
+          "source_quantity_text": "1/2 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "shrimp-raw",
+            "source_name": "shrimp",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "31/35 size",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "1/4 tsp salt",
+          "source_quantity_text": "1/4 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.25,
+            "maximum": 0.25
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Veggies and Other Ingredients",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g3-i1",
+          "source_text": "1 head green leaf lettuce",
+          "source_quantity_text": "1 head",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "head",
+          "identity": {
+            "proposed_id": "green-leaf-lettuce",
+            "source_name": "green leaf lettuce",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "or red leaf lettuce",
+          "optional": false,
+          "alternative_notes": "or red leaf lettuce",
+          "produced_by": null
+        },
+        {
+          "id": "g3-i2",
+          "source_text": "1/2 bunch mint",
+          "source_quantity_text": "1/2 bunch",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "bunch",
+          "identity": {
+            "proposed_id": "mint-fresh",
+            "source_name": "mint",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i3",
+          "source_text": "1/2 bunch chives",
+          "source_quantity_text": "1/2 bunch",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "bunch",
+          "identity": {
+            "proposed_id": "chive-fresh",
+            "source_name": "chives",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i4",
+          "source_text": "1/2 pack dried spring roll wrapper",
+          "source_quantity_text": "1/2 pack",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "pack",
+          "identity": {
+            "proposed_id": "rice-paper-dry",
+            "source_name": "dried spring roll wrapper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "dried",
+          "preparation": "(rice paper)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i5",
+          "source_text": "1/3 pack dried rice noodles or dried bánh hỏi",
+          "source_quantity_text": "1/3 pack",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.3333333333333333,
+            "maximum": 0.3333333333333333
+          },
+          "unit": "pack",
+          "identity": {
+            "proposed_id": "rice-vermicelli-or-banh-hoi-choice",
+            "source_name": "dried rice noodles or dried bánh hỏi",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "dried",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Peanut Dipping Sauce",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g4-i1",
+          "source_text": "2 tbsp minced garlic",
+          "source_quantity_text": "2 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "minced garlic",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i2",
+          "source_text": "2 tbsp neutral oil",
+          "source_quantity_text": "2 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "neutral-oil-choice",
+            "source_name": "neutral oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i3",
+          "source_text": "8 tbsp hoisin sauce",
+          "source_quantity_text": "8 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 8.0,
+            "maximum": 8.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "hoisin-sauce",
+            "source_name": "hoisin sauce",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i4",
+          "source_text": "2-3 tbsp peanut butter",
+          "source_quantity_text": "2-3 tbsp",
+          "quantity": {
+            "kind": "range",
+            "minimum": 2.0,
+            "maximum": 3.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "peanut-butter",
+            "source_name": "peanut butter",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i5",
+          "source_text": "1/2 c water",
+          "source_quantity_text": "1/2 c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i6",
+          "source_text": "ground peanuts",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "ground-peanuts",
+            "source_name": "ground peanuts",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "ground",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i7",
+          "source_text": "Sambal chile paste",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "sambal",
+            "source_name": "Sambal chile paste",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "to taste, optional",
+          "optional": true,
+          "alternative_notes": "to taste, optional",
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "name": "Method-only ingredients",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g5-i1",
+          "source_text": "water",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "for cooking pork and shrimp, noodles and wetting wrappers; method only",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Cover pork, onion, sugar and salt with water by 1 inch. Boil then cook over medium heat 25–30 minutes to 145°F; cool covered and slice thinly."
+    },
+    {
+      "number": 2,
+      "text": "Boil shrimp with its salt and covering water 1½–2½ minutes until opaque. Cool, peel and halve lengthwise. Cook noodles following packet, then cool and drain."
+    },
+    {
+      "number": 3,
+      "text": "Soak wrappers in warm water 3–6 seconds. Layer noodles, lettuce, mint, pork and shrimp; tuck sides, add chives and roll tightly."
+    },
+    {
+      "number": 4,
+      "text": "Sauté sauce garlic in oil; stir in hoisin, peanut butter and water. Boil briefly, remove from heat and add optional sambal. Serve topped with peanuts."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g2-i1",
+    "g3-i5"
+  ],
+  "defining_techniques": [
+    "boiling",
+    "sautéing",
+    "rolling / wrapping"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g3-i1",
+      "source_note": "or red leaf lettuce"
+    },
+    {
+      "ingredient_id": "g4-i7",
+      "source_note": "to taste, optional"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 18
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": []
+  }
+}
