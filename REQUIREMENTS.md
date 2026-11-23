@@ -1,5 +1,7 @@
 # Meal Planner & Grocery Shopping Assistant — Requirements
 
+Sample-mode update (23 November 2026): the user requested access to the 90 source-backed recipes through **Browse sample recipes**. This sample experience preserves source measurements, yields and review notes and uses the main cuisine, meal, time and optional dish-name preferences. Until ingredient mappings are reviewed, diet/exclusion requests return an explanatory empty result; samples do not support serving scaling or retailer matching. This supersedes the earlier filtered three-meal sample contract below; live generation and grocery planning retain their existing requirements.
+
 ## 1. Product Goal and Scope
 
 Build a learning and portfolio web app that helps visitors answer:

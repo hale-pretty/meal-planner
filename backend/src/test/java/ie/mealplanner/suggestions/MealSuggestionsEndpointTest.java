@@ -29,34 +29,37 @@ class MealSuggestionsEndpointTest extends PostgresIntegrationTest {
         return http.postForObject("/api/v1/meal-suggestions", body, JsonNode.class);
     }
 
-    @Test void filtersOrdersLimitsScalesAndReturnsRecipeContract() {
-        JsonNode body=request("any","dinner",4,45,"vegan",List.of());
+    @Test void samplesUseTheMainPreferencesWithoutInventingScaledMeals() {
+        JsonNode body = request("vietnamese", "dinner", 4, 120, "none", List.of());
         assertThat(body.get("generationMode").asText()).isEqualTo("sample");
-        assertThat(body.get("recipes").size()).isEqualTo(2);
-        JsonNode recipe=null;
-        for (JsonNode candidate : body.get("recipes")) if (candidate.get("code").asText().equals("vietnamese-coconut-chickpeas")) recipe=candidate;
-        assertThat(recipe).isNotNull();
-        assertThat(recipe.get("code").asText()).isEqualTo("vietnamese-coconut-chickpeas");
-        assertThat(recipe.get("servings").asInt()).isEqualTo(4);
-        assertThat(recipe.get("ingredients").get(0).get("quantity").decimalValue()).isEqualByComparingTo("480");
-        assertThat(recipe.get("steps").get(0).get("number").asInt()).isEqualTo(1);
-        assertThat(request("irish","dinner",2,45,"none",List.of()).get("recipes").get(0).get("cuisine").asText()).isEqualTo("irish");
-        assertThat(request("any","breakfast",2,30,"vegetarian",List.of()).get("recipes").size()).isEqualTo(3);
-        assertThat(request("any","dinner",2,15,"none",List.of()).get("recipes").size()).isZero();
-        assertThat(request("any","dinner",2,60,"none",List.of("potato-fresh")).get("recipes").size()).isEqualTo(3);
-        JsonNode capped=request("any","dinner",2,60,"none",List.of());
-        assertThat(capped.get("recipes").size()).isEqualTo(3);
-        assertThat(capped.get("recipes").get(0).get("code").asText()).isEqualTo("american-chicken-rice");
+        assertThat(body.get("recipes")).isEmpty();
+        assertThat(body.get("sampleRecipes")).isNotEmpty();
+        JsonNode pho = null;
+        for (JsonNode candidate : body.get("sampleRecipes")) {
+            assertThat(candidate.get("cuisine").asText()).isEqualTo("Vietnamese");
+            assertThat(candidate.get("mealTypes").toString()).contains("dinner");
+            assertThat(candidate.get("totalTimeMinutes").asInt()).isLessThanOrEqualTo(120);
+            if (candidate.get("code").asText().equals("vn-chicken-pho")) pho = candidate;
+        }
+        assertThat(pho).isNotNull();
+        assertThat(pho.get("originalYield").asText()).isEqualTo("6 Bowls");
+        assertThat(pho.has("servings")).isFalse();
+        assertThat(pho.has("dietLabels")).isFalse();
+        var named = http.postForObject("/api/v1/meal-suggestions", java.util.Map.of(
+                "cuisine", "vietnamese", "mealType", "dinner", "servings", 2, "maxCookingTimeMinutes", 120,
+                "diet", "none", "excludedIngredientCodes", List.of(), "generationMode", "sample", "dishName", "pho ga"), JsonNode.class);
+        assertThat(named.get("sampleRecipes").findValuesAsText("code")).containsExactly("vn-chicken-pho");
     }
 
-    @Test void rejectsUnknownExclusionAndHasSafeEmptyMessage() {
+    @Test void rejectsUnknownExclusionsAndDoesNotPretendToVerifyDietaryCompatibility() {
         var invalid=request("any","dinner",2,30,"none",List.of("not-a-catalog-code"));
         assertThat(invalid.get("code").asText()).isEqualTo("INVALID_PREFERENCES");
         JsonNode empty=request("irish","breakfast",2,15,"vegan",List.of());
-        assertThat(empty.get("generationMode").asText()).isEqualTo("sample");
-        assertThat(empty.get("recipes")).isEmpty();
-        assertThat(empty.get("message").asText()).contains("No sample meals match");
+        assertThat(empty.get("sampleRecipes")).isEmpty();
+        assertThat(empty.get("message").asText()).contains("haven’t been verified");
+        assertThat(request("any", "dinner", 2, 30, "none", List.of("potato-fresh")).get("sampleRecipes")).isEmpty();
     }
+
     @Test void rejectsOverlongDishNames() {
         var response = http.postForEntity("/api/v1/meal-suggestions", java.util.Map.of(
                 "cuisine", "japanese", "mealType", "dinner", "servings", 2, "maxCookingTimeMinutes", 30,

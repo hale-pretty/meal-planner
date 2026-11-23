@@ -1,3 +1,5 @@
+import { isSampleRecipeSummary, type SampleRecipeSummary } from './sampleRecipes'
+
 export type MealIngredient = { code: string; name: string; form: string; quantity: number; unit: string }
 export type MealRecipe = {
   code: string; name: string; description: string; cuisine: string; mealType: string
@@ -5,7 +7,7 @@ export type MealRecipe = {
   ingredients: MealIngredient[]; steps: { number: number; instruction: string }[]
 }
 export type GenerationMode = 'sample' | 'live'
-export type MealSuggestionsResponse = { generationMode: GenerationMode; message: string; recipes: MealRecipe[] }
+export type MealSuggestionsResponse = { generationMode: GenerationMode; message: string; recipes: MealRecipe[]; sampleRecipes?: SampleRecipeSummary[] }
 export type MealPreferences = {
   dishName?: string
   cuisine: string; mealType: string; servings: number; maxCookingTimeMinutes: number
@@ -60,7 +62,8 @@ export async function fetchMealSuggestions(preferences: MealPreferences, mode: G
     const data: unknown = await response.json()
     if (typeof data !== 'object' || data === null || !('generationMode' in data)
       || data.generationMode !== mode || !('message' in data) || typeof data.message !== 'string'
-      || !('recipes' in data) || !Array.isArray(data.recipes) || !data.recipes.every(isMealRecipe)) {
+      || !('recipes' in data) || !Array.isArray(data.recipes) || !data.recipes.every(isMealRecipe)
+      || ('sampleRecipes' in data && (mode !== 'sample' || !Array.isArray(data.sampleRecipes) || !data.sampleRecipes.every(isSampleRecipeSummary)))) {
       throw new SuggestionsError('We couldn’t read these recipes. Please try again.')
     }
     return data as MealSuggestionsResponse

@@ -41,6 +41,14 @@ tasks.named('test') {
     useJUnitPlatform()
 }
 
+// Package the source-backed sample library from its single maintained location.
+tasks.named('processResources') {
+    from('../data/recipes') {
+        include 'manifest.json', 'records/*.json'
+        into 'recipes'
+    }
+}
+
 // Local development only: read data, never execute .env as a shell script.
 tasks.named('bootRun') {
     doFirst {

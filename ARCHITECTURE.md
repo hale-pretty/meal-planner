@@ -1,5 +1,7 @@
 # Meal Planner Architecture
 
+Sample-mode update (23 November 2026): sample mode exposes the 90 source-backed records packaged from `data/recipes/`, with separate browsing summaries and direct detail endpoints. This supersedes the original database-backed sample filtering/scaling flow described below. Live generation and its catalog-backed shopping flow retain their existing contract. Source samples keep original measures and unreviewed classifications, using the main cuisine, meal, time and optional dish-name preferences and no automatic scaling or product matching.
+
 ## Purpose and Status
 
 This document describes the target architecture for the [requirements](REQUIREMENTS.md). The [development plan](DEVELOPMENT_PLAN.md) records which increments are implemented and verified. Follow it one task at a time.

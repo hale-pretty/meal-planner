@@ -10,6 +10,7 @@ import { MealPlanContext } from '../MealPlanContext'
 import type { MealPlanContextValue } from '../MealPlanContext'
 import { useState } from 'react'
 import PreferencesForm from './PreferencesForm'
+import { sampleSummaries } from '../test/sampleFixtures'
 
 const fetchMock = vi.fn<typeof fetch>()
 
@@ -84,7 +85,7 @@ describe('preference options and form', () => {
     fetchMock.mockResolvedValueOnce(optionsResponse({ ...options, generationMode: 'live' }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ generationMode: 'live', message: 'Generated meals.', recipes: [recipe] })))
       .mockResolvedValueOnce(new Response('{}', { status: 429, headers: { 'Retry-After': '120', 'X-Request-ID': 'test-request' } }))
-      .mockResolvedValueOnce(new Response(JSON.stringify({ generationMode: 'sample', message: 'Sample meals.', recipes: [{ ...recipe, code: 'sample-1', name: 'Sample soup' }] })))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ generationMode: 'sample', message: 'Browse samples.', recipes: [], sampleRecipes: sampleSummaries })))
     renderPage()
     await user.click(await screen.findByRole('button', { name: 'Create AI meal ideas' }))
     expect(await screen.findByRole('heading', { name: 'Your meal ideas' })).toBeInTheDocument()
@@ -97,10 +98,31 @@ describe('preference options and form', () => {
     expect(screen.getByText('Generated soup')).toBeInTheDocument()
     expect(screen.getByRole('combobox', { name: 'Cuisine' })).toHaveValue('irish')
     await user.click(screen.getByRole('button', { name: 'Browse sample recipes' }))
-    expect(await screen.findByRole('heading', { name: 'Sample meal ideas' })).toBeInTheDocument()
-    expect(screen.getByText('Sample soup')).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Sample recipes' })).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('90 matching recipes')
+    expect(screen.queryByLabelText('Search sample recipes')).not.toBeInTheDocument()
     expect(JSON.parse(String(fetchMock.mock.calls[3][1]?.body)).generationMode).toBe('sample')
     expect(screen.queryByText('Generated soup')).not.toBeInTheDocument()
+  })
+
+  it('uses cuisine and dish name from the main form for sample results and preserves the dish name', async () => {
+    const user = userEvent.setup()
+    const japanese = sampleSummaries.filter(r => r.cuisine === 'Japanese')
+    fetchMock.mockResolvedValueOnce(optionsResponse())
+      .mockResolvedValueOnce(new Response(JSON.stringify({ generationMode: 'sample', message: 'Matching samples.', recipes: [], sampleRecipes: japanese })))
+    renderPage()
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'Cuisine' }), 'japanese')
+    await user.type(screen.getByRole('searchbox', { name: 'Dish name (optional)' }), 'rice')
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Maximum cooking time' }), '0')
+    await user.click(screen.getByRole('button', { name: 'Browse sample recipes' }))
+    expect(await screen.findByRole('heading', { name: 'Sample recipes' })).toBeInTheDocument()
+    expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toMatchObject({ cuisine: 'japanese', dishName: 'rice', maxCookingTimeMinutes: 0, generationMode: 'sample' })
+    expect(screen.getByRole('status')).toHaveTextContent('2 matching recipes')
+    expect(screen.getAllByRole('combobox', { name: 'Cuisine' })).toHaveLength(1)
+    expect(JSON.parse(window.localStorage.getItem('meal-planner.visitor-plan')!).plan.preferences.dishName).toBe('rice')
+    await user.clear(screen.getByRole('searchbox', { name: 'Dish name (optional)' }))
+    expect(screen.getByText(/previous choices/)).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('2 matching recipes')
   })
 
   it('sends expanded preferences to AI generation and persists the dish name', async () => {
@@ -226,7 +248,7 @@ describe('preference options and form', () => {
     await user.clear(servingsInput)
     expect(servingsInput).toBeRequired()
     expect(servingsInput).toBeInvalid()
-    await user.click(screen.getByRole('button', { name: 'Find meal ideas' }))
+    await user.click(screen.getByRole('button', { name: 'Browse sample recipes' }))
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
@@ -235,7 +257,7 @@ describe('preference options and form', () => {
     let releaseRequest: ((response: Response) => void) | undefined
     fetchMock.mockReturnValueOnce(new Promise((resolve) => { releaseRequest = resolve }))
     renderPage()
-    const submitButton = await screen.findByRole('button', { name: 'Find meal ideas' })
+    const submitButton = await screen.findByRole('button', { name: 'Browse sample recipes' })
     const form = submitButton.closest('form')
     if (!form) throw new Error('Preferences form was not rendered')
 
@@ -324,7 +346,7 @@ describe('preference options and form', () => {
       }],
     }), { status: 200 }))
     renderPage()
-    await user.click(await screen.findByRole('button', { name: 'Find meal ideas' }))
+    await user.click(await screen.findByRole('button', { name: 'Browse sample recipes' }))
     expect(await screen.findByText('Irish potato soup')).toBeInTheDocument()
     expect(screen.getByText('Sample recipe')).toBeInTheDocument()
     expect(fetchMock).toHaveBeenNthCalledWith(2, '/api/v1/meal-suggestions', expect.objectContaining({ method: 'POST' }))
@@ -340,10 +362,10 @@ describe('preference options and form', () => {
     renderPage()
     const cuisine = await screen.findByRole('combobox', { name: 'Cuisine' })
     await user.selectOptions(cuisine, 'irish')
-    await user.click(screen.getByRole('button', { name: 'Find meal ideas' }))
+    await user.click(screen.getByRole('button', { name: 'Browse sample recipes' }))
     expect(await screen.findByText('First idea')).toBeInTheDocument()
     await user.selectOptions(cuisine, 'vietnamese')
-    await user.click(screen.getByRole('button', { name: 'Find meal ideas' }))
+    await user.click(screen.getByRole('button', { name: 'Browse sample recipes' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('previous meal ideas are unchanged')
     expect(cuisine).toHaveValue('vietnamese')
     expect(screen.getByText('First idea')).toBeInTheDocument()
@@ -356,11 +378,11 @@ describe('preference options and form', () => {
     fetchMock.mockResolvedValueOnce(optionsResponse()).mockReturnValueOnce(new Promise((resolve) => { release = resolve }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ generationMode: 'sample', message: 'Fresh ideas.', recipes: [{ code: 'next', name: 'New idea', description: 'Another meal.', cuisine: 'american', mealType: 'dinner', servings: 2, cookingTimeMinutes: 20, dietLabels: [], ingredients: [], steps: [] }] }), { status: 200 }))
     renderPage()
-    await user.click(await screen.findByRole('button', { name: 'Find meal ideas' }))
-    expect(screen.getByRole('status')).toHaveTextContent('Looking for matching sample recipes')
+    await user.click(await screen.findByRole('button', { name: 'Browse sample recipes' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Loading sample recipes')
     release?.(new Response(JSON.stringify({ generationMode: 'sample', message: 'No sample meals match.', recipes: [] }), { status: 200 }))
     expect(await screen.findByText('No recipes match these choices. Try another cuisine or allow more cooking time.')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Find meal ideas' }))
+    await user.click(screen.getByRole('button', { name: 'Browse sample recipes' }))
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3))
     expect(await screen.findByText('New idea')).toBeInTheDocument()
   })

@@ -134,11 +134,21 @@ Changes remain uncommitted for review.
 
 ## T14 live generation and recovery
 
-The options API selects live generation as the main action when enabled in the backend. **Use samples** explicitly requests sample recipes. Result headings and recipe labels reflect the returned mode. Failure messages retain the form and previous results, expose a retry action, and show a rate-limit delay when supplied. Both actions are disabled during a request.
+The options API selects live generation as the main action when enabled in the backend. **Browse sample recipes** explicitly opens the source-backed library; it is the primary action when live mode is disabled. Failure messages retain the form and previous results, expose a retry action, and show a rate-limit delay when supplied. Both actions are disabled during a request.
 
 The request deadline in the browser is 35 seconds. Clearing data or unmounting cancels the browser request and prevents stale results from restoring cleared state. The backend independently enforces its 30-second deadline. Recipe selection, serving adjustment, checklist progress and persistence also work with live recipes.
 
 Run `npm test`, `npm run build`, and `npm run lint` for automated checks. The backend guide includes the manual real-provider check selected for T14. Automated browser verification uses intercepted API responses so it can exercise live success, rate-limit recovery, explicit samples, serving scaling and checklist restoration without provider traffic.
+
+## Source recipe library
+
+**Browse sample recipes** uses the main meal preferences to request matches from the 90-record library. The main form offers 13 cuisines plus Any cuisine and an optional dish name (English/native names, accent-insensitive). Meal type and maximum published time also filter sample results. No second filter form or separate sample navigation is shown; `/sample-recipes` redirects to the main form.
+
+Results are paginated and open `/sample-recipes/:recipeCode`, where direct links and refresh work. Details display original yields, measures, instructions, accompaniment batches and source attribution. The main preferences and results remain available when returning from details. Changed preferences are marked until the next request. Dish names persist with the visitor preferences and are also sent to live generation.
+
+Sample quantities keep the original portions, without serving scaling or retailer shopping lists. Unverified diet/exclusion requests return an explanatory empty result. Choose Any time to include recipes without a published total; they cannot match a specific time limit.
+
+Tests cover the single-form request flow, preference persistence, stale results, pagination, source details and error states.
 
 ## Expanded meal preferences
 

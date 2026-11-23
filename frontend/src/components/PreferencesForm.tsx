@@ -2,13 +2,15 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { OptionsResponse } from '../api/options'
 import { fetchMealSuggestions, SuggestionsError, type GenerationMode, type MealPreferences } from '../api/mealSuggestions'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { useMealPlan } from '../useMealPlan'
 import { Badge, Icon } from './Design'
+import SampleRecipeBrowser from './SampleRecipeBrowser'
 
 type PreferencesFormProps = { options: OptionsResponse }
 
 export default function PreferencesForm({ options }: PreferencesFormProps) {
+  const isHome = useLocation().pathname === '/'
   const { suggestions, setSuggestions, preferences, setPreferences, beginRequest, isCurrentRequest } = useMealPlan()
   const reconciledPreferences = useMemo<MealPreferences>(() => {
     const validCodes = (choices: { code: string }[], value: string, fallback: string) => choices.some((choice) => choice.code === value) ? value : fallback
@@ -197,15 +199,16 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
             </ul>
           )}
         </div>
+        <p className="text-sm text-muted">Samples match cuisine, dish name, meal type and published cooking time. They use original portions and require Diet: None with no ingredient exclusions.</p>
         <button type="submit" disabled={loading}
           className="button-primary generate-button">
-          <Icon name="spark" />{loading ? 'Finding meal ideas…' : options.generationMode === 'live' ? 'Create AI meal ideas' : 'Find meal ideas'}
+          <Icon name="spark" />{loading ? 'Finding meal ideas…' : options.generationMode === 'live' ? 'Create AI meal ideas' : 'Browse sample recipes'}
         </button>
         {options.generationMode === 'live' && <button type="button" disabled={loading} onClick={() => void generate('sample')}
           className="sample-button">
           Browse sample recipes
         </button>}
-        {loading && <p role="status" className="text-muted loading-label">{requestMode === 'live' ? 'Creating recipes to match your choices…' : 'Looking for matching sample recipes…'}</p>}
+        {loading && <p role="status" className="text-muted loading-label">{requestMode === 'live' ? 'Creating recipes to match your choices…' : 'Loading sample recipes…'}</p>}
         {requestError && <div role="alert" className="notice notice-error space-y-2">
           <p>{requestError.message} {suggestions ? 'Your preferences and previous meal ideas are unchanged.' : 'Your preferences are unchanged.'}</p>
           {requestError.retryAfterSeconds && <p>Wait {requestError.retryAfterSeconds} seconds before trying AI recipes again, or browse sample recipes now.</p>}
@@ -215,7 +218,7 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
       </form>
     </section>
     <div className="discovery-results" aria-busy={loading}>
-        {suggestions ? <section aria-labelledby="suggestions-heading">
+        {suggestions?.sampleRecipes ? (isHome ? <SampleRecipeBrowser key={JSON.stringify(suggestions)} recipes={suggestions.sampleRecipes} message={suggestions.message} stale={suggestionsPreferences !== null && JSON.stringify(reconciledPreferences) !== JSON.stringify(suggestionsPreferences)} /> : null) : suggestions ? <section aria-labelledby="suggestions-heading">
           <div className="results-heading"><p className="eyebrow">PICK WHAT YOU’LL COOK</p><Badge sage>{suggestions.recipes.length} to choose from</Badge></div>
           <h2 id="suggestions-heading" className="section-heading">{suggestions.generationMode === 'live' ? 'Your meal ideas' : 'Sample meal ideas'}</h2>
           {suggestionsPreferences && JSON.stringify(reconciledPreferences) !== JSON.stringify(suggestionsPreferences)

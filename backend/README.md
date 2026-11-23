@@ -313,7 +313,7 @@ Java requires three distinct recipe names, supported cuisine, matching meal type
 
 The existing error envelope contains `code`, `message`, `requestId`, and `fieldErrors`. Each suggestion request gets a server-generated `X-Request-ID`, reused in its error body and completion log. Logs include HTTP status, elapsed milliseconds, provider attempt count, validation failure count and final category. Preference payloads, addresses, credentials and provider bodies are excluded. Provider keys and model names stay backend-only.
 
-The UI shows live/sample labels, preserves preferences and previous successful results on failure, and provides retry and explicit sample actions. Serving adjustment, checklist creation and product matching use the same recipe contract. The selected recipe and checklist retain the existing browser persistence behavior.
+The UI preserves preferences and previous successful results on failure and provides retry and explicit sample actions. Live recipes support serving adjustment, checklist creation and product matching. The selected live recipe and checklist retain the existing browser persistence behavior. Source-backed sample browsing uses the separate library contract described below.
 
 ### Automated checks
 
@@ -326,10 +326,22 @@ The user chose to run this separately. Select the provider and configure its key
 1. Generate a live dinner and verify three recipes, ingredient quantities, cooking instructions and live labels. Review suitability for the selected cuisine and practical cooking time. Repeat for American, Irish and Vietnamese preferences as desired, within your API budget.
 2. Try vegan or vegetarian preferences and an exclusion. Check both the ingredient list and instruction text for compatibility. Structural validation cannot prove culinary quality or detect every ingredient implied by free text.
 3. Select a recipe, adjust servings and create a checklist. Confirm proportional quantities and curated product matching.
-4. Click **Use samples** and confirm clearly labeled sample results. With the default hourly limit, a sixth live request from the same IP in one UTC hour should return a retry delay. Failed admitted generations also count.
+4. Click **Browse sample recipes** and confirm matching library recipes load without a provider call. With the default hourly limit, a sixth live request from the same IP in one UTC hour should return a retry delay. Failed admitted generations also count.
 5. Record the configured model, date, pass/fail observations, latency and any repair attempts from completion logs. Keep credentials out of the record.
 
 Real-provider availability, latency and culinary quality remain pending this manual check.
+
+## Source-backed sample browsing
+
+Sample mode reads the 90-record library under `data/recipes/`, replacing the old twelve demonstration meals in the user-facing sample action. Historical database seeds remain intact. `processResources` packages only the manifest and recipe records on the classpath, so the runnable JAR does not depend on an external workspace path.
+
+- `POST /api/v1/meal-suggestions` with `generationMode: "sample"` returns `sampleRecipes` summaries and an empty legacy `recipes` array. Live responses retain the existing structured recipe contract and omit `sampleRecipes`.
+- `GET /api/v1/sample-recipes` returns the complete sorted summary list.
+- `GET /api/v1/sample-recipes/{code}` returns the source record, including grouped ingredients, steps, accompaniments, attribution and review notes; an unknown code returns 404.
+
+Sample mode uses the main meal preferences: cuisine (all 13 library cuisines, or `any`), meal type, maximum published total time, and optional `dishName` (up to 120 characters; accent-insensitive English/native name matching). Unknown source totals do not match a time limit; `0` means Any time and includes them. Supported limits are 15, 30, 45, 60, 120, 240 and 720 minutes. Samples return an empty result with an explanation for non-`none` diets or ingredient exclusions, since these classifications/mappings are unverified. Live generation also accepts the expanded cuisines, time limits and optional dish name; its prompt requests variations of that dish. Original yields may be ranges or unknown, and card times may exclude waits. Source quantities are not converted or scaled, and sample records are not passed to retailer product matching. Research status stays pending human review; no app integration automatically approves a source record. Sample requests bypass live providers and usage counters.
+
+`SampleRecipeLibraryTest` verifies country coverage, packaged source details, nullable facts, direct URL lookup, missing records and cache immutability. Endpoint tests verify the sample response and provider isolation.
 
 ## Expanded meal preferences
 

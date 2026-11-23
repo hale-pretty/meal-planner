@@ -1,8 +1,8 @@
 # Curated recipe library
 
-Source-backed research dataset, version **1.0.0**, accessed **15 November 2026**. This standalone library preserves source measurements, yields, attribution and review notes for later application integration.
+Source-backed research dataset, version **1.0.0**, accessed **15 November 2026**. Its initial curation was standalone. Since **23 November 2026**, the app exposes these records through **Browse sample recipes** on the main meal preferences form.
 
-Records and ingredient mappings remain pending human review. The dataset does not provide dietary guarantees, serving conversions or retailer shopping lists; candidate ingredient identities are research proposals.
+Sample browsing preserves original quantities, yields, recipe notes, source links and embedded accompaniments. The main cuisine, optional dish name, meal type and cooking-time preferences select sample matches. Unverified diet/exclusion requests return an explanatory empty result. It makes no diet or exclusion guarantees and does not scale quantities or create retailer shopping lists before ingredient mappings are reviewed. No database migration or ingredient-policy expansion was needed; Gradle packages the manifest and 90 records directly from this directory.
 
 | Collection | Records | Countries |
 |---|---:|---|
