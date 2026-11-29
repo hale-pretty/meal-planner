@@ -1,0 +1,718 @@
+{
+  "ingredients": [
+    {
+      "code": "white-rice-dry",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "wheat-pasta-dry",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "rice-noodles-dry",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "potato-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "onion-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "garlic-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "carrot-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "tomato-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG",
+        "EACH"
+      ]
+    },
+    {
+      "code": "tomato-canned",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "chickpea-canned",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "chicken-breast-raw",
+      "vegetarian": false,
+      "vegan": false,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "beef-mince-raw",
+      "vegetarian": false,
+      "vegan": false,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "egg-whole",
+      "vegetarian": true,
+      "vegan": false,
+      "units": [
+        "EACH"
+      ]
+    },
+    {
+      "code": "tofu-plain",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "milk-whole",
+      "vegetarian": true,
+      "vegan": false,
+      "units": [
+        "ML",
+        "L"
+      ]
+    },
+    {
+      "code": "butter",
+      "vegetarian": true,
+      "vegan": false,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "olive-oil",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "ML",
+        "L"
+      ]
+    },
+    {
+      "code": "wheat-flour-plain",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "soy-sauce",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "ML",
+        "L"
+      ]
+    },
+    {
+      "code": "fish-sauce",
+      "vegetarian": false,
+      "vegan": false,
+      "units": [
+        "ML",
+        "L"
+      ]
+    },
+    {
+      "code": "rolled-oats",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "spinach-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "cheddar-cheese",
+      "vegetarian": true,
+      "vegan": false,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "lemon-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG",
+        "EACH"
+      ]
+    },
+    {
+      "code": "ginger-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "coconut-milk",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "ML",
+        "L"
+      ]
+    },
+    {
+      "code": "lettuce-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "salmon-fillet-raw",
+      "vegetarian": false,
+      "vegan": false,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "salt",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "chicken-whole-raw",
+      "vegetarian": false,
+      "vegan": false,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "granulated-sugar",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "black-pepper-ground",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "white-pepper-ground",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "scallion-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "shallot-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "lemongrass-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "vegetable-oil",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "ML",
+        "L"
+      ]
+    },
+    {
+      "code": "sesame-oil",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "ML",
+        "L"
+      ]
+    },
+    {
+      "code": "shaoxing-wine",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "ML",
+        "L"
+      ]
+    },
+    {
+      "code": "mirin",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "ML",
+        "L"
+      ]
+    },
+    {
+      "code": "sake",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "ML",
+        "L"
+      ]
+    },
+    {
+      "code": "msg",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "brown-sugar",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "cucumber",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG",
+        "EACH"
+      ]
+    },
+    {
+      "code": "lime-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG",
+        "EACH"
+      ]
+    },
+    {
+      "code": "corn-starch",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "tapioca-starch",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "rice-flour",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "rice-noodles-pho-dry",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "baking-soda",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "bay-leaf",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "cinnamon-stick",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "cumin-ground",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "cumin-seeds",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "coriander-ground",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "garam-masala",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "kashmiri-red-chili-powder",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "lentil-green-dry",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "lentil-red-split-dry",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "tomato-paste",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "coriander-leaf-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "parsley-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "mint-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "basil-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "olive-oil-extra-virgin",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "ML",
+        "L"
+      ]
+    },
+    {
+      "code": "baking-powder",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "vanilla-extract",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "ML",
+        "L"
+      ]
+    },
+    {
+      "code": "cream",
+      "vegetarian": true,
+      "vegan": false,
+      "units": [
+        "ML",
+        "L"
+      ]
+    },
+    {
+      "code": "chicken-stock",
+      "vegetarian": false,
+      "vegan": false,
+      "units": [
+        "ML",
+        "L"
+      ]
+    },
+    {
+      "code": "buttermilk",
+      "vegetarian": true,
+      "vegan": false,
+      "units": [
+        "ML",
+        "L"
+      ]
+    },
+    {
+      "code": "cinnamon",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "thick-sliced-bread",
+      "vegetarian": true,
+      "vegan": false,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "star-anise",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "fennel-seeds",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "whole-cloves",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "coriander-seeds",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "cardamom",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "tofu-firm",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    },
+    {
+      "code": "tomato-plum-fresh",
+      "vegetarian": true,
+      "vegan": true,
+      "units": [
+        "G",
+        "KG"
+      ]
+    }
+  ]
+}

@@ -7,14 +7,17 @@ import { MealPlanProvider } from '../MealPlanProvider'
 import SampleRecipeDetailsPage from './SampleRecipeDetailsPage'
 import GroceriesPage from './GroceriesPage'
 import { sampleRecords, shoppingRecipes } from '../test/sampleFixtures'
-import { stageDunnesCart } from '../dunnesCartBridge'
 import { stageRetailerCart } from '../retailerCartBridge'
-vi.mock('../retailerCartBridge', async importOriginal => ({ ...await importOriginal<typeof import('../retailerCartBridge')>(), stageRetailerCart: vi.fn().mockResolvedValue({ status: 'started' }) }))
 
-vi.mock('../dunnesCartBridge', () => ({ stageDunnesCart: vi.fn().mockResolvedValue({ status: 'started' }) }))
+vi.mock('../retailerCartBridge', async importOriginal => ({
+  ...await importOriginal<typeof import('../retailerCartBridge')>(),
+  stageRetailerCart: vi.fn().mockResolvedValue({ status: 'started' }),
+}))
+
 const code = 'us-scrambled-eggs'
 const source = sampleRecords.find(r => r.id === code)!
 const shopping = shoppingRecipes.find(r => r.code === code)!
+
 function setup(mixed: boolean | 'tesco' = false, path = `/sample-recipes/${code}`) {
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input)
@@ -32,6 +35,7 @@ function setup(mixed: boolean | 'tesco' = false, path = `/sample-recipes/${code}
     <Route path="/groceries" element={<GroceriesPage />} />
   </Routes></MealPlanProvider></MemoryRouter></QueryClientProvider>)
 }
+
 beforeEach(() => { window.localStorage.clear(); vi.clearAllMocks(); vi.unstubAllGlobals() })
 
 describe('sample shopping and pack confirmations', () => {
@@ -52,7 +56,7 @@ describe('sample shopping and pack confirmations', () => {
     expect(inputs[0]).toHaveValue(2)
     expect(screen.getByRole('button', { name: /Add .* to Dunnes cart/ })).toBeEnabled()
     await user.click(screen.getByRole('button', { name: /Add .* to Dunnes cart/ }))
-    expect(stageDunnesCart).toHaveBeenCalledTimes(1)
+    expect(stageRetailerCart).toHaveBeenCalledWith('dunnes', expect.any(Array))
     const persisted = JSON.parse(window.localStorage.getItem('meal-planner.visitor-plan')!)
     expect(persisted.version).toBe(4)
     expect(persisted.plan.selectedRecipe.kind).toBe('sample')
@@ -71,10 +75,11 @@ describe('sample shopping and pack confirmations', () => {
     expect(screen.getByRole('region', { name: 'Purchases by retailer' })).toHaveTextContent('Asia Market')
     expect(screen.getByText('Every needed ingredient has a product and pack count.')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /Add .* to Asia Market cart/ }))
+    expect(stageRetailerCart).toHaveBeenCalledTimes(1)
     expect(stageRetailerCart).toHaveBeenCalledWith('asia-market', expect.arrayContaining([expect.objectContaining({ packs: 2 })]))
     expect(vi.mocked(stageRetailerCart).mock.calls[0][1].every(item => item.productUrl.startsWith('https://www.asiamarket.ie/'))).toBe(true)
-    expect(stageDunnesCart).not.toHaveBeenCalled()
   })
+
   it('transfers one selected product while other ingredients remain unselected, including the entered pack count', async () => {
     const user = userEvent.setup(); setup()
     await user.click(await screen.findByRole('button', { name: 'Create shopping list' }))
@@ -89,7 +94,7 @@ describe('sample shopping and pack confirmations', () => {
     await user.clear(input); await user.type(input, '2')
     expect(transfer).toBeEnabled()
     await user.click(transfer)
-    expect(stageDunnesCart).toHaveBeenCalledWith([expect.objectContaining({ productName: 'Fixture milk-whole', packs: 2 })])
+    expect(stageRetailerCart).toHaveBeenCalledWith('dunnes', [expect.objectContaining({ productName: 'Fixture milk-whole', packs: 2 })])
     expect(screen.getByRole('list', { name: 'Grocery items' }).children).toHaveLength(5)
     expect(screen.queryByText(/won’t be added automatically/)).not.toBeInTheDocument()
   })
@@ -105,7 +110,7 @@ describe('sample shopping and pack confirmations', () => {
     expect(selected).toHaveLength(1)
     expect(selected[0].selectedProduct.productUrl).toContain('www.dunnesstoresgrocery.com')
     await user.click(screen.getByRole('button', { name: 'Add 1 product to Dunnes cart' }))
-    expect(stageDunnesCart).toHaveBeenCalledWith([expect.objectContaining({ productName: 'Fixture egg-whole', packs: 1 })])
+    expect(stageRetailerCart).toHaveBeenCalledWith('dunnes', [expect.objectContaining({ productName: 'Fixture egg-whole', packs: 1 })])
   })
 
   it('blocks invalid counts for a selected Dunnes product and uses one pack when left blank', async () => {
@@ -126,7 +131,7 @@ describe('sample shopping and pack confirmations', () => {
     await user.tab()
     expect(input).toHaveValue(1)
     await user.click(transfer)
-    expect(stageDunnesCart).toHaveBeenCalledWith([expect.objectContaining({ packs: 1 })])
+    expect(stageRetailerCart).toHaveBeenCalledWith('dunnes', [expect.objectContaining({ packs: 1 })])
   })
 
   it('stages Tesco independently with default quantities and reports helper failures', async () => {
@@ -136,9 +141,9 @@ describe('sample shopping and pack confirmations', () => {
     await user.click(await screen.findByRole('button', { name: 'Choose products for me (5)' }))
     vi.mocked(stageRetailerCart).mockResolvedValueOnce({ status: 'not-connected' })
     await user.click(screen.getByRole('button', { name: 'Add 5 products to Tesco cart' }))
+    expect(stageRetailerCart).toHaveBeenCalledTimes(1)
     expect(stageRetailerCart).toHaveBeenCalledWith('tesco', expect.arrayContaining([expect.objectContaining({ packs: 1 })]))
     expect(screen.getByRole('status')).toHaveTextContent('reload the updated extension')
-    expect(stageDunnesCart).not.toHaveBeenCalled()
   })
 
   it('does not let an invalid Asia Market count block a valid Dunnes transfer', async () => {
@@ -150,5 +155,4 @@ describe('sample shopping and pack confirmations', () => {
     expect(screen.getByRole('button', { name: /Add .* to Asia Market cart/ })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Add 1 product to Dunnes cart' })).toBeEnabled()
   })
-
 })

@@ -1,14 +1,18 @@
 package ie.mealplanner.suggestions.live;
 
+import ie.mealplanner.catalog.Ingredient;
 import ie.mealplanner.catalog.IngredientRepository;
 import ie.mealplanner.catalog.ProductRepository;
 import ie.mealplanner.preferences.PreferenceRequest;
 import ie.mealplanner.suggestions.MealSuggestionsResponse;
 import ie.mealplanner.suggestions.SuggestionProvider;
 import java.util.List;
+import java.util.Set;
+import org.springframework.transaction.annotation.Transactional;
 
-public final class LiveSuggestionProvider implements SuggestionProvider {
+public class LiveSuggestionProvider implements SuggestionProvider {
     public record CatalogIngredient(String code, String name, String form) { }
+
     private final IngredientRepository ingredients;
     private final ResponsesRecipeClient client;
     private final ProductRepository products;
@@ -21,20 +25,20 @@ public final class LiveSuggestionProvider implements SuggestionProvider {
 
     @Override
     public MealSuggestionsResponse suggest(PreferenceRequest request) {
-        return suggest(request, new GenerationContext());
+        List<CatalogIngredient> catalog = loadEligibleCatalog(request);
+        return client.generate(request, catalog);
     }
 
-    public MealSuggestionsResponse suggest(PreferenceRequest request, GenerationContext context) {
-        context.remaining();
-        var covered = products.findCoveredIngredientCodes();
-        List<CatalogIngredient> catalog = ingredients.findAllByOrderByNameAscCodeAsc().stream()
+    @Transactional(readOnly = true)
+    List<CatalogIngredient> loadEligibleCatalog(PreferenceRequest request) {
+        Set<String> covered = products.findCoveredIngredientCodes();
+        List<Ingredient> allIngredients = ingredients.findAllByOrderByNameAscCodeAsc();
+        return allIngredients.stream()
                 .filter(ingredient -> covered.contains(ingredient.getCode()))
                 .filter(ingredient -> IngredientPolicy.forCode(ingredient.getCode()) != null)
                 .filter(ingredient -> IngredientPolicy.forCode(ingredient.getCode()).permits(request.diet()))
                 .filter(ingredient -> !request.excludedIngredientCodes().contains(ingredient.getCode()))
                 .map(ingredient -> new CatalogIngredient(ingredient.getCode(), ingredient.getName(), ingredient.getForm()))
                 .toList();
-        context.remaining();
-        return client.generate(request, catalog, context);
     }
 }

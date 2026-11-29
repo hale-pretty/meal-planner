@@ -1,22 +1,23 @@
 package ie.mealplanner.suggestions.live;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import ie.mealplanner.catalog.IngredientRepository;
+import ie.mealplanner.catalog.ProductRepository;
 import java.net.http.HttpClient;
 import java.time.Duration;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
-import ie.mealplanner.catalog.IngredientRepository;
 
 @Configuration(proxyBeanMethods = false)
 @ConditionalOnProperty(name = "meal-planner.live.enabled", havingValue = "true")
 public class LiveGenerationConfiguration {
     @Bean
     LiveSuggestionProvider liveSuggestionProvider(Environment environment, IngredientRepository ingredients,
-            ObjectMapper mapper, RestClient.Builder restClients, ie.mealplanner.catalog.ProductRepository products) {
+            ObjectMapper mapper, RestClient.Builder restClients, ProductRepository products) {
         String provider = required(environment, "meal-planner.live.provider");
         String prefix;
         String baseUrl;
@@ -33,15 +34,15 @@ public class LiveGenerationConfiguration {
         }
         String key = required(environment, prefix + ".api-key");
         String model = required(environment, prefix + ".model");
-        var configuredClient = restClients.clone().baseUrl(baseUrl)
-                .defaultHeader("Authorization", "Bearer " + key);
         var http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
-        var recipes = new ResponsesRecipeClient(timeout -> {
-            var factory = new JdkClientHttpRequestFactory(http);
-            factory.setReadTimeout(timeout);
-            return configuredClient.clone().requestFactory(factory).build();
-        }, mapper, model);
-        return new LiveSuggestionProvider(ingredients, recipes, products);
+        var factory = new JdkClientHttpRequestFactory(http);
+        factory.setReadTimeout(Duration.ofSeconds(25));
+        var client = restClients.clone()
+                .baseUrl(baseUrl)
+                .defaultHeader("Authorization", "Bearer " + key)
+                .requestFactory(factory)
+                .build();
+        return new LiveSuggestionProvider(ingredients, new ResponsesRecipeClient(client, mapper, model), products);
     }
 
     private static String required(Environment environment, String property) {

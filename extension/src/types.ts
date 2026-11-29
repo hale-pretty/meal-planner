@@ -22,7 +22,6 @@ export const EMPTY_QUEUE: CartQueue = {
 };
 
 export type ExtensionMessage =
-  | { type: 'stage-dunnes-cart'; items: unknown }
   | { type: 'stage-retailer-cart'; retailerCode: RetailerCode; items: unknown }
   | { type: 'get-queue' }
   | { type: 'focus-queue' }

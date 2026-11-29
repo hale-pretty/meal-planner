@@ -108,14 +108,14 @@ async function stage(context: BrowserContext, items: TestItem[]): Promise<{ app:
   const staged = await app.evaluate((cartItems) => new Promise<{ ok: boolean; reason?: string }>((resolve, reject) => {
     const requestId = crypto.randomUUID();
     const timeout = window.setTimeout(() => reject(new Error('Extension did not answer the stage request')), 10_000);
-    const onMessage = (event: MessageEvent<{ source?: string; type?: string; requestId?: string; ok?: boolean; reason?: string }>) => {
-      if (event.source !== window || event.data?.source !== 'dunnes-cart-helper' || event.data.type !== 'stage-result' || event.data.requestId !== requestId) return;
+    const onMessage = (event: MessageEvent<{ source?: string; type?: string; requestId?: string; retailerCode?: string; ok?: boolean; reason?: string }>) => {
+      if (event.source !== window || event.data?.source !== 'meal-planner-cart-helper' || event.data.type !== 'stage-result' || event.data.requestId !== requestId || event.data.retailerCode !== 'dunnes') return;
       window.clearTimeout(timeout);
       window.removeEventListener('message', onMessage);
       resolve({ ok: event.data.ok === true, reason: event.data.reason });
     };
     window.addEventListener('message', onMessage);
-    window.postMessage({ source: 'meal-planner', type: 'stage-dunnes-cart', requestId, items: cartItems }, window.location.origin);
+    window.postMessage({ source: 'meal-planner', type: 'stage-retailer-cart', retailerCode: 'dunnes', requestId, items: cartItems }, window.location.origin);
   }), items);
   expect(staged.ok, staged.reason).toBe(true);
   const productPage = await productPagePromise;

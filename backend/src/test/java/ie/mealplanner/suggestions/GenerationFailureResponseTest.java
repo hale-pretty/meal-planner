@@ -19,7 +19,7 @@ class GenerationFailureResponseTest {
 
     @ParameterizedTest @EnumSource(GenerationFailure.Category.class)
     void returnsSafeGenerationErrors(GenerationFailure.Category category) throws Exception {
-        when(service.suggest(any(), any(), any())).thenThrow(new GenerationFailure(category));
+        when(service.suggest(any())).thenThrow(new GenerationFailure(category));
         String body = mvc.perform(post("/api/v1/meal-suggestions").contentType("application/json").content("{}"))
                 .andExpect(status().is(category.status)).andExpect(jsonPath("$.code").value(category.code))
                 .andExpect(jsonPath("$.requestId").exists()).andReturn().getResponse().getContentAsString();

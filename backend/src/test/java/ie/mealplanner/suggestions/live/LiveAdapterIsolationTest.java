@@ -30,7 +30,7 @@ class LiveAdapterIsolationTest extends PostgresIntegrationTest {
         result.get("sampleRecipes").forEach(recipe ->
                 assertThat(recipe.get("totalTimeMinutes").asInt()).isLessThanOrEqualTo(45));
         assertThat(options.toString() + result).doesNotContain("test-only", "test-model", "api.openai.com", "api-key");
-        verify(live, never()).suggest(any(), any());
+        verify(live, never()).suggest(any());
     }
 
     @Test void policyCoversEverySeededIngredient() {

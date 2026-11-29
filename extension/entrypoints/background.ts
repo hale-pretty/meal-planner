@@ -39,8 +39,8 @@ export default defineBackground(() => {
     const message = rawMessage as ExtensionMessage;
     if (!message || typeof message.type !== 'string') return;
 
-    if (message.type === 'stage-dunnes-cart' || message.type === 'stage-retailer-cart') {
-      const retailer = message.type === 'stage-dunnes-cart' ? 'dunnes' : message.retailerCode;
+    if (message.type === 'stage-retailer-cart') {
+      const retailer = message.retailerCode;
       if (!Object.hasOwn(RETAILER_NAMES, retailer)) { sendResponse({ ok: false, reason: 'Choose a supported store.' }); return; }
       const items = message.items;
       if (!isLocalAppUrl(sender.tab?.url)) {

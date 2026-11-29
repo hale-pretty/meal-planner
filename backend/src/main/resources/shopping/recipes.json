@@ -1,0 +1,676 @@
+{
+  "recipes": [
+    {
+      "kind": "sample",
+      "code": "cn-tomato-and-egg-stir-fry",
+      "name": "Tomato and egg stir-fry",
+      "servings": null,
+      "originalYield": "2",
+      "ingredients": [
+        {
+          "code": "tomato-fresh",
+          "name": "Tomato fresh",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "4 small to medium tomatoes",
+          "sourceRef": "parent:g1-i1",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "scallion-fresh",
+          "name": "Scallion fresh",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1 scallion",
+          "sourceRef": "parent:g1-i2",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "egg-whole",
+          "name": "Egg whole",
+          "form": "As sold",
+          "quantity": 4.0,
+          "unit": "EACH",
+          "sourceText": "4 eggs",
+          "sourceRef": "parent:g1-i3",
+          "quantityNote": "Mass conversion uses the international avoirdupois ounce/pound; no density or household-cup conversion."
+        },
+        {
+          "code": "salt",
+          "name": "Salt",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "3/4 tsp salt",
+          "sourceRef": "parent:g1-i4",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "white-pepper-ground",
+          "name": "White pepper ground",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1/4 tsp white pepper",
+          "sourceRef": "parent:g1-i5",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "sesame-oil",
+          "name": "Sesame oil",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1/2 tsp sesame oil",
+          "sourceRef": "parent:g1-i6",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "shaoxing-wine",
+          "name": "Shaoxing wine",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1 tsp shaoxing wine",
+          "sourceRef": "parent:g1-i7",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "vegetable-oil",
+          "name": "Vegetable oil",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "3 tbsp vegetable oil",
+          "sourceRef": "parent:g1-i8",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "granulated-sugar",
+          "name": "Granulated sugar",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "2 tsp sugar",
+          "sourceRef": "parent:g1-i9",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "kind": "sample",
+      "code": "ie-creamy-irish-potato-soup",
+      "name": "Creamy Irish potato soup",
+      "servings": null,
+      "originalYield": "6",
+      "ingredients": [
+        {
+          "code": "onion-fresh",
+          "name": "Onions",
+          "form": "Brown",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1 large onion",
+          "sourceRef": "parent:g1-i1",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "potato-fresh",
+          "name": "Potato fresh",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "3 medium potatoes",
+          "sourceRef": "parent:g1-i2",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "butter",
+          "name": "Butter",
+          "form": "As sold",
+          "quantity": 56.699,
+          "unit": "G",
+          "sourceText": "2 ounces butter",
+          "sourceRef": "parent:g1-i3",
+          "quantityNote": "Mass conversion uses the international avoirdupois ounce/pound; no density or household-cup conversion."
+        },
+        {
+          "code": "chicken-stock",
+          "name": "Chicken stock",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "4 cups chicken stock",
+          "sourceRef": "parent:g1-i4",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "cream",
+          "name": "Cream",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "½ cup cream",
+          "sourceRef": "parent:g1-i5",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "salt",
+          "name": "Salt",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "salt and pepper",
+          "sourceRef": "parent:g1-i6",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "black-pepper-ground",
+          "name": "Black pepper ground",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "salt and pepper",
+          "sourceRef": "parent:g1-i6",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "parsley-fresh",
+          "name": "Parsley fresh",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "parsley",
+          "sourceRef": "parent:g1-i7",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "kind": "sample",
+      "code": "ie-potato-pancakes",
+      "name": "Potato pancakes",
+      "servings": null,
+      "originalYield": "4",
+      "ingredients": [
+        {
+          "code": "potato-fresh",
+          "name": "Potato fresh",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1 cup mashed potatoes",
+          "sourceRef": "parent:g1-i1",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "potato-fresh",
+          "name": "Potato fresh",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1½ cups grated raw potato",
+          "sourceRef": "parent:g1-i2",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "wheat-flour-plain",
+          "name": "Wheat flour plain",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1½ cups all-purpose flour",
+          "sourceRef": "parent:g1-i3",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "baking-soda",
+          "name": "Baking soda",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "½ teaspoon baking soda",
+          "sourceRef": "parent:g1-i4",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "salt",
+          "name": "Salt",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "⅛ teaspoon salt",
+          "sourceRef": "parent:g1-i5",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "buttermilk",
+          "name": "Buttermilk",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1½ cups buttermilk",
+          "sourceRef": "parent:g1-i6",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "butter",
+          "name": "Butter",
+          "form": "As sold",
+          "quantity": 56.699,
+          "unit": "G",
+          "sourceText": "2 ounces butter",
+          "sourceRef": "parent:g1-i7",
+          "quantityNote": "Mass conversion uses the international avoirdupois ounce/pound; no density or household-cup conversion."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "kind": "sample",
+      "code": "us-cinnamon-french-toast",
+      "name": "Cinnamon French toast",
+      "servings": 8,
+      "originalYield": "8 servings",
+      "ingredients": [
+        {
+          "code": "thick-sliced-bread",
+          "name": "Thick sliced bread",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "8 slices thick sliced bread",
+          "sourceRef": "parent:g1-i1",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "egg-whole",
+          "name": "Egg whole",
+          "form": "As sold",
+          "quantity": 4.0,
+          "unit": "EACH",
+          "sourceText": "4 large eggs",
+          "sourceRef": "parent:g1-i2",
+          "quantityNote": "Mass conversion uses the international avoirdupois ounce/pound; no density or household-cup conversion."
+        },
+        {
+          "code": "milk-whole",
+          "name": "Milk",
+          "form": "Whole",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1 cup whole milk",
+          "sourceRef": "parent:g1-i3",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "granulated-sugar",
+          "name": "Granulated sugar",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1 tablespoon granulated sugar",
+          "sourceRef": "parent:g1-i4",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "vanilla-extract",
+          "name": "Vanilla extract",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1 teaspoon vanilla extract",
+          "sourceRef": "parent:g1-i5",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "cinnamon",
+          "name": "Cinnamon",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "½ teaspoon cinnamon",
+          "sourceRef": "parent:g1-i6",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "salt",
+          "name": "Salt",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1 pinch salt",
+          "sourceRef": "parent:g1-i7",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "butter",
+          "name": "Butter",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "2 tablespoons butter",
+          "sourceRef": "parent:g1-i8",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "kind": "sample",
+      "code": "us-fluffy-american-pancakes",
+      "name": "Fluffy American pancakes",
+      "servings": null,
+      "originalYield": "12",
+      "ingredients": [
+        {
+          "code": "wheat-flour-plain",
+          "name": "Wheat flour plain",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "2 cups all-purpose flour",
+          "sourceRef": "parent:g1-i1",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "granulated-sugar",
+          "name": "Granulated sugar",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "2 tablespoons granulated sugar",
+          "sourceRef": "parent:g1-i2",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "baking-powder",
+          "name": "Baking powder",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "4 teaspoons baking powder",
+          "sourceRef": "parent:g1-i3",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "baking-soda",
+          "name": "Baking soda",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "½ teaspoon baking soda",
+          "sourceRef": "parent:g1-i4",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "salt",
+          "name": "Salt",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "¼ teaspoon salt",
+          "sourceRef": "parent:g1-i5",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "milk-whole",
+          "name": "Milk",
+          "form": "Whole",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1¾ cups milk",
+          "sourceRef": "parent:g2-i1",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "egg-whole",
+          "name": "Egg whole",
+          "form": "As sold",
+          "quantity": 2.0,
+          "unit": "EACH",
+          "sourceText": "2 large eggs",
+          "sourceRef": "parent:g2-i2",
+          "quantityNote": "Mass conversion uses the international avoirdupois ounce/pound; no density or household-cup conversion."
+        },
+        {
+          "code": "butter",
+          "name": "Butter",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "2 tablespoons melted butter",
+          "sourceRef": "parent:g2-i3",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "vanilla-extract",
+          "name": "Vanilla extract",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1 teaspoon vanilla extract",
+          "sourceRef": "parent:g2-i4",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "butter",
+          "name": "Butter",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "butter or vegetable oil",
+          "sourceRef": "parent:g3-i1",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "kind": "sample",
+      "code": "us-scrambled-eggs",
+      "name": "Scrambled eggs",
+      "servings": 2,
+      "originalYield": "2 servings",
+      "ingredients": [
+        {
+          "code": "egg-whole",
+          "name": "Egg whole",
+          "form": "As sold",
+          "quantity": 4.0,
+          "unit": "EACH",
+          "sourceText": "4 eggs",
+          "sourceRef": "parent:g1-i1",
+          "quantityNote": "Mass conversion uses the international avoirdupois ounce/pound; no density or household-cup conversion."
+        },
+        {
+          "code": "milk-whole",
+          "name": "Milk",
+          "form": "Whole",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "2 tablespoons milk",
+          "sourceRef": "parent:g1-i2",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "butter",
+          "name": "Butter",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1 tablespoon butter",
+          "sourceRef": "parent:g1-i3",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "salt",
+          "name": "Salt",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "⅛ teaspoon salt",
+          "sourceRef": "parent:g1-i4",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "black-pepper-ground",
+          "name": "Black pepper ground",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "⅛ teaspoon black pepper",
+          "sourceRef": "parent:g1-i5",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "kind": "sample",
+      "code": "vn-chicken-pho",
+      "name": "Chicken pho",
+      "servings": 6,
+      "originalYield": "6 Bowls",
+      "ingredients": [
+        {
+          "code": "onion-fresh",
+          "name": "Onions",
+          "form": "Brown",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "2 medium white or yellow onions",
+          "sourceRef": "parent:g1-i1",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "ginger-fresh",
+          "name": "Ginger fresh",
+          "form": "As sold",
+          "quantity": 20.0,
+          "unit": "G",
+          "sourceText": "20 g fresh ginger",
+          "sourceRef": "parent:g1-i2",
+          "quantityNote": "Mass conversion uses the international avoirdupois ounce/pound; no density or household-cup conversion."
+        },
+        {
+          "code": "star-anise",
+          "name": "Star anise",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "2 star anise pods",
+          "sourceRef": "parent:g2-i1",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "coriander-seeds",
+          "name": "Coriander seeds",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "2 tbsp coriander seeds",
+          "sourceRef": "parent:g2-i2",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "cardamom",
+          "name": "Cardamom",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "2 pods cardamom",
+          "sourceRef": "parent:g2-i3",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "fennel-seeds",
+          "name": "Fennel seeds",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1 tbsp fennel seeds",
+          "sourceRef": "parent:g2-i4",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "cinnamon-stick",
+          "name": "Cinnamon stick",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "2 cinnamon sticks",
+          "sourceRef": "parent:g2-i5",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "whole-cloves",
+          "name": "Whole cloves",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1 tsp whole cloves",
+          "sourceRef": "parent:g2-i6",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "chicken-whole-raw",
+          "name": "Chicken whole raw",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "1 whole chicken",
+          "sourceRef": "parent:g3-i1",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "salt",
+          "name": "Salt",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "2½ tbsp salt",
+          "sourceRef": "parent:g3-i3",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "granulated-sugar",
+          "name": "Granulated sugar",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "2 tbsp sugar",
+          "sourceRef": "parent:g3-i4",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "msg",
+          "name": "Msg",
+          "form": "As sold",
+          "quantity": null,
+          "unit": null,
+          "sourceText": "2 tsp MSG",
+          "sourceRef": "parent:g3-i5",
+          "quantityNote": "Original source unit; confirm packs against the product label."
+        },
+        {
+          "code": "rice-noodles-pho-dry",
+          "name": "Rice noodles pho dry",
+          "form": "As sold",
+          "quantity": 453.592,
+          "unit": "G",
+          "sourceText": "16 oz dried phở noodles",
+          "sourceRef": "parent:g4-i1",
+          "quantityNote": "Mass conversion uses the international avoirdupois ounce/pound; no density or household-cup conversion."
+        }
+      ],
+      "notes": [
+        "Optional extras are not included in the default shopping list."
+      ]
+    }
+  ]
+}

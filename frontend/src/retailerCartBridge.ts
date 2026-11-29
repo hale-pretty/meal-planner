@@ -1,9 +1,16 @@
-import type { DunnesCartItem } from './dunnesCartBridge'
+export type CartItem = {
+  ingredientName: string
+  productName: string
+  productUrl: string
+  packs: number
+}
+
 export type CartRetailerCode = 'dunnes' | 'tesco' | 'asia-market'
 export const cartRetailers: Record<CartRetailerCode, string> = { dunnes: 'Dunnes', tesco: 'Tesco', 'asia-market': 'Asia Market' }
 export const isCartRetailer = (code: string): code is CartRetailerCode => Object.hasOwn(cartRetailers, code)
 type BridgeResult = { status: 'started' } | { status: 'not-connected' } | { status: 'rejected'; reason?: string }
-export function stageRetailerCart(retailerCode: CartRetailerCode, items: DunnesCartItem[]): Promise<BridgeResult> {
+
+export function stageRetailerCart(retailerCode: CartRetailerCode, items: CartItem[]): Promise<BridgeResult> {
   if (!items.length) return Promise.resolve({ status: 'rejected', reason: 'Choose a product and pack quantity first.' })
   const requestId = crypto.randomUUID()
   return new Promise(resolve => {

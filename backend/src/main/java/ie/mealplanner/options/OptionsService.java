@@ -3,21 +3,23 @@ package ie.mealplanner.options;
 import ie.mealplanner.catalog.IngredientRepository;
 import ie.mealplanner.catalog.RetailerRepository;
 import ie.mealplanner.preferences.*;
+import ie.mealplanner.suggestions.MealSuggestionsService;
 import java.util.Arrays;
+import java.util.Comparator;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ie.mealplanner.suggestions.live.GuardedLiveGeneration;
 
 @Service
 public class OptionsService {
     private final IngredientRepository ingredients;
     private final RetailerRepository retailers;
-    private final GuardedLiveGeneration generation;
+    private final MealSuggestionsService suggestions;
 
-    public OptionsService(IngredientRepository ingredients, RetailerRepository retailers, GuardedLiveGeneration generation) {
+    public OptionsService(IngredientRepository ingredients, RetailerRepository retailers,
+            MealSuggestionsService suggestions) {
         this.ingredients = ingredients;
         this.retailers = retailers;
-        this.generation = generation;
+        this.suggestions = suggestions;
     }
 
     @Transactional(readOnly = true)
@@ -30,10 +32,13 @@ public class OptionsService {
                 PreferenceChoices.COOKING_TIMES,
                 ingredients.findAllByOrderByNameAscCodeAsc().stream()
                         .map(v -> new OptionsResponse.IngredientOption(v.getCode(), v.getName(), v.getForm()))
-                        .sorted(java.util.Comparator.comparing(OptionsResponse.IngredientOption::name, String.CASE_INSENSITIVE_ORDER).thenComparing(OptionsResponse.IngredientOption::code)).toList(),
+                        .sorted(Comparator.comparing(OptionsResponse.IngredientOption::name, String.CASE_INSENSITIVE_ORDER)
+                                .thenComparing(OptionsResponse.IngredientOption::code)).toList(),
                 retailers.findAllByOrderByNameAscCodeAsc().stream()
                         .map(v -> new OptionsResponse.RetailerOption(v.getCode(), v.getName()))
-                        .sorted(java.util.Comparator.comparing(OptionsResponse.RetailerOption::name, String.CASE_INSENSITIVE_ORDER).thenComparing(OptionsResponse.RetailerOption::code)).toList(),
-                generation.defaultMode(), PreferenceChoices.defaults());
+                        .sorted(Comparator.comparing(OptionsResponse.RetailerOption::name, String.CASE_INSENSITIVE_ORDER)
+                                .thenComparing(OptionsResponse.RetailerOption::code)).toList(),
+                suggestions.defaultMode(),
+                PreferenceChoices.defaults());
     }
 }

@@ -7,7 +7,6 @@ import type { GroceryStatus, SelectedProduct } from '../groceries'
 import { formatQuantity } from '../recipeQuantities'
 import { fetchOptions } from '../api/options'
 import { fetchProductMatches, type ProductMatch } from '../api/productMatches'
-import { stageDunnesCart } from '../dunnesCartBridge'
 import { cartRetailers, isCartRetailer, stageRetailerCart, type CartRetailerCode } from '../retailerCartBridge'
 import { Badge, Icon } from './Design'
 
@@ -84,7 +83,7 @@ export default function GroceriesPage() {
     setCartBusy(true)
     setCartStatus(`Sending your selected products to ${name}…`)
     try {
-      const result = await (code === 'dunnes' ? stageDunnesCart(payloadFor(code)) : stageRetailerCart(code, payloadFor(code)))
+      const result = await stageRetailerCart(code, payloadFor(code))
       setCartStatus(result.status === 'started'
         ? `${name} is open. Keep that tab open while the helper adds your products. When it says “Finished”, check your basket before checkout.`
         : result.status === 'not-connected'

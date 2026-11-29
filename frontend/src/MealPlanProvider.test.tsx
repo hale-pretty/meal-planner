@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { MealPlanProvider } from './MealPlanProvider'
 import { useMealPlan } from './useMealPlan'
-import { VISITOR_PLAN_STORAGE_KEY } from './visitorPlanStorage'
+import { VISITOR_PLAN_STORAGE_KEY, VISITOR_PLAN_VERSION } from './visitorPlanStorage'
 import RecipeDetailsPage from './components/RecipeDetailsPage'
 
 const recipe = {
@@ -71,7 +71,7 @@ describe('MealPlanProvider persistence', () => {
   it('opens the saved recipe directly after refresh without restoring suggestion cards', () => {
     const grocery = { ...recipe.ingredients[0], quantity: 1000, unit: 'g', key: 'potato\u0000Fresh\u0000mass', status: 'needed' }
     window.localStorage.setItem(VISITOR_PLAN_STORAGE_KEY, JSON.stringify({
-      version: 2,
+      version: VISITOR_PLAN_VERSION,
       plan: { preferences, selectedRecipe: recipe, servings: 2, groceries: [grocery] },
     }))
     render(<MealPlanProvider><MemoryRouter initialEntries={['/recipes/soup']}><Routes>

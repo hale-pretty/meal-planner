@@ -8,6 +8,7 @@ import SampleRecipeDetailsPage from './SampleRecipeDetailsPage'
 import { sampleRecords, sampleSummaries, shoppingRecipes } from '../test/sampleFixtures'
 
 beforeEach(() => { vi.unstubAllGlobals(); window.localStorage.clear() })
+
 function route(path: string) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })
   return render(<QueryClientProvider client={client}><MemoryRouter initialEntries={[path]}><MealPlanProvider><Routes>
@@ -17,7 +18,12 @@ function route(path: string) {
 
 describe('source recipe browsing', () => {
   it('makes all results reachable through pagination without adding a second preferences form', () => {
-    render(<MemoryRouter><SampleRecipeBrowser recipes={sampleSummaries} /></MemoryRouter>)
+    const pagedSummaries = Array.from({ length: 15 }, (_, index) => ({
+      ...sampleSummaries[0],
+      code: `sample-${index + 1}`,
+      name: `Sample ${index + 1}`,
+    }))
+    render(<MemoryRouter><SampleRecipeBrowser recipes={pagedSummaries} /></MemoryRouter>)
     const found = new Set<string>()
     while (true) {
       for (const link of screen.getAllByRole('link', { name: /^View sample recipe:/ })) found.add(link.getAttribute('href') ?? '')
@@ -25,7 +31,7 @@ describe('source recipe browsing', () => {
       if (next.hasAttribute('disabled')) break
       fireEvent.click(next)
     }
-    expect(found.size).toBe(90)
+    expect(found.size).toBe(15)
     expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
     expect(screen.queryByRole('searchbox')).not.toBeInTheDocument()
   })
@@ -52,13 +58,34 @@ describe('source recipe browsing', () => {
   })
 
   it('renders embedded sauce batches, original missing yield and source notes', async () => {
-    const rolls = sampleRecords.find(r => r.id === 'vn-egg-roll-rice-noodle-bowls')!
-    vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => new Response(JSON.stringify(rolls))))
-    route(`/sample-recipes/${rolls.id}`)
+    const base = sampleRecords[0]
+    const withComponent = {
+      ...base,
+      id: 'fixture-with-sauce',
+      components: [{
+        id: 'dipping-sauce',
+        name: 'Dipping sauce',
+        source_url: 'https://example.com/dipping-sauce',
+        original_yield: '1 cup',
+        ingredient_groups: [{
+          id: 'g1',
+          name: 'Sauce',
+          choice_set: null,
+          ingredients: [{ id: 'i1', source_text: '2 tbsp fish sauce', preparation: null, optional: false, produced_by: null }],
+        }],
+        instructions: [{ number: 1, text: 'Whisk together until dissolved.' }],
+        notes: ['Keep refrigerated.'],
+      }],
+    }
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(async (input) => new Response(
+      String(input).endsWith('/shopping') ? '' : JSON.stringify(withComponent),
+      { status: String(input).endsWith('/shopping') ? 404 : 200 },
+    )))
+    route('/sample-recipes/fixture-with-sauce')
     const heading = await screen.findByRole('heading', { name: 'Sauces and accompaniments' })
-    expect(heading.parentElement).toHaveTextContent('25 rolls')
-    expect(heading.parentElement).toHaveTextContent('325°F')
-    expect(within(heading.parentElement!).getAllByRole('link', { name: /Original accompaniment recipe/ })).toHaveLength(rolls.components.length)
+    expect(heading.parentElement).toHaveTextContent('1 cup')
+    expect(heading.parentElement).toHaveTextContent('Whisk together')
+    expect(within(heading.parentElement!).getAllByRole('link', { name: /Original accompaniment recipe/ })).toHaveLength(1)
   })
 
   it('shows a recoverable not-found state for a missing recipe', async () => {
