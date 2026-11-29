@@ -1,4 +1,6 @@
-# Initial Catalog and Verification
+# Catalog and Verification
+
+Current expansion: see [reviewed shopping catalog](../data/shopping/README.md) and [coverage decisions](../data/shopping/COVERAGE.md). V4 adds 64 product records and leaves the blocked historical Dunnes rice row inactive, giving 75 active products across three stores. The initial catalog below records the original milestone.
 
 The catalog contains 28 canonical ingredient identities, 10 aliases, two retailers, and 12 reviewed products. Each product belongs to exactly one canonical ingredient identity; several products may belong to the same ingredient. Aliases provide alternative names for the canonical ingredient and do not create separate product matches. Sample recipes are for preference filtering and are not product claims. Product pages were reviewed on **22 October 2026** using retailer-published identity, description, and pack details. This is a dated page review, not a physical inspection, availability guarantee, or allergen certification.
 

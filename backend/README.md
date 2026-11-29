@@ -1,5 +1,7 @@
 # Backend
 
+> Current shopping behavior is described in **Reviewed shopping coverage (T15)** below; earlier milestone catalog counts are historical.
+
 Spring Boot backend with a PostgreSQL catalog, Flyway migrations, JPA repositories, a database-aware health endpoint, and sample meal suggestions. PostgreSQL is required; no AI key is needed. The catalog contains 28 ingredients, 12 sample recipes, and 12 reviewed retailer products. See [catalog sources and maintenance](CATALOG.md).
 
 ## Toolchain
@@ -346,3 +348,13 @@ Sample mode uses the main meal preferences: cuisine (all 13 library cuisines, or
 ## Expanded meal preferences
 
 Meal suggestions accept 13 concrete cuisines plus `any`, and an optional `dishName` of up to 120 characters. Cooking-time choices are 0 (Any time), 15, 30, 45, 60, 120, 240 and 720 minutes. Live generation receives the dish name as data and is asked for three variations within the other preferences. Its schema supports the expanded cuisines; diet/exclusion and ingredient-catalog validation still apply.
+
+## Reviewed shopping coverage (T15)
+
+V4 adds Asia Market, extends the ingredient/product catalog, and gives products an explicit `shopping_active` flag. It preserves existing rows and migrations. Data and review decisions live under `data/shopping/`; five existing Dunnes products and all six existing Tesco products were rechecked. The blocked Dunnes rice row is retained inactive. Product matching and AI generation use active products only; a canonical ingredient without an active product cannot enter AI output's allowed catalog.
+
+Sample endpoints list only the seven active shopping-reviewed dishes; the original 90 source records remain packaged for validation and research. Archived detail and shopping URLs return 404. `GET /api/v1/sample-recipes/{code}/shopping` returns `{kind,code,name,servings,originalYield,ingredients,notes}`. Ingredient quantities/units may both be null, with original source text and references retained. A null serving count means shop for the source batch. Source fingerprints prevent stale shopping projections from surviving changes to the research records. Mapped canonical codes now support dietary/exclusion filtering in sample mode.
+
+`POST /api/v1/product-matches` accepts either a positive quantity and supported unit, or null for both. Unknown quantities still return reviewed products with `packsNeeded: null` and `manualCheckRequired: true`. Zero, negative, malformed or half-specified quantities remain invalid. Supported stores may jointly cover a recipe; restricting the store filter does not promise that store has every ingredient. Product review dates are shown, without real-time stock guarantees.
+
+Checks include migrations and coverage of every active sample, archived URLs, nullable purchase quantities, AI catalog filtering, source fingerprints and existing generation guards. Read `data/shopping/README.md` before changing catalog data or regeneration scripts; never rewrite applied V4 history.

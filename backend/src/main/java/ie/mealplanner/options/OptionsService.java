@@ -29,9 +29,11 @@ public class OptionsService {
                 new OptionsResponse.Servings(PreferenceChoices.MIN_SERVINGS, PreferenceChoices.MAX_SERVINGS),
                 PreferenceChoices.COOKING_TIMES,
                 ingredients.findAllByOrderByNameAscCodeAsc().stream()
-                        .map(v -> new OptionsResponse.IngredientOption(v.getCode(), v.getName(), v.getForm())).toList(),
+                        .map(v -> new OptionsResponse.IngredientOption(v.getCode(), v.getName(), v.getForm()))
+                        .sorted(java.util.Comparator.comparing(OptionsResponse.IngredientOption::name, String.CASE_INSENSITIVE_ORDER).thenComparing(OptionsResponse.IngredientOption::code)).toList(),
                 retailers.findAllByOrderByNameAscCodeAsc().stream()
-                        .map(v -> new OptionsResponse.RetailerOption(v.getCode(), v.getName())).toList(),
+                        .map(v -> new OptionsResponse.RetailerOption(v.getCode(), v.getName()))
+                        .sorted(java.util.Comparator.comparing(OptionsResponse.RetailerOption::name, String.CASE_INSENSITIVE_ORDER).thenComparing(OptionsResponse.RetailerOption::code)).toList(),
                 generation.defaultMode(), PreferenceChoices.defaults());
     }
 }

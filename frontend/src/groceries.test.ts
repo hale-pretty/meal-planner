@@ -28,3 +28,22 @@ describe('buildGroceryItems', () => {
     expect(result[1].quantity).toBe(1000)
   })
 })
+
+describe('uncertain source measures', () => {
+  it('combines unknown and weighed requirements without inventing a conversion or duplicating purchases', () => {
+    const result = buildGroceryItems([
+      { code: 'butter', name: 'Butter', form: 'solid', quantity: 50, unit: 'g', sourceText: '50g butter' },
+      { code: 'butter', name: 'Butter', form: 'solid', quantity: null, unit: null, sourceText: '2 tbsp butter', sourceRef: 'parent:b' },
+    ], 1, 1)
+    expect(result).toHaveLength(1)
+    expect(result[0].quantity).toBeNull()
+    expect(result[0].sourceText).toBe('50g butter + 2 tbsp butter')
+  })
+
+  it('invalidates manual confirmations after scaling, including unresolved amounts', () => {
+    const items = buildGroceryItems([{ code: 'salt', name: 'Salt', form: '', quantity: null, unit: null, sourceText: 'salt to taste', sourceRef: 'parent:s' }], 2, 2)
+    items[0].selectedProduct = { retailerCode: 'dunnes', productUrl: 'https://www.dunnesstoresgrocery.com/product/salt', confirmedPacks: 1 }
+    expect(buildGroceryItems(items, 2, 2, items)[0].selectedProduct?.confirmedPacks).toBe(1)
+    expect(buildGroceryItems(items, 4, 2, items, true)[0].selectedProduct?.confirmedPacks).toBeUndefined()
+  })
+})

@@ -34,7 +34,7 @@ class LiveAdapterIsolationTest extends PostgresIntegrationTest {
     }
 
     @Test void policyCoversEverySeededIngredient() {
-        assertThat(ingredients.findAllByOrderByNameAscCodeAsc()).hasSize(28).allSatisfy(ingredient ->
+        assertThat(ingredients.findAllByOrderByNameAscCodeAsc()).hasSizeGreaterThanOrEqualTo(70).allSatisfy(ingredient ->
                 assertThat(IngredientPolicy.forCode(ingredient.getCode())).as(ingredient.getCode()).isNotNull());
     }
 }

@@ -20,6 +20,11 @@ class LiveGenerationConfigurationTest {
     private final ApplicationContextRunner runner = new ApplicationContextRunner()
             .withUserConfiguration(LiveGenerationConfiguration.class)
             .withBean(IngredientRepository.class, () -> mock(IngredientRepository.class))
+            .withBean(ie.mealplanner.catalog.ProductRepository.class, () -> {
+                var repository = mock(ie.mealplanner.catalog.ProductRepository.class);
+                when(repository.findCoveredIngredientCodes()).thenReturn(java.util.Set.of("potato-fresh"));
+                return repository;
+            })
             .withBean(RestClient.Builder.class, RestClient::builder)
             .withBean(ObjectMapper.class, ObjectMapper::new);
 
@@ -113,6 +118,11 @@ class LiveGenerationConfigurationTest {
         });
         new ApplicationContextRunner().withUserConfiguration(LiveGenerationConfiguration.class)
                 .withBean(IngredientRepository.class, () -> mock(IngredientRepository.class))
+            .withBean(ie.mealplanner.catalog.ProductRepository.class, () -> {
+                var repository = mock(ie.mealplanner.catalog.ProductRepository.class);
+                when(repository.findCoveredIngredientCodes()).thenReturn(java.util.Set.of("potato-fresh"));
+                return repository;
+            })
                 .withBean(ObjectMapper.class, () -> mapper)
                 .withBean(RestClient.Builder.class, () -> builder)
                 .withPropertyValues("meal-planner.live.enabled=true", "meal-planner.live.provider=" + provider,

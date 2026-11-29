@@ -56,8 +56,8 @@ class MealSuggestionsEndpointTest extends PostgresIntegrationTest {
         assertThat(invalid.get("code").asText()).isEqualTo("INVALID_PREFERENCES");
         JsonNode empty=request("irish","breakfast",2,15,"vegan",List.of());
         assertThat(empty.get("sampleRecipes")).isEmpty();
-        assertThat(empty.get("message").asText()).contains("haven’t been verified");
-        assertThat(request("any", "dinner", 2, 30, "none", List.of("potato-fresh")).get("sampleRecipes")).isEmpty();
+        assertThat(empty.get("message").asText()).contains("No sample recipes match");
+        assertThat(request("vietnamese", "dinner", 2, 120, "none", List.of("chicken-whole-raw")).get("sampleRecipes")).isEmpty();
     }
 
     @Test void rejectsOverlongDishNames() {

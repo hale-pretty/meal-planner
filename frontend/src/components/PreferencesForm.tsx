@@ -199,7 +199,7 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
             </ul>
           )}
         </div>
-        <p className="text-sm text-muted">Samples match cuisine, dish name, meal type and published cooking time. They use original portions and require Diet: None with no ingredient exclusions.</p>
+        <p className="text-sm text-muted">Samples use reviewed ingredient mappings and verified store products. Open a dish to choose portions and create your shopping list.</p>
         <button type="submit" disabled={loading}
           className="button-primary generate-button">
           <Icon name="spark" />{loading ? 'Finding meal ideas…' : options.generationMode === 'live' ? 'Create AI meal ideas' : 'Browse sample recipes'}

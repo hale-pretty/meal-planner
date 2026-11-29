@@ -1,6 +1,7 @@
 # Meal Planner Architecture
 
-Sample-mode update (23 November 2026): sample mode exposes the 90 source-backed records packaged from `data/recipes/`, with separate browsing summaries and direct detail endpoints. This supersedes the original database-backed sample filtering/scaling flow described below. Live generation and its catalog-backed shopping flow retain their existing contract. Source samples keep original measures and unreviewed classifications, using the main cuisine, meal, time and optional dish-name preferences and no automatic scaling or product matching.
+Shopping update (24 November 2026): retained samples and AI recipes share the shopping flow. The reviewed catalog adds Asia Market, source-to-purchase mappings, manual pack confirmation and retailer grouping. Seven source recipes currently meet complete combined-store coverage; the other 83 are archived from public samples with recorded reasons, while their original research records remain intact. AI generation uses only policy-approved ingredients with active product coverage. The local cart helper now supports independent store queues for Dunnes, Tesco and Asia Market. Asia Market uses Shopify session cart requests; Tesco uses product and basket controls with manual fallback when quantities cannot be read. Automated tests use mocked stores; Tesco signed-in live verification remains outstanding.
+
 
 ## Purpose and Status
 

@@ -44,6 +44,9 @@ public class Product extends CatalogEntity {
     @Column(name = "ingredient_reviewed_on", nullable = false)
     private LocalDate ingredientReviewedOn;
 
+    @Column(name = "shopping_active", nullable = false)
+    private boolean shoppingActive = true;
+
     protected Product() {
     }
 

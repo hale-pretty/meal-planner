@@ -11,15 +11,18 @@ import static org.mockito.Mockito.*;
 class LiveSuggestionProviderTest {
     @Test void sendsOnlyClassifiedCompatibleNonExcludedIngredients() {
         var repository = mock(IngredientRepository.class);
+        var products = mock(ie.mealplanner.catalog.ProductRepository.class);
+        when(products.findCoveredIngredientCodes()).thenReturn(java.util.Set.of("potato-fresh", "chicken-breast-raw", "milk-whole", "soy-sauce"));
         var client = mock(ResponsesRecipeClient.class);
         when(repository.findAllByOrderByNameAscCodeAsc()).thenReturn(List.of(
                 new Ingredient("potato-fresh", "Potatoes", "fresh"),
                 new Ingredient("chicken-breast-raw", "Chicken", "raw"),
                 new Ingredient("milk-whole", "Milk", "whole"),
                 new Ingredient("soy-sauce", "Soy sauce", "liquid"),
+                new Ingredient("tomato-fresh", "Uncovered tomatoes", "fresh"),
                 new Ingredient("unclassified", "New ingredient", "unknown")));
         var request = new PreferenceRequest(Cuisine.ANY, MealType.DINNER, 2, 30, Diet.VEGAN, List.of("soy-sauce"), null);
-        new LiveSuggestionProvider(repository, client).suggest(request);
+        new LiveSuggestionProvider(repository, client, products).suggest(request);
         verify(client).generate(eq(request), eq(List.of(new LiveSuggestionProvider.CatalogIngredient("potato-fresh", "Potatoes", "fresh"))), any(GenerationContext.class));
     }
 

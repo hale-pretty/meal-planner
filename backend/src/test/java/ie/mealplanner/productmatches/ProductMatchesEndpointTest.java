@@ -29,7 +29,7 @@ class ProductMatchesEndpointTest extends PostgresIntegrationTest {
         assertThat(response.getBody().items()).hasSize(2);
         assertThat(response.getBody().items().getFirst().products()).hasSize(1);
         assertThat(response.getBody().items().getFirst().products().getFirst().packsNeeded()).isEqualTo(2L);
-        assertThat(response.getBody().items().get(1).products()).isEmpty();
+        assertThat(response.getBody().items().get(1).products()).singleElement().satisfies(p -> assertThat(p.packsNeeded()).isEqualTo(1L));
     }
 
     @Test

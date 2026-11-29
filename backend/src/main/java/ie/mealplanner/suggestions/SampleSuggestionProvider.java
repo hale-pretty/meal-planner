@@ -16,15 +16,12 @@ public class SampleSuggestionProvider implements SuggestionProvider {
 
     @Override
     public MealSuggestionsResponse suggest(PreferenceRequest request) {
-        // Unclassified source ingredients cannot establish dietary/exclusion compatibility.
-        if (request.diet() != Diet.NONE || !request.excludedIngredientCodes().isEmpty()) {
-            return new MealSuggestionsResponse("sample",
-                    "Sample recipes haven’t been verified for diets or ingredient exclusions. "
-                    + "Choose Diet: None and clear exclusions to view samples, or use AI meal ideas for these preferences.",
-                    List.of(), List.of());
-        }
         String query = normalize(request.dishName() == null ? "" : request.dishName());
         var matches = library.summaries().stream()
+                .filter(r -> library.shopping(r.code()).ingredients().stream().allMatch(i ->
+                        !request.excludedIngredientCodes().contains(i.code())
+                        && ie.mealplanner.suggestions.live.IngredientPolicy.forCode(i.code()) != null
+                        && ie.mealplanner.suggestions.live.IngredientPolicy.forCode(i.code()).permits(request.diet())))
                 .filter(r -> request.cuisine() == Cuisine.ANY || r.cuisine().equalsIgnoreCase(request.cuisine().code()))
                 .filter(r -> r.mealTypes().contains(request.mealType().code()))
                 .filter(r -> request.maxCookingTimeMinutes() == 0
@@ -33,7 +30,7 @@ public class SampleSuggestionProvider implements SuggestionProvider {
                 .toList();
         return new MealSuggestionsResponse("sample", matches.isEmpty()
                 ? "No sample recipes match these choices. Try another dish name, cuisine or meal type, or allow more cooking time."
-                : "Sample recipes matching your choices. Quantities follow the original recipe, rather than your selected servings.",
+                : "Sample recipes matching your choices. Open a recipe to create your shopping list. Original batch quantities and any pack checks are shown before shopping.",
                 List.of(), matches);
     }
 

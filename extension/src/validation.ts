@@ -1,8 +1,9 @@
+import { retailerForUrl, RETAILER_NAMES, type RetailerCode } from './retailers';
 import type { CartItem } from './types';
 
 export const DUNNES_ORIGIN = 'https://www.dunnesstoresgrocery.com';
 
-export function getItemRejection(item: unknown): string | null {
+export function getItemRejection(item: unknown, retailer: RetailerCode = 'dunnes'): string | null {
   if (!item || typeof item !== 'object') return 'An item was missing or malformed.';
   const candidate = item as Partial<CartItem>;
   if (typeof candidate.ingredientName !== 'string' || candidate.ingredientName.length > 120) return 'An item has an invalid ingredient name.';
@@ -12,8 +13,8 @@ export function getItemRejection(item: unknown): string | null {
   }
   try {
     const url = new URL(candidate.productUrl ?? '');
-    if (url.origin !== DUNNES_ORIGIN || !/(?:^|\/)product\/[^/]+\/?$/.test(url.pathname)) {
-      return 'A selected product URL is not a Dunnes product page.';
+    if (retailerForUrl(url.href) !== retailer) {
+      return `A selected product URL is not a ${RETAILER_NAMES[retailer] ?? 'supported retailer'} product page.`;
     }
   } catch {
     return 'A selected product URL is invalid.';
@@ -32,7 +33,12 @@ export function isLocalAppUrl(value: string | undefined): boolean {
 
 export function getProductSku(productUrl: string): string | null {
   try {
-    const match = new URL(productUrl).pathname.match(/(?:-id-(\d+)|-(\d{9}))\/?$/);
+    const url = new URL(productUrl);
+    const retailer = retailerForUrl(productUrl);
+    if (retailer === 'tesco') return url.pathname.match(/\/products\/(\d+)/)?.[1] ?? null;
+    if (retailer === 'asia-market') return url.pathname.match(/\/products\/([^/]+)/)?.[1] ?? null;
+    if (retailer !== 'dunnes') return null;
+    const match = url.pathname.match(/(?:-id-(\d+)|-(\d{9}))\/?$/);
     return match?.[1] ?? match?.[2] ?? null;
   } catch {
     return null;
@@ -44,7 +50,9 @@ export function isSameProductPage(currentUrl: string | undefined, productUrl: st
     if (!currentUrl) return false;
     const current = new URL(currentUrl);
     const target = new URL(productUrl);
-    if (current.origin !== DUNNES_ORIGIN || target.origin !== DUNNES_ORIGIN) return false;
+    const retailer = retailerForUrl(productUrl);
+    if (!retailer || retailerForUrl(currentUrl) !== retailer) return false;
+    if (retailer === 'asia-market' && target.searchParams.has('variant') && current.searchParams.has('variant') && target.searchParams.get('variant') !== current.searchParams.get('variant')) return false;
     const currentSku = getProductSku(currentUrl);
     const targetSku = getProductSku(productUrl);
     if (currentSku && targetSku) return currentSku === targetSku;

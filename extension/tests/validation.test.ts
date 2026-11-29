@@ -55,3 +55,21 @@ describe('origin and title helpers', () => {
     expect(isSameProductPage(current, target)).toBe(true);
   });
 });
+
+describe('retailer isolation', () => {
+  const tesco = 'https://www.tesco.ie/shop/en-IE/products/260300783';
+  const asia = 'https://www.asiamarket.ie/products/hs-soya-oil-1l';
+  it('accepts only URLs belonging to the selected retailer', () => {
+    expect(getItemRejection({ ...validItem, productUrl: tesco }, 'tesco')).toBeNull();
+    expect(getItemRejection({ ...validItem, productUrl: asia }, 'asia-market')).toBeNull();
+    expect(getItemRejection({ ...validItem, productUrl: tesco }, 'asia-market')).not.toBeNull();
+    for (const productUrl of ['https://www.tesco.ie.evil.test/shop/en-IE/products/260300783', 'https://user@www.tesco.ie/shop/en-IE/products/260300783', 'http://www.tesco.ie/shop/en-IE/products/260300783', 'https://www.tesco.ie/shop/en-IE/login']) expect(getItemRejection({ ...validItem, productUrl }, 'tesco')).not.toBeNull();
+  });
+  it('handles canonical store routes and rejects variant/SKU mismatches', () => {
+    expect(isSameProductPage(tesco.replace('/shop/', '/groceries/'), tesco)).toBe(true);
+    expect(isSameProductPage(tesco.replace('260300783', '123'), tesco)).toBe(false);
+    expect(isSameProductPage(asia.replace('www.', ''), asia)).toBe(true);
+    expect(isSameProductPage(`${asia}?variant=2`, `${asia}?variant=1`)).toBe(false);
+    expect(isSameProductPage(tesco, asia)).toBe(false);
+  });
+});

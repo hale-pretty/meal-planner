@@ -1,3 +1,4 @@
+import type { RetailerCode } from './retailers';
 export interface CartItem {
   ingredientName: string;
   productName: string;
@@ -8,6 +9,7 @@ export interface CartItem {
 export type ItemState = 'pending' | 'adding' | 'manual' | 'attempted' | 'manually-reviewed';
 
 export interface CartQueue {
+  retailerCode: RetailerCode | null;
   items: CartItem[];
   states: ItemState[];
   index: number;
@@ -16,11 +18,12 @@ export interface CartQueue {
 }
 
 export const EMPTY_QUEUE: CartQueue = {
-  items: [], states: [], index: 0, tabId: null, started: false,
+  retailerCode: null, items: [], states: [], index: 0, tabId: null, started: false,
 };
 
 export type ExtensionMessage =
   | { type: 'stage-dunnes-cart'; items: unknown }
+  | { type: 'stage-retailer-cart'; retailerCode: RetailerCode; items: unknown }
   | { type: 'get-queue' }
   | { type: 'focus-queue' }
   | { type: 'claim-current-item' }

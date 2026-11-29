@@ -15,14 +15,14 @@ describe('visitor plan storage', () => {
     expect(readVisitorPlan()).toEqual({ plan, notice: null })
   })
 
-  it('migrates version two plans while preserving checklist items', () => {
+  it.each([2, 3])('migrates version %i plans while preserving checklist items', (version) => {
     const legacyPlan = {
       ...emptyVisitorPlan,
       selectedRecipe: { code: 'soup', name: 'Soup', description: 'Warm soup.', cuisine: 'irish', mealType: 'dinner', servings: 2, cookingTimeMinutes: 20, dietLabels: [], ingredients: [], steps: [] },
       servings: 2,
       groceries: [{ code: 'potato', name: 'Potato', form: 'Fresh', quantity: 1000, unit: 'g', key: 'potato-key', status: 'have-it' }],
     }
-    window.localStorage.setItem(VISITOR_PLAN_STORAGE_KEY, JSON.stringify({ version: 2, plan: legacyPlan }))
+    window.localStorage.setItem(VISITOR_PLAN_STORAGE_KEY, JSON.stringify({ version, plan: legacyPlan }))
     expect(readVisitorPlan().plan.groceries).toEqual(legacyPlan.groceries)
     expect(JSON.parse(window.localStorage.getItem(VISITOR_PLAN_STORAGE_KEY) ?? '{}').version).toBe(VISITOR_PLAN_VERSION)
   })

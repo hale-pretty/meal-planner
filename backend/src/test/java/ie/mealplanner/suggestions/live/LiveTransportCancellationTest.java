@@ -37,6 +37,8 @@ class LiveTransportCancellationTest {
         });
         server.start();
         var repository = mock(IngredientRepository.class);
+        var products = mock(ie.mealplanner.catalog.ProductRepository.class);
+        when(products.findCoveredIngredientCodes()).thenReturn(java.util.Set.of("potato-fresh", "chicken-breast-raw", "milk-whole", "soy-sauce"));
         when(repository.findAllByOrderByNameAscCodeAsc()).thenReturn(List.of(new Ingredient("potato-fresh", "Potatoes", "fresh")));
         try (var http = HttpClient.newHttpClient()) {
             var client = new ResponsesRecipeClient(timeout -> {
@@ -45,7 +47,7 @@ class LiveTransportCancellationTest {
                 return RestClient.builder().baseUrl("http://127.0.0.1:" + server.getAddress().getPort())
                         .requestFactory(factory).build();
             }, new ObjectMapper(), "mock-model");
-            var actualProvider = new LiveSuggestionProvider(repository, client);
+            var actualProvider = new LiveSuggestionProvider(repository, client, products);
             var provider = mock(LiveSuggestionProvider.class);
             when(provider.suggest(any(), any())).thenAnswer(invocation -> {
                 try { return actualProvider.suggest(invocation.getArgument(0), invocation.getArgument(1)); }

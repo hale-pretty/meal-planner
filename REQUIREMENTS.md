@@ -1,6 +1,7 @@
 # Meal Planner & Grocery Shopping Assistant — Requirements
 
-Sample-mode update (23 November 2026): the user requested access to the 90 source-backed recipes through **Browse sample recipes**. This sample experience preserves source measurements, yields and review notes and uses the main cuisine, meal, time and optional dish-name preferences. Until ingredient mappings are reviewed, diet/exclusion requests return an explanatory empty result; samples do not support serving scaling or retailer matching. This supersedes the earlier filtered three-meal sample contract below; live generation and grocery planning retain their existing requirements.
+Shopping update (24 November 2026): retained samples and AI recipes share the shopping flow. The reviewed catalog adds Asia Market, source-to-purchase mappings, manual pack confirmation and retailer grouping. Seven source recipes currently meet complete combined-store coverage; the other 83 are archived from public samples with recorded reasons, while their original research records remain intact. AI generation uses only policy-approved ingredients with active product coverage. The local cart helper now supports independent store queues for Dunnes, Tesco and Asia Market. Asia Market uses Shopify session cart requests; Tesco uses product and basket controls with manual fallback when quantities cannot be read. Automated tests use mocked stores; Tesco signed-in live verification remains outstanding.
+
 
 ## 1. Product Goal and Scope
 

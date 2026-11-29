@@ -40,9 +40,10 @@ def ingredients(recipe, include_components=True):
 
 
 def catalog():
-    """Read only the seeded catalog, not every quoted code in SQL/Java."""
+    """Read the original research baseline; later shopping coverage has its own validator."""
     entries = {}
-    for path in sorted((REPO / "backend/src/main/resources/db/migration").glob("V*.sql")):
+    for name in ("V2__seed_initial_catalog.sql", "V3__seed_sample_recipes.sql"):
+        path = REPO / "backend/src/main/resources/db/migration" / name
         sql = path.read_text(encoding="utf-8")
         for block in re.findall(r"INSERT INTO ingredient\s*\(code,\s*name,\s*form\)\s*VALUES(.*?);", sql, re.S | re.I):
             for code, name, form in re.findall(r"\('([^']+)'\s*,\s*'([^']+)'\s*,\s*'([^']+)'\)", block):

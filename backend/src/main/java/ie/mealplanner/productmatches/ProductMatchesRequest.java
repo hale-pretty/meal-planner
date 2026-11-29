@@ -16,6 +16,11 @@ public record ProductMatchesRequest(
     public record Item(
             @NotBlank @Size(max = 200) String key,
             @NotBlank @Size(max = 100) String ingredientCode,
-            @NotNull @Positive @Digits(integer = 9, fraction = 3) BigDecimal quantity,
-            @NotBlank @Size(max = 30) String unit) { }
+            @Positive @Digits(integer = 9, fraction = 3) BigDecimal quantity,
+            @Size(max = 30) String unit) {
+        @jakarta.validation.constraints.AssertTrue(message = "Provide both quantity and unit, or neither")
+        public boolean isQuantityPairValid() {
+            return quantity == null ? unit == null : unit != null && java.util.Set.of("G","KG","ML","L","EACH","EA","COUNT").contains(unit.toUpperCase(java.util.Locale.ROOT));
+        }
+    }
 }

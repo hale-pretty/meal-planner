@@ -1,6 +1,7 @@
 package ie.mealplanner.suggestions.live;
 
 import ie.mealplanner.catalog.IngredientRepository;
+import ie.mealplanner.catalog.ProductRepository;
 import ie.mealplanner.preferences.PreferenceRequest;
 import ie.mealplanner.suggestions.MealSuggestionsResponse;
 import ie.mealplanner.suggestions.SuggestionProvider;
@@ -10,10 +11,12 @@ public final class LiveSuggestionProvider implements SuggestionProvider {
     public record CatalogIngredient(String code, String name, String form) { }
     private final IngredientRepository ingredients;
     private final ResponsesRecipeClient client;
+    private final ProductRepository products;
 
-    public LiveSuggestionProvider(IngredientRepository ingredients, ResponsesRecipeClient client) {
+    public LiveSuggestionProvider(IngredientRepository ingredients, ResponsesRecipeClient client, ProductRepository products) {
         this.ingredients = ingredients;
         this.client = client;
+        this.products = products;
     }
 
     @Override
@@ -23,7 +26,9 @@ public final class LiveSuggestionProvider implements SuggestionProvider {
 
     public MealSuggestionsResponse suggest(PreferenceRequest request, GenerationContext context) {
         context.remaining();
+        var covered = products.findCoveredIngredientCodes();
         List<CatalogIngredient> catalog = ingredients.findAllByOrderByNameAscCodeAsc().stream()
+                .filter(ingredient -> covered.contains(ingredient.getCode()))
                 .filter(ingredient -> IngredientPolicy.forCode(ingredient.getCode()) != null)
                 .filter(ingredient -> IngredientPolicy.forCode(ingredient.getCode()).permits(request.diet()))
                 .filter(ingredient -> !request.excludedIngredientCodes().contains(ingredient.getCode()))

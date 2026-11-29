@@ -1,13 +1,14 @@
-import { isMealRecipe, type MealRecipe } from './api/mealSuggestions'
+import { isSampleShoppingRecipe, type SelectedRecipe } from './shoppingRecipe'
+import { isMealRecipe } from './api/mealSuggestions'
 import type { MealPreferences } from './api/mealSuggestions'
 import type { GroceryItem, GroceryStatus } from './groceries'
 
 export const VISITOR_PLAN_STORAGE_KEY = 'meal-planner.visitor-plan'
-export const VISITOR_PLAN_VERSION = 3
+export const VISITOR_PLAN_VERSION = 4
 
 export type VisitorPlan = {
   preferences: MealPreferences | null
-  selectedRecipe: MealRecipe | null
+  selectedRecipe: SelectedRecipe | null
   servings: number | null
   groceries: GroceryItem[]
 }
@@ -41,16 +42,17 @@ function isStatus(value: unknown): value is GroceryStatus {
 function isGroceries(value: unknown, acceptsStatus: (value: unknown) => boolean): value is StoredGrocery[] {
   return Array.isArray(value) && value.every((item) => isRecord(item)
     && typeof item.code === 'string' && typeof item.name === 'string' && typeof item.form === 'string'
-    && typeof item.quantity === 'number' && Number.isFinite(item.quantity) && item.quantity >= 0
-    && typeof item.unit === 'string' && typeof item.key === 'string' && acceptsStatus(item.status)
+    && ((item.quantity === null && item.unit === null && typeof item.sourceText === 'string' && typeof item.sourceRef === 'string')
+      || (typeof item.quantity === 'number' && Number.isFinite(item.quantity) && item.quantity >= 0 && typeof item.unit === 'string')) && typeof item.key === 'string' && acceptsStatus(item.status)
     && (item.selectedProduct === undefined || (isRecord(item.selectedProduct)
       && typeof item.selectedProduct.retailerCode === 'string'
+      && (item.selectedProduct.confirmedPacks === undefined || (Number.isInteger(item.selectedProduct.confirmedPacks) && Number(item.selectedProduct.confirmedPacks) >= 1 && Number(item.selectedProduct.confirmedPacks) <= 50))
       && typeof item.selectedProduct.productUrl === 'string' && item.selectedProduct.productUrl.startsWith('https://'))))
 }
 
 function isStoredVisitorPlan(value: unknown, acceptsStatus: (value: unknown) => boolean): value is StoredVisitorPlan {
   return isRecord(value) && (value.preferences === null || isPreferences(value.preferences))
-    && (value.selectedRecipe === null || isMealRecipe(value.selectedRecipe))
+    && (value.selectedRecipe === null || (isMealRecipe(value.selectedRecipe) || isSampleShoppingRecipe(value.selectedRecipe)))
     && (value.servings === null || (Number.isInteger(value.servings) && typeof value.servings === 'number' && value.servings >= 1 && value.servings <= 8))
     && isGroceries(value.groceries, acceptsStatus)
     && (value.selectedRecipe !== null || (value.servings === null && value.groceries.length === 0))
@@ -82,7 +84,7 @@ export function readVisitorPlan(): StorageReadResult {
   if (serialized === null) return { plan: emptyVisitorPlan, notice: null }
   let parsed: unknown
   try { parsed = JSON.parse(serialized) } catch { parsed = null }
-  if (isRecord(parsed) && (parsed.version === 1 || parsed.version === 2)) {
+  if (isRecord(parsed) && (parsed.version === 1 || parsed.version === 2 || parsed.version === 3)) {
     const migratedPlan = migrateOlderPlan(parsed.plan, parsed.version)
     if (migratedPlan) {
       const saved = writeVisitorPlan(migratedPlan)

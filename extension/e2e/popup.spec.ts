@@ -132,7 +132,7 @@ test('shows a plain-language empty state', async () => {
   const { context, extensionId } = await launchExtension();
   try {
     const popup = await openPopup(context, extensionId);
-    await expect(popup.getByRole('heading', { name: 'Dunnes Cart Helper' })).toBeVisible();
+    await expect(popup.getByRole('heading', { name: 'Meal Planner Cart Helper' })).toBeVisible();
     await expect(popup.getByRole('status')).toContainText('No products are in progress');
     await expect(popup.getByRole('button', { name: 'Clear staged list' })).toBeDisabled();
   } finally { await context.close(); }

@@ -13,3 +13,6 @@ export const sampleSummaries: SampleRecipeSummary[] = sampleRecords.map(r => ({
   totalTimeMinutes: r.times.total.minutes, originalYield: originalYield(r.original_yield.source_value),
   sourceAuthor: r.source.author, sourceUrl: r.source.url,
 })).sort((a, b) => a.name.localeCompare(b.name))
+
+export const shoppingRecipes = JSON.parse(readFileSync(resolve(root, '../shopping/recipes.json'), 'utf8')).recipes
+  .filter((r: { status: string }) => r.status === 'active').map((r: { shopping: unknown }) => r.shopping) as import('../shoppingRecipe').SampleShoppingRecipe[]

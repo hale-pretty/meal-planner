@@ -1,17 +1,18 @@
+import { MealPlanProvider } from '../MealPlanProvider'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import SampleRecipeBrowser from './SampleRecipeBrowser'
 import SampleRecipeDetailsPage from './SampleRecipeDetailsPage'
-import { sampleRecords, sampleSummaries } from '../test/sampleFixtures'
+import { sampleRecords, sampleSummaries, shoppingRecipes } from '../test/sampleFixtures'
 
-beforeEach(() => { vi.unstubAllGlobals() })
+beforeEach(() => { vi.unstubAllGlobals(); window.localStorage.clear() })
 function route(path: string) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })
-  return render(<QueryClientProvider client={client}><MemoryRouter initialEntries={[path]}><Routes>
+  return render(<QueryClientProvider client={client}><MemoryRouter initialEntries={[path]}><MealPlanProvider><Routes>
     <Route path="/sample-recipes/:recipeCode" element={<SampleRecipeDetailsPage />} />
-  </Routes></MemoryRouter></QueryClientProvider>)
+  </Routes></MealPlanProvider></MemoryRouter></QueryClientProvider>)
 }
 
 describe('source recipe browsing', () => {
@@ -37,7 +38,7 @@ describe('source recipe browsing', () => {
 
   it('loads a direct recipe URL with original quantities, source attribution and instructions', async () => {
     const pho = sampleRecords.find(r => r.id === 'vn-chicken-pho')!
-    const fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify(pho)))
+    const fetch = vi.fn().mockImplementation(async (input) => new Response(JSON.stringify(String(input).endsWith('/shopping') ? shoppingRecipes.find(r => r.code === pho.id) : pho)))
     vi.stubGlobal('fetch', fetch)
     route('/sample-recipes/vn-chicken-pho')
     expect(await screen.findByRole('heading', { level: 1, name: 'Chicken pho' })).toBeInTheDocument()
@@ -46,13 +47,13 @@ describe('source recipe browsing', () => {
     expect(screen.getByText(/Original yield: 6 Bowls/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /view original recipe/ })).toHaveAttribute('href', pho.source.url)
     expect(screen.getByRole('heading', { name: 'Instructions' }).parentElement).toHaveTextContent('165°F')
-    expect(screen.queryByRole('spinbutton', { name: 'Servings' })).not.toBeInTheDocument()
-    expect(fetch.mock.calls[0][0]).toBe('/api/v1/sample-recipes/vn-chicken-pho')
+    expect(screen.getByRole('heading', { name: 'Shop for this recipe' })).toBeInTheDocument()
+    expect(fetch.mock.calls.some(call => call[0] === '/api/v1/sample-recipes/vn-chicken-pho')).toBe(true)
   })
 
   it('renders embedded sauce batches, original missing yield and source notes', async () => {
     const rolls = sampleRecords.find(r => r.id === 'vn-egg-roll-rice-noodle-bowls')!
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify(rolls))))
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => new Response(JSON.stringify(rolls))))
     route(`/sample-recipes/${rolls.id}`)
     const heading = await screen.findByRole('heading', { name: 'Sauces and accompaniments' })
     expect(heading.parentElement).toHaveTextContent('25 rolls')

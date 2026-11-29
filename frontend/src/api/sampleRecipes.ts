@@ -1,3 +1,4 @@
+import { isSampleShoppingRecipe, type SampleShoppingRecipe } from '../shoppingRecipe'
 export type SampleRecipeSummary = {
   code: string; name: string; nativeName: string | null; cuisine: string
   countryCode: string; collection: string; region: string | null; mealTypes: string[]
@@ -81,5 +82,11 @@ export async function fetchSampleRecipes(signal: AbortSignal): Promise<SampleRec
 export async function fetchSampleRecipe(code: string, signal: AbortSignal): Promise<SampleRecipe> {
   const data = await request(`/api/v1/sample-recipes/${encodeURIComponent(code)}`, signal)
   if (!isSampleRecipe(data) || data.id !== code) throw new Error('We couldn’t read this sample recipe. Please try again.')
+  return data
+}
+
+export async function fetchSampleShoppingRecipe(code: string, signal: AbortSignal): Promise<SampleShoppingRecipe> {
+  const data = await request(`/api/v1/sample-recipes/${encodeURIComponent(code)}/shopping`, signal)
+  if (!isSampleShoppingRecipe(data) || data.code !== code) throw new Error('We couldn’t read the shopping quantities. Please try again.')
   return data
 }

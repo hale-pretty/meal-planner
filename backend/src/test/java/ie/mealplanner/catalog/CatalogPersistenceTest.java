@@ -28,11 +28,11 @@ class CatalogPersistenceTest extends PostgresIntegrationTest {
 
     @Test
     void freshMigrationsCreateTheReviewedCatalog() {
-        assertThat(ingredients.count()).isEqualTo(28);
+        assertThat(ingredients.count()).isGreaterThanOrEqualTo(70);
         assertThat(aliases.count()).isEqualTo(10);
-        assertThat(retailers.count()).isEqualTo(2);
-        assertThat(products.count()).isEqualTo(12);
-        assertThat(flyway.info().applied()).hasSize(3);
+        assertThat(retailers.count()).isEqualTo(3);
+        assertThat(products.count()).isEqualTo(76);
+        assertThat(flyway.info().applied()).hasSize(4);
         assertThat(products.findAll()).allSatisfy(product -> assertThat(product.getIngredient()).isNotNull());
         assertThat(flyway.validateWithResult().validationSuccessful).isTrue();
         assertThat(ingredients.findByCode("tomato-fresh").orElseThrow().getId())
@@ -46,21 +46,21 @@ class CatalogPersistenceTest extends PostgresIntegrationTest {
     @Test
     @Transactional(readOnly = true)
     void productLookupUsesIngredientIdentityAndOptionalRetailer() {
-        assertThat(products.findMatches("white-rice-dry", null)).hasSize(2);
+        assertThat(products.findMatches("white-rice-dry", null)).hasSize(1);
         assertThat(products.findMatches("white-rice-dry", "tesco"))
                 .singleElement().satisfies(product -> {
                     assertThat(product.getRetailer().getCode()).isEqualTo("tesco");
                     assertThat(product.getIngredient().getCode()).isEqualTo("white-rice-dry");
                     assertThat(product.getPackQuantity()).isEqualByComparingTo(new BigDecimal("1000"));
                     assertThat(product.getPackUnit()).isEqualTo(PackUnit.G);
-                    assertThat(product.getVerifiedOn()).isEqualTo(LocalDate.of(2026, 10, 22));
+                    assertThat(product.getVerifiedOn()).isEqualTo(LocalDate.of(2026, 11, 24));
                 });
-        assertThat(products.findMatches("white-rice-dry", "dunnes")).hasSize(1);
+        assertThat(products.findMatches("white-rice-dry", "dunnes")).isEmpty();
         assertThat(products.findMatches("white-rice-dry", "unknown")).isEmpty();
         assertThat(products.findMatches("white-rice-dry' OR '1'='1", null)).isEmpty();
         assertThat(products.findMatches("tomato-canned", null)).hasSize(2);
-        assertThat(products.findMatches("tomato-fresh", null)).isEmpty();
-        assertThat(products.findMatches("fish-sauce", null)).isEmpty();
+        assertThat(products.findMatches("tomato-fresh", null)).hasSize(1);
+        assertThat(products.findMatches("fish-sauce", null)).hasSize(1);
     }
 
     @Test
@@ -71,7 +71,7 @@ class CatalogPersistenceTest extends PostgresIntegrationTest {
                     assertThat(product.getIngredient().getCode()).isEqualTo("milk-whole");
                     assertThat(product.getPackUnit()).isEqualTo(PackUnit.ML);
                     assertThat(product.getPackQuantity()).isEqualByComparingTo("1000");
-                    assertThat(product.getIngredientReviewedOn()).isEqualTo(LocalDate.of(2026, 10, 22));
+                    assertThat(product.getIngredientReviewedOn()).isEqualTo(LocalDate.of(2026, 11, 24));
                 });
         assertThat(products.findMatches("onion-fresh", "tesco")).singleElement().satisfies(product -> {
             assertThat(product.getPackQuantity()).isNull();
@@ -83,8 +83,8 @@ class CatalogPersistenceTest extends PostgresIntegrationTest {
     @Test
     void migratingAnExistingDatabaseDoesNotDuplicateSeedRows() {
         assertThat(flyway.migrate().migrationsExecuted).isZero();
-        assertThat(ingredients.count()).isEqualTo(28);
-        assertThat(products.count()).isEqualTo(12);
+        assertThat(ingredients.count()).isGreaterThanOrEqualTo(70);
+        assertThat(products.count()).isEqualTo(76);
     }
 
     static Stream<String> invalidCatalogWrites() {

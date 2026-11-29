@@ -10,13 +10,13 @@ export default defineContentScript({
   main() {
     window.addEventListener('message', (event: MessageEvent<unknown>) => {
       if (event.source !== window || event.origin !== window.location.origin) return;
-      const message = event.data as { source?: string; type?: string; requestId?: string; items?: CartItem[] } | null;
-      if (!message || message.source !== APP_SOURCE || message.type !== 'stage-dunnes-cart') return;
+      const message = event.data as { source?: string; type?: string; requestId?: string; retailerCode?: string; items?: CartItem[] } | null;
+      if (!message || message.source !== APP_SOURCE || !['stage-dunnes-cart', 'stage-retailer-cart'].includes(message.type ?? '')) return;
       const respond = (ok: boolean, reason?: string) => window.postMessage({
-        source: EXTENSION_SOURCE, type: 'stage-result', requestId: message.requestId, ok, reason,
+        source: message.type === 'stage-dunnes-cart' ? EXTENSION_SOURCE : 'meal-planner-cart-helper', retailerCode: message.retailerCode, type: 'stage-result', requestId: message.requestId, ok, reason,
       }, window.location.origin);
       try {
-        chrome.runtime.sendMessage({ type: 'stage-dunnes-cart', items: message.items }, (response: { ok?: boolean; reason?: string } | undefined) => {
+        chrome.runtime.sendMessage({ type: message.type, retailerCode: message.retailerCode, items: message.items }, (response: { ok?: boolean; reason?: string } | undefined) => {
           const ok = !chrome.runtime.lastError && response?.ok === true;
           respond(ok, ok ? undefined : response?.reason ?? 'Chrome could not reach the extension worker.');
         });

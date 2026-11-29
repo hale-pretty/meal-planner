@@ -1,69 +1,104 @@
+import { isSampleShoppingRecipe } from '../shoppingRecipe'
 import { Link } from 'react-router'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useMealPlan } from '../useMealPlan'
-import type { GroceryStatus } from '../groceries'
+import type { GroceryStatus, SelectedProduct } from '../groceries'
 import { formatQuantity } from '../recipeQuantities'
 import { fetchOptions } from '../api/options'
-import { fetchProductMatches } from '../api/productMatches'
+import { fetchProductMatches, type ProductMatch } from '../api/productMatches'
 import { stageDunnesCart } from '../dunnesCartBridge'
+import { cartRetailers, isCartRetailer, stageRetailerCart, type CartRetailerCode } from '../retailerCartBridge'
 import { Badge, Icon } from './Design'
+
+const packDraftKey = (key: string, product: { retailerCode: string; productUrl: string }) => JSON.stringify([key, product.retailerCode, product.productUrl])
+const validPacks = (packs: number) => Number.isSafeInteger(packs) && packs >= 1 && packs <= 50
+function purchasePacks(product: ProductMatch | undefined, selected: SelectedProduct | undefined, draft?: string): number | null {
+  if (!product) return null
+  const packs = product.packsNeeded ?? (draft !== undefined && draft.trim() !== '' ? Number(draft) : selected?.confirmedPacks ?? 1)
+  return validPacks(packs) ? packs : null
+}
 
 export default function GroceriesPage() {
   const { selectedRecipe, servings, groceries, setGroceries, setSelectedProduct } = useMealPlan()
   const [retailerFilter, setRetailerFilter] = useState('')
   const [cartStatus, setCartStatus] = useState<string | null>(null)
   const [cartBusy, setCartBusy] = useState(false)
+  const [packDrafts, setPackDrafts] = useState<Record<string, string>>({})
   const retailerCode = retailerFilter || null
   const options = useQuery({ queryKey: ['options'], queryFn: ({ signal }) => fetchOptions(signal), retry: false, staleTime: 5 * 60 * 1000 })
   const items = groceries.filter((item) => item.status === 'needed').map(({ key, code, quantity, unit }) => ({ key, ingredientCode: code, quantity, unit }))
   const matches = useQuery({
-    queryKey: ['product-matches', retailerCode, items],
-    queryFn: ({ signal }) => fetchProductMatches({ items, retailerCode }, signal),
+    queryKey: ['product-matches', items],
+    queryFn: ({ signal }) => fetchProductMatches({ items, retailerCode: null }, signal),
     enabled: items.length > 0,
     retry: false,
   })
   const matchesByKey = new Map((matches.data?.items ?? []).map((item) => [item.key, item.products]))
-  const selectedDunnesItems = groceries.flatMap((grocery) => {
-    if (grocery.status !== 'needed' || grocery.selectedProduct?.retailerCode !== 'dunnes') return []
-    const product = (matchesByKey.get(grocery.key) ?? []).find((candidate) => candidate.productUrl === grocery.selectedProduct?.productUrl)
-    if (!product || product.packsNeeded === null || product.manualCheckRequired) return []
-    return [{ key: grocery.key, product, payload: { ingredientName: grocery.name, productName: product.name, productUrl: product.productUrl, packs: product.packsNeeded } }]
+  const purchases = groceries.filter(g => g.status === 'needed').map(grocery => {
+    const product = (matchesByKey.get(grocery.key) ?? []).find(p => p.productUrl === grocery.selectedProduct?.productUrl && p.retailerCode === grocery.selectedProduct?.retailerCode)
+    const packs = purchasePacks(product, grocery.selectedProduct, product ? packDrafts[packDraftKey(grocery.key, product)] : undefined)
+    return { grocery, product, packs }
   })
-  const bulkSelectable = retailerCode === 'dunnes' && matches.data
+  const complete = !matches.isFetching && !matches.isError && purchases.length > 0 && purchases.every(p => p.product && Number.isInteger(p.packs) && p.packs! >= 1 && p.packs! <= 50)
+  const grouped = new Map<string, { name: string; products: Map<string, { name: string; url: string; packs: number }> }>()
+  for (const { product, packs } of purchases) {
+    if (!product || !packs) continue
+    const store = grouped.get(product.retailerCode) ?? { name: product.retailerName, products: new Map() }
+    const previous = store.products.get(product.productUrl)
+    store.products.set(product.productUrl, { name: product.name, url: product.productUrl, packs: (previous?.packs ?? 0) + packs })
+    grouped.set(product.retailerCode, store)
+  }
+  const cartStores = retailerCode && isCartRetailer(retailerCode) ? [retailerCode] : [...new Set(purchases.map(p => p.grocery.selectedProduct?.retailerCode).filter((code): code is string => Boolean(code)))].filter(isCartRetailer)
+  const payloadFor = (code: CartRetailerCode) => [...(grouped.get(code)?.products.values() ?? [])].map(p => ({ ingredientName: p.name.slice(0, 120), productName: p.name, productUrl: p.url, packs: p.packs }))
+  const canTransfer = (code: CartRetailerCode) => {
+    const selected = purchases.filter(p => p.grocery.selectedProduct?.retailerCode === code)
+    const payload = payloadFor(code)
+    return matches.isSuccess && !matches.isFetching && payload.length > 0 && payload.length <= 50
+      && selected.every(p => p.product?.retailerCode === code && p.packs !== null && validPacks(p.packs)) && payload.every(p => validPacks(p.packs))
+  }
+  const bulkSelectable = (code: CartRetailerCode) => matches.data
     ? groceries.flatMap((grocery) => {
       if (grocery.status !== 'needed') return []
-      const candidates = matchesByKey.get(grocery.key) ?? []
+      const candidates = (matchesByKey.get(grocery.key) ?? []).filter(p => p.retailerCode === code)
       const selected = candidates.find((candidate) => candidate.productUrl === grocery.selectedProduct?.productUrl)
-      const product = selected && selected.packsNeeded !== null && !selected.manualCheckRequired
-        ? selected
-        : candidates.find((candidate) => candidate.packsNeeded !== null && !candidate.manualCheckRequired)
+      const eligible = (candidate: ProductMatch) => candidate.packsNeeded === null || validPacks(candidate.packsNeeded)
+      const product = selected && eligible(selected) ? selected : candidates.find(eligible)
       return product ? [{ key: grocery.key, product }] : []
     }) : []
-  const selectAllEligible = () => {
-    bulkSelectable.forEach(({ key, product }) => setSelectedProduct(key, { retailerCode: 'dunnes', productUrl: product.productUrl }))
+  const chooseProduct = (key: string, product: SelectedProduct | null) => {
+    setPackDrafts(drafts => Object.fromEntries(Object.entries(drafts).filter(([draftKey]) => JSON.parse(draftKey)[0] !== key)))
+    setSelectedProduct(key, product)
     setCartStatus(null)
   }
-  const sendToDunnes = async () => {
-    if (cartBusy) return
+  const selectAllEligible = (code: CartRetailerCode) => {
+    bulkSelectable(code).forEach(({ key, product }) => {
+      const current = groceries.find(g => g.key === key)?.selectedProduct
+      if (current?.retailerCode !== product.retailerCode || current.productUrl !== product.productUrl) chooseProduct(key, { retailerCode: product.retailerCode, productUrl: product.productUrl })
+    })
+    setCartStatus(null)
+  }
+  const sendToStore = async (code: CartRetailerCode) => {
+    if (cartBusy || !canTransfer(code)) return
+    const name = cartRetailers[code]
     setCartBusy(true)
-    setCartStatus('Sending your selected products to Dunnes…')
+    setCartStatus(`Sending your selected products to ${name}…`)
     try {
-      const result = await stageDunnesCart(selectedDunnesItems.map(({ payload }) => payload))
+      const result = await (code === 'dunnes' ? stageDunnesCart(payloadFor(code)) : stageRetailerCart(code, payloadFor(code)))
       setCartStatus(result.status === 'started'
-        ? 'Dunnes is open. Keep that tab open while the helper adds your products. When it says “Finished”, check your basket before checkout.'
+        ? `${name} is open. Keep that tab open while the helper adds your products. When it says “Finished”, check your basket before checkout.`
         : result.status === 'not-connected'
-          ? 'Dunnes Cart Helper isn’t connected. Enable or reload the extension, then refresh this page and try again.'
-          : result.reason ?? 'These products couldn’t be sent to Dunnes. Check your selections and try again.')
+          ? `Cart Helper isn’t connected for ${name}. Enable or reload the updated extension and allow access to this store, then refresh this page and try again.`
+          : result.reason ?? `These products couldn’t be sent to ${name}. Check your selections and try again.`)
     } finally {
       setCartBusy(false)
     }
   }
   const updateStatus = (key: string, status: GroceryStatus) => setGroceries((items) => items.map((item) => item.key === key ? { ...item, status: item.status === status ? 'needed' : status } : item))
   return <section className="grocery-page">
-    <Link to={selectedRecipe ? `/recipes/${selectedRecipe.code}` : '/'} className="back-link">← {selectedRecipe ? 'Back to recipe' : 'Back to meal ideas'}</Link>
+    <Link to={selectedRecipe ? `${isSampleShoppingRecipe(selectedRecipe) ? '/sample-recipes' : '/recipes'}/${selectedRecipe.code}` : '/'} className="back-link">← {selectedRecipe ? 'Back to recipe' : 'Back to meal ideas'}</Link>
     <div className="grocery-heading"><div><p className="eyebrow">BUY WHAT YOU NEED</p><h1 className="page-title">Shopping list</h1>
-    {selectedRecipe ? <p className="mt-2 text-muted">{selectedRecipe.name} · {servings ?? selectedRecipe.servings} {(servings ?? selectedRecipe.servings) === 1 ? 'serving' : 'servings'}</p> : <p className="mt-3 text-muted">Ingredients from your chosen recipe will appear here.</p>}
+    {selectedRecipe ? <p className="mt-2 text-muted">{selectedRecipe.name} · {isSampleShoppingRecipe(selectedRecipe) && selectedRecipe.servings === null ? `Original batch: ${selectedRecipe.originalYield}` : `${servings ?? selectedRecipe.servings} ${(servings ?? selectedRecipe.servings) === 1 ? 'serving' : 'servings'}`}</p> : <p className="mt-3 text-muted">Ingredients from your chosen recipe will appear here.</p>}
     </div><span className="grocery-heading-icon"><Icon name="bag" /></span></div>
     {groceries.length === 0 && <div className="panel empty-state"><span className="empty-icon"><Icon name="bag" /></span><h2>Your list starts with a recipe.</h2><p>Pick something you’d like to cook. Open the recipe and choose “Create shopping list”.</p><Link to="/" className="button-primary">Explore meal ideas <Icon name="arrow" /></Link></div>}
     {groceries.length > 0 && <>
@@ -76,37 +111,62 @@ export default function GroceriesPage() {
           {(options.data?.retailers ?? []).map((retailer) => <option key={retailer.code} value={retailer.code}>{retailer.name}</option>)}
         </select>
       </div>
-      {retailerCode === 'dunnes' && matches.data && <section aria-label="Dunnes cart actions" className="mt-5 rounded-xl bg-orange-wash p-4">
-        <h3 className="font-semibold text-ink">Dunnes cart</h3>
-        <p className="mt-1 text-sm text-ink">Choose products below, then add them to your Dunnes cart. Keep the Dunnes tab open while the helper adds the packs you need. If it pauses, check the extension popup. Review your basket before checkout.</p>
-        <div className="mt-3 flex flex-wrap gap-3">
-          <button type="button" onClick={selectAllEligible} disabled={bulkSelectable.length === 0} className="rounded-lg border border-primary px-3 py-2 text-sm font-semibold text-primary-hover disabled:cursor-not-allowed disabled:opacity-50">Choose products for me ({bulkSelectable.length})</button>
-          <button type="button" onClick={() => void sendToDunnes()} disabled={selectedDunnesItems.length === 0 || cartBusy} className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{cartBusy ? 'Adding products…' : `Add ${selectedDunnesItems.length} ${selectedDunnesItems.length === 1 ? 'product' : 'products'} to Dunnes cart`}</button>
-        </div>
-        {cartStatus && <p role="status" className="mt-3 text-sm text-ink">{cartStatus}</p>}
-        {selectedDunnesItems.length < groceries.filter((item) => item.status === 'needed' && item.selectedProduct?.retailerCode === 'dunnes').length && <p className="mt-2 text-sm text-amber-900">Some selected products need a quantity check and won’t be added automatically. Open their store links to check pack sizes and add them yourself.</p>}
+      {matches.data && cartStores.map(code => {
+        const name = cartRetailers[code]
+        const payload = payloadFor(code)
+        const eligible = bulkSelectable(code)
+        return <section key={code} aria-label={`${name} cart actions`} className="mt-5 rounded-xl bg-orange-wash p-4">
+          <h3 className="font-semibold text-ink">{name} cart</h3>
+          <p className="mt-1 text-sm text-ink">Choose products below, then add them to your {name} cart. Keep the {name} tab open while the helper adds the packs you need. Sign in at the store if needed. If it pauses, check the extension popup. Review your basket before checkout.</p>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <button type="button" onClick={() => selectAllEligible(code)} disabled={eligible.length === 0 || cartBusy} className="rounded-lg border border-primary px-3 py-2 text-sm font-semibold text-primary-hover disabled:cursor-not-allowed disabled:opacity-50">Choose products for me ({eligible.length})</button>
+            <button type="button" onClick={() => void sendToStore(code)} disabled={!canTransfer(code) || cartBusy} className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{cartBusy ? 'Adding products…' : `Add ${payload.length} ${payload.length === 1 ? 'product' : 'products'} to ${name} cart`}</button>
+          </div>
+          <p className="mt-3 text-sm">Add your selected {name} products now; the rest of your list can be shopped separately. Where we can’t calculate an amount, we use 1 pack by default. Adjust it below if needed.</p>
+          {!canTransfer(code) && purchases.some(p => p.grocery.selectedProduct?.retailerCode === code) && !matches.isFetching && <p className="mt-2 text-sm text-amber-900">Check your selected {name} products and quantities. The helper accepts up to 50 products and 1–50 packs per product.</p>}
+        </section>
+      })}
+      {cartStatus && <p role="status" className="mt-3 text-sm text-ink">{cartStatus}</p>}
+      {grouped.size > 0 && <section aria-label="Purchases by retailer" className="mt-5">
+        <h2 className="section-heading">Your purchases by store</h2>
+        <p className="mt-2 text-muted">{complete ? 'Every needed ingredient has a product and pack count.' : 'Choose the remaining products when you’re ready. Each store can be shopped separately.'}</p>
+        {[...grouped.entries()].map(([code, store]) => <div key={code} className="mt-4"><h3 className="font-semibold">{store.name}</h3>
+          <ul>{[...store.products.values()].map(p => <li key={p.url}><a className="source-link" href={p.url} target="_blank" rel="noreferrer">{p.name}</a> · {p.packs} {p.packs === 1 ? 'pack' : 'packs'}</li>)}</ul>
+        </div>)}
       </section>}
       <div className="list-section-heading"><h2>On your list</h2><Badge sage>{groceries.length} {groceries.length === 1 ? 'ingredient' : 'ingredients'}</Badge></div>
       {matches.isPending && items.length > 0 && <p role="status" className="mt-4 text-muted">Looking for products for your ingredients…</p>}
       {matches.isError && <div className="mt-4" role="alert"><p className="text-amber-900">We couldn’t load store products. Your shopping list is unchanged.</p><button type="button" onClick={() => void matches.refetch()} disabled={matches.isFetching} className="mt-2 font-semibold text-primary underline">{matches.isFetching ? 'Retrying…' : 'Retry products'}</button></div>}
       <ul aria-label="Grocery items" className="grocery-items">{groceries.map((item) => <li key={item.key} className={`grocery-item${item.status !== 'needed' ? ' is-handled' : ''}`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className={item.status !== 'needed' ? 'text-muted line-through' : 'text-ink'}>{formatQuantity(item.quantity)} {item.unit} {item.name}{item.form ? `, ${item.form}` : ''}</span>
+          <span className={item.status !== 'needed' ? 'text-muted line-through' : 'text-ink'}>{item.quantity === null ? `${item.name} — ${item.sourceText ?? 'Check recipe amount'}` : `${formatQuantity(item.quantity)} ${item.unit} ${item.name}`}{item.form && item.form !== 'As sold' ? `, ${item.form}` : ''}</span>
           <button type="button" aria-pressed={item.status === 'have-it'} onClick={() => updateStatus(item.key, 'have-it')} className="have-it-button">{item.status === 'have-it' ? 'Have it ✓' : 'Have it'}</button>
         </div>
         {item.status === 'needed' && matches.data && <div className="mt-3 space-y-3">
-          {(matchesByKey.get(item.key) ?? []).length === 0
-            ? <p className="text-sm text-muted">No store product listed for this ingredient. Keep it on your list to find when you shop.</p>
-            : (matchesByKey.get(item.key) ?? []).map((product) => {
-              const selected = item.selectedProduct?.productUrl === product.productUrl
+          {(matchesByKey.get(item.key) ?? []).filter(p => !retailerCode || p.retailerCode === retailerCode).length === 0
+            ? <p className="text-sm text-muted">No reviewed product matches this store filter. Try all supported retailers; if a product is unavailable, check another store before shopping.</p>
+            : (matchesByKey.get(item.key) ?? []).filter(p => !retailerCode || p.retailerCode === retailerCode).map((product) => {
+              const selected = item.selectedProduct?.productUrl === product.productUrl && item.selectedProduct.retailerCode === product.retailerCode
+              const draftKey = packDraftKey(item.key, product)
+              const draft = packDrafts[draftKey]
+              const effectivePacks = purchasePacks(product, item.selectedProduct, draft)
+              const invalidDraft = draft !== undefined && draft.trim() !== '' && !validPacks(Number(draft))
               return <article key={product.productUrl} className={`product-card${selected ? ' is-selected' : ''}`}>
                 <p className="font-semibold text-ink">{product.retailerName}: {product.name}</p>
-                <p className="mt-1 text-sm text-muted">{product.packLabel}{product.packsNeeded !== null ? ` · ${product.packsNeeded} pack${product.packsNeeded === 1 ? '' : 's'} needed` : ' · Check how much you need'}</p>
+                <p className="mt-1 text-sm text-muted">{product.packLabel}{product.packsNeeded !== null ? ` · ${product.packsNeeded} pack${product.packsNeeded === 1 ? '' : 's'} needed` : selected && effectivePacks === null ? ' · Check pack count' : ` · ${selected ? effectivePacks : 1} ${selected && effectivePacks !== 1 ? 'packs' : 'pack'}${!selected || item.selectedProduct?.confirmedPacks === undefined ? ' by default' : ''}`}</p>
                 <p className="mt-1 text-xs text-muted">Product link checked {product.verifiedOn}</p>
-                {product.manualCheckRequired && <p className="mt-2 text-sm text-amber-900">Check the pack size against your recipe quantity before buying.</p>}
+                {product.manualCheckRequired && <p className="mt-2 text-sm text-amber-900">We can’t calculate the exact amount from this recipe measure. We start with 1 pack; adjust it if needed.</p>}
+                {selected && (product.manualCheckRequired || product.packsNeeded === null) && <label className="mt-3 block font-medium">How many packs?
+                  <input aria-label={`How many packs of ${product.name}?`} type="number" min="1" max="50" step="1" aria-invalid={invalidDraft || undefined} value={draft ?? String(item.selectedProduct?.confirmedPacks ?? 1)}
+                    onChange={e => { const value = e.target.value; const n = Number(value); setPackDrafts(drafts => ({ ...drafts, [draftKey]: value })); setSelectedProduct(item.key, { retailerCode: product.retailerCode, productUrl: product.productUrl, ...(value.trim() !== '' && validPacks(n) ? { confirmedPacks: n } : {}) }); setCartStatus(null) }}
+                    onBlur={() => { if (draft?.trim() === '') setPackDrafts(drafts => ({ ...drafts, [draftKey]: '1' })) }}
+                    className="ml-3 w-24 rounded-lg border border-line-strong px-3 py-2" />
+                  <span className="mt-1 block text-sm font-normal text-muted">Recipe amount: {item.sourceText ?? `${item.quantity} ${item.unit}`}. Product pack: {product.packLabel}. Defaults to 1 pack if you leave it blank. You can choose 1–50 packs.</span>
+                  {invalidDraft && <span className="mt-1 block text-sm font-normal text-amber-900">Enter a whole number from 1 to 50, or leave blank to use 1 pack.</span>}
+                </label>}
                 <div className="mt-3 flex flex-wrap items-center gap-4">
                   <a href={product.productUrl} target="_blank" rel="noreferrer" className="font-semibold text-primary underline">View at {product.retailerName}</a>
-                  <button type="button" aria-pressed={selected} onClick={() => setSelectedProduct(item.key, selected ? null : { retailerCode: product.retailerCode, productUrl: product.productUrl })} className="product-select">{selected ? 'Selected ✓' : 'Choose product'}</button>
+                  <button type="button" aria-pressed={selected} onClick={() => chooseProduct(item.key, selected ? null : { retailerCode: product.retailerCode, productUrl: product.productUrl })} className="product-select">{selected ? 'Selected ✓' : 'Choose product'}</button>
                 </div>
               </article>
             })}

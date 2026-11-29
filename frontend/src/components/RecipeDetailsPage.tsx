@@ -1,3 +1,4 @@
+import { isSampleShoppingRecipe } from '../shoppingRecipe'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useState } from 'react'
 import { useMealPlan } from '../useMealPlan'
@@ -11,7 +12,7 @@ export default function RecipeDetailsPage() {
   const { suggestions, selectedRecipe, setSelectedRecipe, servings, setServings, groceries, setGroceries } = useMealPlan()
   const navigate = useNavigate()
   const recipe = suggestions?.recipes.find((item) => item.code === recipeCode)
-    ?? (selectedRecipe?.code === recipeCode ? selectedRecipe : undefined)
+    ?? (selectedRecipe?.code === recipeCode && !isSampleShoppingRecipe(selectedRecipe) ? selectedRecipe : undefined)
   const [servingsByRecipe, setServingsByRecipe] = useState<Record<string, string>>({})
   const [showReplaceDialog, setShowReplaceDialog] = useState(false)
 
@@ -28,7 +29,7 @@ export default function RecipeDetailsPage() {
   const ingredients = scaleIngredients(recipe.ingredients, recipe.servings, currentServings)
   const createChecklist = (replace = false) => {
     const replacing = selectedRecipe?.code !== recipe.code
-    const hasProgress = groceries.some((item) => item.status !== 'needed')
+    const hasProgress = groceries.some((item) => item.status !== 'needed' || item.selectedProduct)
     if (!replace && replacing && groceries.length > 0 && hasProgress) {
       setShowReplaceDialog(true)
       return
@@ -37,7 +38,7 @@ export default function RecipeDetailsPage() {
     setShowReplaceDialog(false)
     setSelectedRecipe(recipe)
     setServings(currentServings)
-    setGroceries(buildGroceryItems(recipe.ingredients, currentServings, recipe.servings, previous))
+    setGroceries(buildGroceryItems(recipe.ingredients, currentServings, recipe.servings, previous, currentServings !== servings))
     navigate('/groceries')
   }
   return <article className="recipe-detail">
@@ -53,7 +54,7 @@ export default function RecipeDetailsPage() {
           const value = Number(event.target.value)
           if (selectedRecipe?.code === recipe.code && Number.isInteger(value) && value >= 1 && value <= 8) {
             setServings(value)
-            setGroceries(buildGroceryItems(recipe.ingredients, value, recipe.servings, groceries))
+            setGroceries(buildGroceryItems(recipe.ingredients, value, recipe.servings, groceries, true))
           }
         }}
         className="w-20 rounded-lg border border-line-strong px-3 py-2" />

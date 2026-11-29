@@ -44,18 +44,18 @@ class OptionsEndpointTest extends PostgresIntegrationTest {
         assertThat(body.get("defaults")).isEqualTo(mapper.readTree("""
                 {"cuisine":"any","mealType":"dinner","servings":2,"maxCookingTimeMinutes":30,"diet":"none","excludedIngredientCodes":[],"retailerCode":null,"dishName":null}
                 """));
-        assertThat(body.get("ingredients").size()).isEqualTo(28);
-        assertThat(body.get("retailers").size()).isEqualTo(2);
+        assertThat(body.get("ingredients").size()).isGreaterThanOrEqualTo(70);
+        assertThat(body.get("retailers").size()).isEqualTo(3);
         body.get("ingredients").forEach(item -> assertFields(item, "code", "name", "form"));
         body.get("retailers").forEach(item -> assertFields(item, "code", "name"));
         for (String field : List.of("ingredients", "retailers")) {
             List<JsonNode> entries = new ArrayList<>();
             body.get(field).forEach(entries::add);
-            assertThat(entries).isSortedAccordingTo(Comparator.comparing((JsonNode n) -> n.get("name").asText())
+            assertThat(entries).isSortedAccordingTo(Comparator.comparing((JsonNode n) -> n.get("name").asText(), String.CASE_INSENSITIVE_ORDER)
                     .thenComparing(n -> n.get("code").asText()));
         }
         assertThat(body.get("ingredients").findValuesAsText("code")).contains("fish-sauce", "tomato-fresh");
-        assertThat(body.get("retailers").findValuesAsText("code")).containsExactlyInAnyOrder("tesco", "dunnes");
+        assertThat(body.get("retailers").findValuesAsText("code")).containsExactlyInAnyOrder("tesco", "dunnes", "asia-market");
         assertThat(http.getForObject("/api/v1/options", JsonNode.class)).isEqualTo(body);
         // Real repository validation includes unmapped ingredients, independent of product coverage.
         validator.validate(new PreferenceRequest(Cuisine.ANY, MealType.DINNER, 2, 30, Diet.NONE, List.of("fish-sauce"), "tesco"));

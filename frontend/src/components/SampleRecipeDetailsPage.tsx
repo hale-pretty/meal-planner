@@ -1,6 +1,10 @@
+import { useState } from 'react'
+import { useMealPlan } from '../useMealPlan'
+import { buildGroceryItems } from '../groceries'
+import Modal from './Modal'
 import { useQuery } from '@tanstack/react-query'
-import { Link, useParams } from 'react-router'
-import { fetchSampleRecipe, originalYield, type SampleIngredientGroup, type SampleStep } from '../api/sampleRecipes'
+import { Link, useNavigate, useParams } from 'react-router'
+import { fetchSampleRecipe, fetchSampleShoppingRecipe, originalYield, type SampleIngredientGroup, type SampleStep } from '../api/sampleRecipes'
 import { Badge, Icon } from './Design'
 
 function IngredientGroups({ groups }: { groups: SampleIngredientGroup[] }) {
@@ -21,6 +25,20 @@ function Instructions({ steps }: { steps: SampleStep[] }) {
 
 export default function SampleRecipeDetailsPage() {
   const { recipeCode = '' } = useParams()
+  const navigate = useNavigate()
+  const { selectedRecipe, setSelectedRecipe, servings, setServings, groceries, setGroceries } = useMealPlan()
+  const [replace, setReplace] = useState(false)
+  const [desiredServings, setDesiredServings] = useState<number | null>(null)
+  const shopping = useQuery({ queryKey: ['sample-shopping', recipeCode], queryFn: ({ signal }) => fetchSampleShoppingRecipe(recipeCode, signal), retry: false, staleTime: 5 * 60_000 })
+  const createList = (confirmed = false) => {
+    if (!shopping.data) return
+    if (!confirmed && selectedRecipe?.code !== recipeCode && groceries.some(i => i.status !== 'needed' || i.selectedProduct)) { setReplace(true); return }
+    const recipe = shopping.data
+    const count = recipe.servings === null ? null : desiredServings ?? (selectedRecipe?.code === recipeCode ? servings : null) ?? recipe.servings
+    setSelectedRecipe(recipe); setServings(count)
+    setGroceries(buildGroceryItems(recipe.ingredients, count ?? 1, recipe.servings ?? 1, selectedRecipe?.code === recipeCode ? groceries : [], count !== servings))
+    setReplace(false); navigate('/groceries')
+  }
   const query = useQuery({ queryKey: ['sample-recipe', recipeCode], queryFn: ({ signal }) => fetchSampleRecipe(recipeCode, signal), retry: false, staleTime: 5 * 60_000 })
   const back = <Link to="/" className="back-link">← Back to meal ideas</Link>
   if (query.isPending) return <>{back}<p role="status" className="panel">Loading sample recipe…</p></>
@@ -43,6 +61,17 @@ export default function SampleRecipeDetailsPage() {
       </dl>
       <p className="mt-3 text-sm text-muted">{recipe.times.resting_marinating.source_note}</p>
     </header>
+    <section className="panel mt-6" aria-label="Shop for this recipe">
+      <h2 className="section-heading">Shop for this recipe</h2>
+      {shopping.isPending ? <p role="status">Loading shopping quantities…</p> : shopping.isError ? <div role="alert"><p>{shopping.error.message}</p><button className="sample-button" onClick={() => void shopping.refetch()}>Retry shopping quantities</button></div> : <>
+        <p className="mt-2 text-muted">Verified product choices across Dunnes, Tesco and Asia Market. Some source measures need you to confirm how many packs to buy.</p>
+        {shopping.data.servings !== null ? <label className="mt-4 block">Servings<input aria-label="Servings" type="number" min="1" max="8" step="1" value={desiredServings ?? (selectedRecipe?.code === recipeCode ? servings : null) ?? shopping.data.servings} onChange={e => { const n = Number(e.target.value); if (Number.isInteger(n) && n >= 1 && n <= 8) setDesiredServings(n) }} /></label>
+          : <p className="mt-2 text-muted">Shopping for the original batch: {shopping.data.originalYield}. No serving conversion has been inferred.</p>}
+        {shopping.data.notes.map(note => <p key={note} className="mt-2 text-sm text-muted">{note}</p>)}
+        <button className="button-primary mt-4" onClick={() => createList()}>Create shopping list</button>
+      </>}
+    </section>
+    {replace && <Modal onClose={() => setReplace(false)} labelledBy="replace-sample-list" describedBy="replace-sample-description"><h2 id="replace-sample-list">Replace shopping list?</h2><p id="replace-sample-description">Your product choices and “Have it” marks will be cleared.</p><button onClick={() => setReplace(false)}>Cancel</button><button className="button-primary" onClick={() => createList(true)}>Replace list</button></Modal>}
     <div className="recipe-content-grid"><section className="panel ingredient-panel" aria-labelledby="sample-ingredients-heading">
       <p className="eyebrow">WHAT YOU’LL NEED</p><h2 id="sample-ingredients-heading" className="section-heading">Ingredients</h2>
       <IngredientGroups groups={recipe.ingredient_groups} />

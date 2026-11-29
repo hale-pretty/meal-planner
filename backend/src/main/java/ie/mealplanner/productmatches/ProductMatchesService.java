@@ -39,9 +39,9 @@ public class ProductMatchesService {
     }
 
     private ProductMatchesResponse.ProductMatch match(ProductMatchesRequest.Item item, Product product) {
-        BigDecimal required = toCanonical(item.quantity(), item.unit());
+        BigDecimal required = item.quantity() == null ? null : toCanonical(item.quantity(), item.unit());
         BigDecimal pack = product.getPackQuantity();
-        boolean compatible = pack != null && product.getPackUnit() != null
+        boolean compatible = required != null && pack != null && product.getPackUnit() != null
                 && dimension(item.unit()).equals(dimension(product.getPackUnit().name()));
         Long packs = compatible ? required.divide(pack, 0, RoundingMode.CEILING).longValueExact() : null;
         return new ProductMatchesResponse.ProductMatch(product.getRetailer().getCode(), product.getRetailer().getName(),

@@ -140,15 +140,15 @@ The request deadline in the browser is 35 seconds. Clearing data or unmounting c
 
 Run `npm test`, `npm run build`, and `npm run lint` for automated checks. The backend guide includes the manual real-provider check selected for T14. Automated browser verification uses intercepted API responses so it can exercise live success, rate-limit recovery, explicit samples, serving scaling and checklist restoration without provider traffic.
 
-## Source recipe library
+## Source recipe shopping
 
-**Browse sample recipes** uses the main meal preferences to request matches from the 90-record library. The main form offers 13 cuisines plus Any cuisine and an optional dish name (English/native names, accent-insensitive). Meal type and maximum published time also filter sample results. No second filter form or separate sample navigation is shown; `/sample-recipes` redirects to the main form.
+**Browse sample recipes** uses the main preferences and returns only recipes whose required purchases have reviewed coverage. Open a dish and choose **Create shopping list**; original measurements, source links and instructions remain visible. Recipes with explicit reviewed servings can be scaled; other recipes shop for their original batch. Optional extras are omitted from the default list, and source-supported alternatives/component batches are explained before creating it.
 
-Results are paginated and open `/sample-recipes/:recipeCode`, where direct links and refresh work. Details display original yields, measures, instructions, accompaniment batches and source attribution. The main preferences and results remain available when returning from details. Changed preferences are marked until the next request. Dish names persist with the visitor preferences and are also sent to live generation.
+The grocery page shows verified products from Dunnes, Tesco and Asia Market. A store filter changes visible choices; selected purchases from other stores remain in the grouped summary. Compatible quantities get calculated pack counts. Uncertain measures show the recipe amount, product pack label and **How many packs?** field (1–50), defaulting to **1 pack** when not adjusted or left blank. User adjustments are saved with the chosen product and invalidated after relevant quantity/serving/product changes. Unknown quantities are never encoded as fabricated zero/one amounts.
 
-Sample quantities keep the original portions, without serving scaling or retailer shopping lists. Unverified diet/exclusion requests return an explanatory empty result. Choose Any time to include recipes without a published total; they cannot match a specific time limit.
+Each store transfer checks only that store’s selected products; unselected ingredients and purchases at other stores do not block it. Bulk selection chooses products from the selected store only, including products using the one-pack default. Invalid entered counts and the helper’s limits (50 products, 1–50 packs per product) still block that store’s transfer. Dunnes, Tesco and Asia Market each have a cart action using the updated extension. Mixed-store selections show separate cart actions even under the all-retailers filter. Finish or clear the current extension queue before starting another store. Reload the extension and grant the new site permissions after updating. Storage version 4 migrates versions 1–3 while preserving preferences, lists and product choices. Sample recipe links return to their correct detail route after restoration.
 
-Tests cover the single-form request flow, preference persistence, stale results, pagination, source details and error states.
+Tests cover sample-to-shopping flow, manual confirmations, mixed-store grouping, storage restoration, quantity aggregation and per-store payload staging. No real retailer basket changes occur in automated tests.
 
 ## Expanded meal preferences
 

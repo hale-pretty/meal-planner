@@ -18,6 +18,12 @@ public class SampleRecipesController {
     @GetMapping
     public List<SampleRecipeSummary> list() { return library.summaries(); }
 
+    @GetMapping("/{code}/shopping")
+    public ResponseEntity<ShoppingRecipe> shopping(@PathVariable String code) {
+        var recipe = library.shopping(code);
+        return recipe == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(recipe);
+    }
+
     @GetMapping("/{code}")
     public ResponseEntity<JsonNode> detail(@PathVariable String code) {
         JsonNode recipe = library.find(code);

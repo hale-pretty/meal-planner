@@ -1,3 +1,4 @@
+import { retailerForUrl, RETAILER_NAMES } from '../src/retailers';
 import { defineBackground } from 'wxt/utils/define-background';
 import { EMPTY_QUEUE, type CartQueue, type ExtensionMessage } from '../src/types';
 import { getItemRejection, isLocalAppUrl, isSameProductPage } from '../src/validation';
@@ -6,7 +7,8 @@ const STORAGE_KEY = 'mealPlannerDunnesQueue';
 
 async function getQueue(): Promise<CartQueue> {
   const stored = await chrome.storage.session.get(STORAGE_KEY);
-  return (stored[STORAGE_KEY] as CartQueue | undefined) ?? structuredClone(EMPTY_QUEUE);
+  const queue = (stored[STORAGE_KEY] as CartQueue | undefined) ?? structuredClone(EMPTY_QUEUE);
+  return { ...queue, retailerCode: queue.retailerCode ?? (queue.items[0] ? retailerForUrl(queue.items[0].productUrl) : null) };
 }
 
 async function saveQueue(queue: CartQueue): Promise<void> {
@@ -32,11 +34,14 @@ async function advanceAfterAttempt(queue: CartQueue, tabId: number) {
 }
 
 export default defineBackground(() => {
+  let staging = false;
   chrome.runtime.onMessage.addListener((rawMessage: unknown, sender, sendResponse) => {
     const message = rawMessage as ExtensionMessage;
     if (!message || typeof message.type !== 'string') return;
 
-    if (message.type === 'stage-dunnes-cart') {
+    if (message.type === 'stage-dunnes-cart' || message.type === 'stage-retailer-cart') {
+      const retailer = message.type === 'stage-dunnes-cart' ? 'dunnes' : message.retailerCode;
+      if (!Object.hasOwn(RETAILER_NAMES, retailer)) { sendResponse({ ok: false, reason: 'Choose a supported store.' }); return; }
       const items = message.items;
       if (!isLocalAppUrl(sender.tab?.url)) {
         sendResponse({ ok: false, reason: 'The request did not come from a local Meal Planner tab.' });
@@ -46,22 +51,25 @@ export default defineBackground(() => {
         sendResponse({ ok: false, reason: 'The selected product list is empty or too large.' });
         return;
       }
-      const invalidIndex = items.findIndex((item) => getItemRejection(item) !== null);
+      const invalidIndex = items.findIndex((item) => getItemRejection(item, retailer) !== null);
       if (invalidIndex !== -1) {
-        sendResponse({ ok: false, reason: `Product ${invalidIndex + 1}: ${getItemRejection(items[invalidIndex])}` });
+        sendResponse({ ok: false, reason: `Product ${invalidIndex + 1}: ${getItemRejection(items[invalidIndex], retailer)}` });
         return;
       }
+      if (staging) { sendResponse({ ok: false, reason: 'A shopping list is being started. Please wait.' }); return; }
+      staging = true;
       void (async () => {
         try {
+          if ((await getQueue()).started) { sendResponse({ ok: false, reason: 'A shopping list is already in progress. Finish it or clear it in the helper before starting another store.' }); return; }
           const safeItems = items as CartQueue['items'];
           const tab = await chrome.tabs.create({ url: 'about:blank', active: true });
-          const queue: CartQueue = { items: safeItems, states: safeItems.map(() => 'pending'), index: 0, tabId: tab.id ?? null, started: true };
+          const queue: CartQueue = { retailerCode: retailer, items: safeItems, states: safeItems.map(() => 'pending'), index: 0, tabId: tab.id ?? null, started: true };
           await saveQueue(queue);
           if (tab.id !== undefined) await chrome.tabs.update(tab.id, { url: safeItems[0].productUrl });
           sendResponse({ ok: true });
         } catch {
-          sendResponse({ ok: false, reason: 'Chrome could not open a Dunnes product tab.' });
-        }
+          sendResponse({ ok: false, reason: `Chrome could not open a ${RETAILER_NAMES[retailer]} product tab.` });
+        } finally { staging = false; }
       })();
       return true;
     }
@@ -119,6 +127,7 @@ export default defineBackground(() => {
       return true;
     }
     if (message.type === 'finish-current-item') {
+      if (!['manual', 'attempted'].includes(message.result)) { sendResponse({ ok: false }); return; }
       void (async () => {
         const queue = await getQueue();
         if (!matchesCurrentPage(queue, sender) || queue.states[queue.index] !== 'adding') return sendResponse({ ok: false });
@@ -135,7 +144,9 @@ export default defineBackground(() => {
     if (message.type === 'continue-after-manual') {
       void (async () => {
         const queue = await getQueue();
-        if (sender.id !== chrome.runtime.id || (sender.tab && sender.tab.id !== queue.tabId) || !queue.started || queue.states[queue.index] !== 'manual' || queue.tabId === null) return sendResponse({ ok: false });
+        const fromHelperPage = sender.id === chrome.runtime.id && sender.url?.startsWith(chrome.runtime.getURL(''));
+        const fromQueueTab = sender.id === chrome.runtime.id && sender.tab?.id === queue.tabId;
+        if ((!fromHelperPage && !fromQueueTab) || !queue.started || queue.states[queue.index] !== 'manual' || queue.tabId === null) return sendResponse({ ok: false });
         const tab = await chrome.tabs.get(queue.tabId).catch(() => null);
         if (tab?.id === undefined || !isSameProductPage(tab.url, queue.items[queue.index].productUrl)) return sendResponse({ ok: false });
         queue.states[queue.index] = 'manually-reviewed';

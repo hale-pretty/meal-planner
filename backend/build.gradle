@@ -47,6 +47,10 @@ tasks.named('processResources') {
         include 'manifest.json', 'records/*.json'
         into 'recipes'
     }
+    from('../data/shopping') {
+        include 'catalog.json', 'recipes.json'
+        into 'shopping'
+    }
 }
 
 // Local development only: read data, never execute .env as a shell script.

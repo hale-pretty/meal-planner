@@ -29,6 +29,17 @@ public record IngredientPolicy(boolean vegetarian, boolean vegan, Set<String> un
         add(result, true, false, Set.of("G", "KG"), "butter", "cheddar-cheese");
         add(result, true, false, Set.of("ML", "L"), "milk-whole");
         add(result, true, false, Set.of("EACH"), "egg-whole");
+        try (var stream = new org.springframework.core.io.ClassPathResource("shopping/catalog.json").getInputStream()) {
+            var catalog = new com.fasterxml.jackson.databind.ObjectMapper().readTree(stream);
+            for (var item : catalog.required("ingredients")) {
+                var units = new java.util.HashSet<String>();
+                item.required("units").forEach(unit -> units.add(unit.asText()));
+                result.put(item.required("code").asText(), new IngredientPolicy(
+                        item.path("vegetarian").asBoolean(false), item.path("vegan").asBoolean(false), Set.copyOf(units)));
+            }
+        } catch (java.io.IOException exception) {
+            throw new IllegalStateException("Could not load reviewed ingredient policies", exception);
+        }
         return Map.copyOf(result);
     }
 

@@ -33,17 +33,21 @@ class SampleSuggestionProviderTest {
                 Diet.NONE, List.of(), null, "phở gà")).sampleRecipes()).isEmpty();
     }
 
-    @Test void anyTimeKeepsRecipesWhoseSourcesDoNotPublishATotal() {
+    @Test void archivedRecipesStayOutEvenWithAnyTime() {
         var response = provider.suggest(new PreferenceRequest(Cuisine.IRISH, MealType.DINNER, 2, 0,
                 Diet.NONE, List.of(), null, "scallion mashed potatoes"));
-        assertThat(response.sampleRecipes()).extracting(SampleRecipeSummary::code).containsExactly("ie-scallion-mashed-potatoes");
-        assertThat(response.sampleRecipes().getFirst().totalTimeMinutes()).isNull();
+        assertThat(response.sampleRecipes()).isEmpty();
     }
 
-    @Test void unverifiedDietAndExclusionRequestsNeverReturnMisleadingMatches() {
-        assertThat(provider.suggest(new PreferenceRequest(Cuisine.ANY, MealType.DINNER, 2, 30,
-                Diet.VEGAN, List.of(), null)).sampleRecipes()).isEmpty();
-        assertThat(provider.suggest(new PreferenceRequest(Cuisine.ANY, MealType.DINNER, 2, 30,
-                Diet.NONE, List.of("potato-fresh"), null)).sampleRecipes()).isEmpty();
+    @Test void dietAndExclusionsApplyToReviewedShoppingIngredients() {
+        var vegetarian = provider.suggest(new PreferenceRequest(Cuisine.ANY, MealType.BREAKFAST, 2, 0,
+                Diet.VEGETARIAN, List.of(), null));
+        assertThat(vegetarian.sampleRecipes()).isNotEmpty();
+        for (var summary : vegetarian.sampleRecipes()) {
+            assertThat(library.shopping(summary.code()).ingredients()).allSatisfy(i ->
+                    assertThat(ie.mealplanner.suggestions.live.IngredientPolicy.forCode(i.code()).permits(Diet.VEGETARIAN)).isTrue());
+        }
+        assertThat(provider.suggest(new PreferenceRequest(Cuisine.VIETNAMESE, MealType.DINNER, 2, 0,
+                Diet.NONE, List.of("chicken-whole-raw"), null)).sampleRecipes()).isEmpty();
     }
 }

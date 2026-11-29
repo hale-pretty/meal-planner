@@ -16,7 +16,7 @@ import ie.mealplanner.catalog.IngredientRepository;
 public class LiveGenerationConfiguration {
     @Bean
     LiveSuggestionProvider liveSuggestionProvider(Environment environment, IngredientRepository ingredients,
-            ObjectMapper mapper, RestClient.Builder restClients) {
+            ObjectMapper mapper, RestClient.Builder restClients, ie.mealplanner.catalog.ProductRepository products) {
         String provider = required(environment, "meal-planner.live.provider");
         String prefix;
         String baseUrl;
@@ -41,7 +41,7 @@ public class LiveGenerationConfiguration {
             factory.setReadTimeout(timeout);
             return configuredClient.clone().requestFactory(factory).build();
         }, mapper, model);
-        return new LiveSuggestionProvider(ingredients, recipes);
+        return new LiveSuggestionProvider(ingredients, recipes, products);
     }
 
     private static String required(Environment environment, String property) {
