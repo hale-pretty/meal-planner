@@ -1,0 +1,467 @@
+{
+  "schema_version": "1.0.0",
+  "id": "vn-pork-stuffed-tofu-in-tomato-sauce",
+  "name": "Pork-stuffed tofu in tomato sauce",
+  "native_name": "Đậu hũ dồn thịt sốt cà chua",
+  "collection": "Vietnamese",
+  "cuisine": "Vietnamese",
+  "country_code": "VN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Vietnamese diaspora family preparation published by Hungry Huy.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "hungry-huy",
+    "url": "https://www.hungryhuy.com/pork-stuffed-tofu-in-tomato-sauce/",
+    "author": "Hungry Huy",
+    "title": "Pork-Stuffed Tofu In Tomato Sauce (Đậu Hũ Dồn Thịt Sốt Cà Chua)",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Hungry Huy; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "5a0cac898571d8df90dac2e0d01ece4e9cfbd0dc4e485242ea0aea0b0663b228",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "4"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT10M",
+      "minutes": 10
+    },
+    "cooking": {
+      "source_text": "PT15M",
+      "minutes": 15
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT25M",
+      "minutes": 25
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "1 lb firm tofu block",
+          "source_quantity_text": "1 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "tofu-firm",
+            "source_name": "firm tofu block",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "or pre-fried tofu!",
+          "optional": false,
+          "alternative_notes": "or pre-fried tofu!",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "1 stalk green onion",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "scallion-fresh",
+            "source_name": "stalk green onion",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "chopped",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Tomato Sauce",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "5 medium Roma tomatoes",
+          "source_quantity_text": "5",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 5.0,
+            "maximum": 5.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "tomato-roma-fresh",
+            "source_name": "medium Roma tomatoes",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "quartered",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "1 tbsp tomato paste",
+          "source_quantity_text": "1 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "tomato-paste",
+            "source_name": "tomato paste",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i3",
+          "source_text": "1/2 tsp fish sauce",
+          "source_quantity_text": "1/2 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "fish-sauce",
+            "source_name": "fish sauce",
+            "catalog_code": "fish-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i4",
+          "source_text": "1 tsp salt",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i5",
+          "source_text": "2 tsp sugar",
+          "source_quantity_text": "2 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i6",
+          "source_text": "1/2 c water",
+          "source_quantity_text": "1/2 c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Filling",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g3-i1",
+          "source_text": "1/2 lb ground pork",
+          "source_quantity_text": "1/2 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "pork-mince-raw",
+            "source_name": "ground pork",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "ground",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i2",
+          "source_text": "1/2 tsp salt",
+          "source_quantity_text": "1/2 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i3",
+          "source_text": "1 tsp sugar",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i4",
+          "source_text": "1/2 tsp pepper",
+          "source_quantity_text": "1/2 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "pepper-unspecified",
+            "source_name": "pepper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i5",
+          "source_text": "1/8 tsp MSG (monosodium glutamate)",
+          "source_quantity_text": "1/8 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.125,
+            "maximum": 0.125
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "msg",
+            "source_name": "MSG (monosodium glutamate)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i6",
+          "source_text": "1/4 c chopped onion",
+          "source_quantity_text": "1/4 c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.25,
+            "maximum": 0.25
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "onion-fresh",
+            "source_name": "chopped onion",
+            "catalog_code": "onion-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Extras",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g4-i1",
+          "source_text": "oil for deep frying",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "neutral-frying-oil-choice",
+            "source_name": "oil for deep frying",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Dry and fry tofu pieces or use pre-fried tofu. Mix all filling ingredients, slit tofu and fill the pockets."
+    },
+    {
+      "number": 2,
+      "text": "Place stuffed tofu, quartered tomatoes and all sauce ingredients in a pot. Boil, then simmer about 10 minutes, turning gently midway, until tomatoes soften and pork filling is cooked through. Add chopped scallion for the final few minutes."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g2-i1",
+    "g2-i2",
+    "g3-i1"
+  ],
+  "defining_techniques": [
+    "simmering",
+    "boiling",
+    "frying",
+    "sautéing",
+    "mixing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i1",
+      "source_note": "or pre-fried tofu!"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 15
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": []
+  }
+}

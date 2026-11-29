@@ -1,0 +1,577 @@
+{
+  "schema_version": "1.0.0",
+  "id": "vn-green-mango-and-shrimp-salad",
+  "name": "Green mango and shrimp salad",
+  "native_name": "Gỏi xoài",
+  "collection": "Vietnamese",
+  "cuisine": "Vietnamese",
+  "country_code": "VN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Vietnamese diaspora family preparation published by Hungry Huy.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "hungry-huy",
+    "url": "https://www.hungryhuy.com/vietnamese-green-mango-salad-with-shrimp-goi-xoai/",
+    "author": "Huy Vu",
+    "title": "Vietnamese Mango Salad w/ Shrimp (Gỏi Xoài)",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Huy Vu; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "9f4777501d99756fbb175489a7cb5a1847b66df75494e9e4eedc634d081dc5f2",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "4"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT30M",
+      "minutes": 30
+    },
+    "cooking": {
+      "source_text": null,
+      "minutes": null
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT30M",
+      "minutes": 30
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "1 large unripened mango",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "mango-green-fresh",
+            "source_name": "large unripened mango",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "about 1.5 pounds with the seed, julienned",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "1 carrot",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "carrot-fresh",
+            "source_name": "carrot",
+            "catalog_code": "carrot-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "mainly for color, julienned",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "1 cup daikon",
+          "source_quantity_text": "1 cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "daikon-fresh",
+            "source_name": "daikon",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "julienned",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "1 cucumber",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "cucumber",
+            "source_name": "cucumber",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "seeded and julienned",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "1/2 lb medium shrimp",
+          "source_quantity_text": "1/2 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "shrimp-raw",
+            "source_name": "medium shrimp",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "31/35 or 36/40 size",
+          "optional": false,
+          "alternative_notes": "31/35 or 36/40 size",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "red onion",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "onion-red-fresh",
+            "source_name": "red onion",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "raw",
+          "preparation": "raw and thinly sliced (optional)",
+          "optional": true,
+          "alternative_notes": "raw and thinly sliced (optional)",
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Herbs & Garnish (all optional)",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "shrimp chips",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "shrimp-chips",
+            "source_name": "shrimp chips",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "deep fried shallots",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "shallot-fried",
+            "source_name": "deep fried shallots",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i3",
+          "source_text": "roasted peanuts",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "peanut-roasted",
+            "source_name": "roasted peanuts",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "crushed",
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i4",
+          "source_text": "mint",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "mint-fresh",
+            "source_name": "mint",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "thai basil, cilantro, stems removed and roughly chopped",
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Dressing:",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g3-i1",
+          "source_text": "1/3 c sugar",
+          "source_quantity_text": "1/3 c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.3333333333333333,
+            "maximum": 0.3333333333333333
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i2",
+          "source_text": "1/3 c fish sauce",
+          "source_quantity_text": "1/3 c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.3333333333333333,
+            "maximum": 0.3333333333333333
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "fish-sauce",
+            "source_name": "fish sauce",
+            "catalog_code": "fish-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i3",
+          "source_text": "1/3 c lime juice",
+          "source_quantity_text": "1/3 c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.3333333333333333,
+            "maximum": 0.3333333333333333
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "lime-juice",
+            "source_name": "lime juice",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i4",
+          "source_text": "1/2 c water",
+          "source_quantity_text": "1/2 c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i5",
+          "source_text": "sliced Thai chiles",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "thai-chile",
+            "source_name": "sliced Thai chiles",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Method-only ingredients",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g4-i1",
+          "source_text": "vinegar",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "vinegar",
+            "source_name": "vinegar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "equal parts with water and sugar for quick pickling; method only",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i2",
+          "source_text": "sugar",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "equal part for quick pickling; additional to dressing",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i3",
+          "source_text": "water",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "equal part for quick pickling and for boiling shrimp",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i4",
+          "source_text": "1 tsp salt",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "for boiling shrimp",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Peel, deseed and julienne mango and vegetables. If not using prepared pickles, cover carrot and daikon with equal parts water, vinegar and sugar for 40 minutes; add cucumber for the last 20 and drain."
+    },
+    {
+      "number": 2,
+      "text": "Peel and devein shrimp after thawing; boil in water with 1 tsp salt until pink and opaque, then chill over ice."
+    },
+    {
+      "number": 3,
+      "text": "Stir dressing ingredients together. Toss mango, drained vegetables, shrimp and optional onion with dressing to taste. Finish with optional herbs, peanuts, shallots and shrimp chips."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g1-i5"
+  ],
+  "defining_techniques": [
+    "boiling",
+    "mixing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i5",
+      "source_note": "31/35 or 36/40 size"
+    },
+    {
+      "ingredient_id": "g1-i6",
+      "source_note": "raw and thinly sliced (optional)"
+    },
+    {
+      "ingredient_id": "g2-i1",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g2-i2",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g2-i3",
+      "source_note": "crushed"
+    },
+    {
+      "ingredient_id": "g2-i4",
+      "source_note": "thai basil, cilantro, stems removed and roughly chopped"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 15
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Quick-pickle liquids and shrimp-cooking salt are specified only in the method.",
+      "One or more card times are absent; null is not zero. Method durations remain in instructions."
+    ]
+  }
+}

@@ -1,0 +1,530 @@
+{
+  "schema_version": "1.0.0",
+  "id": "kr-kimchi-fried-rice",
+  "name": "Kimchi fried rice",
+  "native_name": "김치볶음밥",
+  "collection": "Other Asian",
+  "cuisine": "Korean",
+  "country_code": "KR",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Regional attribution is retained only where the selected source supports it.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "korean-bapsang",
+    "url": "https://www.koreanbapsang.com/kimchi-fried-rice-kimchi-bokkeum-bap/",
+    "author": "Hyosun",
+    "title": "Kimchi Fried Rice",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Hyosun; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "d58ca4d4d346b547596adc277eada7c2c5cef25ee60bd0bfc165fcc60111bcbf",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "2"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT10M",
+      "minutes": 10
+    },
+    "cooking": {
+      "source_text": "PT15M",
+      "minutes": 15
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT25M",
+      "minutes": 25
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "2.5 cups cooked rice",
+          "source_quantity_text": "2.5 cups",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.5,
+            "maximum": 2.5
+          },
+          "unit": "cups",
+          "identity": {
+            "proposed_id": "rice-cooked",
+            "source_name": "cooked rice",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "cooked",
+          "preparation": "Note 1",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "3/4 cup diced kimchi",
+          "source_quantity_text": "3/4 cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.75,
+            "maximum": 0.75
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "kimchi",
+            "source_name": "diced kimchi",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "Note 2",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "1/4 medium onion, diced",
+          "source_quantity_text": "1/4",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.25,
+            "maximum": 0.25
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "onion-fresh",
+            "source_name": "medium onion, diced",
+            "catalog_code": "onion-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "1 scallion, chopped",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "scallion-fresh",
+            "source_name": "scallion, chopped",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "oil for stir-frying",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "neutral-frying-oil-choice",
+            "source_name": "oil for stir-frying",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "3 tablespoons (or 4) kimchi juice",
+          "source_quantity_text": "3 tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "kimchi-juice",
+            "source_name": "(or 4) kimchi juice",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "Note 3",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "1 tablespoon soy sauce",
+          "source_quantity_text": "1 tablespoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "soy-sauce",
+            "source_name": "soy sauce",
+            "catalog_code": "soy-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i8",
+          "source_text": "1 tablespoon gochujang (Korean chili pepper paste)",
+          "source_quantity_text": "1 tablespoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "gochujang",
+            "source_name": "gochujang (Korean chili pepper paste)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "Note 4",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i9",
+          "source_text": "1 tablespoon sesame oil",
+          "source_quantity_text": "1 tablespoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "sesame-oil",
+            "source_name": "sesame oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i10",
+          "source_text": "1/2 teaspoon optional sugar",
+          "source_quantity_text": "1/2 teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "optional sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "if kimchi is very sour",
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i11",
+          "source_text": "salt and pepper to taste",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "salt-and-pepper-choice",
+            "source_name": "salt and pepper to taste",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Variations",
+      "choice_set": "protein-variation",
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "4 ounces bacon, ham, spam, pork, beef, chicken, etc.",
+          "source_quantity_text": "4 ounces",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": "ounces",
+          "identity": {
+            "proposed_id": "kimchi-rice-protein-choice",
+            "source_name": "bacon, ham, spam, pork, beef, chicken, etc.",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "1 can canned tuna (drained)",
+          "source_quantity_text": "1 can",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "can",
+          "identity": {
+            "proposed_id": "tuna-canned",
+            "source_name": "canned tuna (drained)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "canned",
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Optional",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g3-i1",
+          "source_text": "2 eggs, fried to taste",
+          "source_quantity_text": "2",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "egg-fried",
+            "source_name": "eggs, fried to taste",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i2",
+          "source_text": "1 sheet roasted gim (dried seaweed sheet), crushed or cut into strips",
+          "source_quantity_text": "1 sheet",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "sheet",
+          "identity": {
+            "proposed_id": "gim-roasted",
+            "source_name": "roasted gim (dried seaweed sheet), crushed or cut into strips",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "dried",
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i3",
+          "source_text": "1 tablespoon chopped scallion",
+          "source_quantity_text": "1 tablespoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "scallion-fresh",
+            "source_name": "chopped scallion",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i4",
+          "source_text": "1 teaspoon sesame seeds",
+          "source_quantity_text": "1 teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "sesame-seeds",
+            "source_name": "sesame seeds",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Loosen cooked rice, warming briefly if cold. Stir-fry onion and scallion in about 2 tbsp oil over medium-high. If choosing the meat variation, cook it here; tuna is added later instead."
+    },
+    {
+      "number": 2,
+      "text": "Stir in kimchi, juice, soy sauce, gochujang, sesame oil and optional sugar for 3–4 minutes until reduced. If choosing tuna, add now for 1 minute."
+    },
+    {
+      "number": 3,
+      "text": "Add rice over medium heat and stir-fry 3–4 minutes, then high 1–2 minutes to toast. Season and serve with optional fried eggs, gim, scallion and sesame."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g1-i2",
+    "g1-i6",
+    "g1-i8"
+  ],
+  "defining_techniques": [
+    "frying"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i10",
+      "source_note": "if kimchi is very sour"
+    },
+    {
+      "ingredient_id": "g2-i1",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g2-i2",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g3-i1",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g3-i2",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g3-i3",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g3-i4",
+      "source_note": "Explicitly optional in source group."
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 17
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Meat and tuna groups are alternative variations, not required simultaneous proteins."
+    ]
+  }
+}

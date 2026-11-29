@@ -1,0 +1,299 @@
+{
+  "schema_version": "1.0.0",
+  "id": "es-cold-tomato-and-bread-soup",
+  "name": "Cold tomato and bread soup",
+  "native_name": "Salmorejo",
+  "collection": "European",
+  "cuisine": "Spanish",
+  "country_code": "ES",
+  "region": "Córdoba / Andalusia",
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Regional attribution is retained only where the selected source supports it.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "spanish-sabores",
+    "url": "https://spanishsabores.com/antonias-salmorejo-recipe/",
+    "author": "Lauren Aloise",
+    "title": "Salmorejo Recipe",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Lauren Aloise; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": null,
+    "access_method": "browser-text"
+  },
+  "original_yield": {
+    "source_value": [
+      "4",
+      "4 servings"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT20M",
+      "minutes": 20
+    },
+    "cooking": {
+      "source_text": "PT5M",
+      "minutes": 5
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT25M",
+      "minutes": 25
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "8 medium plum tomatoes",
+          "source_quantity_text": "8",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 8.0,
+            "maximum": 8.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "tomato-plum-fresh",
+            "source_name": "medium plum tomatoes",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "preferably vine-ripened",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "1 medium-sized stale baguette",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "stale-baguette",
+            "source_name": "medium-sized stale baguette",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "or other stale bread",
+          "optional": false,
+          "alternative_notes": "or other stale bread",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "1 cup good-quality extra virgin olive oil",
+          "source_quantity_text": "1 cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "olive-oil-extra-virgin",
+            "source_name": "good-quality extra virgin olive oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "1 clove garlic",
+          "source_quantity_text": "1 clove",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "clove",
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "garlic",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "1 splash sherry vinegar",
+          "source_quantity_text": "1 splash",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "splash",
+          "identity": {
+            "proposed_id": "sherry-vinegar",
+            "source_name": "sherry vinegar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "1 pinch salt",
+          "source_quantity_text": "1 pinch",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "pinch",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "2 hard boiled eggs",
+          "source_quantity_text": "2",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "egg-hard-boiled",
+            "source_name": "hard boiled eggs",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i8",
+          "source_text": "diced serrano ham",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "serrano-ham",
+            "source_name": "diced serrano ham",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "or other cured ham, such as prosciutto",
+          "optional": false,
+          "alternative_notes": "or other cured ham, such as prosciutto",
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Score tomatoes and blanch 30–60 seconds, chill briefly in ice water and peel. Core and blend about 30 seconds."
+    },
+    {
+      "number": 2,
+      "text": "Tear out the baguette’s soft center, yielding about 2–3 cups. Soak 2 cups in tomato for 5 minutes, adding more only for a thicker soup. Blend with vinegar, salt and garlic."
+    },
+    {
+      "number": 3,
+      "text": "Gradually blend in olive oil, then one hard-boiled egg. Chill until serving and garnish with the other egg and cured ham."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g1-i7"
+  ],
+  "defining_techniques": [
+    "boiling",
+    "blanching",
+    "blending"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i2",
+      "source_note": "or other stale bread"
+    },
+    {
+      "ingredient_id": "g1-i8",
+      "source_note": "or other cured ham, such as prosciutto"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 8
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Source gives a medium baguette without weight; no gram conversion is supplied."
+    ]
+  }
+}

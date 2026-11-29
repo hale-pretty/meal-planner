@@ -1,0 +1,979 @@
+{
+  "schema_version": "1.0.0",
+  "id": "vn-egg-roll-rice-noodle-bowls",
+  "name": "Egg-roll rice noodle bowls",
+  "native_name": "Bún chả giò",
+  "collection": "Vietnamese",
+  "cuisine": "Vietnamese",
+  "country_code": "VN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Vietnamese diaspora family preparation published by Hungry Huy.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "hungry-huy",
+    "url": "https://www.hungryhuy.com/vietnamese-egg-rolls-spring-rolls-rice-vermicelli-recipe-cach-lam-bun-cha-gio/",
+    "author": "Huy Vu",
+    "title": "Vietnamese Egg Rolls & Rice Noodles Recipe (Bún Chả Giò)",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Huy Vu; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "f25cd4951d902c38f682418e18420ad3cc471416c2939557648e81a5ce957b40",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "4"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT15M",
+      "minutes": 15
+    },
+    "cooking": {
+      "source_text": null,
+      "minutes": null
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT15M",
+      "minutes": 15
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "8-12 egg rolls",
+          "source_quantity_text": "8-12",
+          "quantity": {
+            "kind": "range",
+            "minimum": 8.0,
+            "maximum": 12.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "egg-rolls",
+            "source_name": "egg rolls",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "chả giò",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": "cha-gio"
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "one 12 oz. package of rice vermicelli noodles",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "rice-vermicelli-dry",
+            "source_name": "one 12 oz. package of rice vermicelli noodles",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "2 small cucumbers",
+          "source_quantity_text": "2",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "cucumber",
+            "source_name": "small cucumbers",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "1 head shredded green or red leaf lettuce",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "lettuce-leaf-choice",
+            "source_name": "head shredded green or red leaf lettuce",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "Vietnamese pickles",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "do-chua-prepared",
+            "source_name": "Vietnamese pickles",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "dồ chua",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": "do-chua"
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "dipping sauce",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "dipping-sauce",
+            "source_name": "dipping sauce",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "nước chấm",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": "nuoc-cham"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Herbs",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "mint",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "mint-fresh",
+            "source_name": "mint",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "rau thơm",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "Vietnamese perilla – tiá tô",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "perilla-vietnamese-fresh",
+            "source_name": "Vietnamese perilla – tiá tô",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i3",
+          "source_text": "Vietnamese balm – kinh giới",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "vietnamese-balm-fresh",
+            "source_name": "Vietnamese balm – kinh giới",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Prepare the linked egg-roll, pickle and dipping-sauce components in advance. Wash and cut cucumber, lettuce and herbs."
+    },
+    {
+      "number": 2,
+      "text": "Cook vermicelli according to packet. Divide among bowls with vegetables and herbs, top with 8–12 egg rolls and serve with pickles and nước chấm."
+    }
+  ],
+  "components": [
+    {
+      "id": "cha-gio",
+      "name": "Vietnamese Egg Rolls Recipe (Chả Giò)",
+      "source_url": "https://www.hungryhuy.com/vietnamese-spring-rolls-egg-rolls-recipe-cach-lam-cha-gio-nem-ran/",
+      "source_sha256": "d638d2b2f88671967f5758d49957c164d2c6999bc5fc046e2681e8179ff80b50",
+      "accessed_on": "2026-11-15",
+      "original_yield": [
+        "25",
+        "25 rolls"
+      ],
+      "ingredient_groups": [
+        {
+          "id": "cha-gio-g1",
+          "name": "Main",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "cha-gio-g1-i1",
+              "source_text": "1 package Menlo brand egg roll wrappers",
+              "source_quantity_text": "1",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 1.0,
+                "maximum": 1.0
+              },
+              "unit": null,
+              "identity": {
+                "proposed_id": "package-menlo-brand-egg-roll-wrappers",
+                "source_name": "package Menlo brand egg roll wrappers",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        },
+        {
+          "id": "cha-gio-g2",
+          "name": "Filling",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "cha-gio-g2-i1",
+              "source_text": "1 lb ground pork",
+              "source_quantity_text": "1 lb",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 1.0,
+                "maximum": 1.0
+              },
+              "unit": "lb",
+              "identity": {
+                "proposed_id": "pork-mince-raw",
+                "source_name": "ground pork",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": "ground",
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "cha-gio-g2-i2",
+              "source_text": "1 medium jícama",
+              "source_quantity_text": "1",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 1.0,
+                "maximum": 1.0
+              },
+              "unit": null,
+              "identity": {
+                "proposed_id": "jicama",
+                "source_name": "medium jícama",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": "(about 1/2 cup)",
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "cha-gio-g2-i3",
+              "source_text": "2/3 cup onion",
+              "source_quantity_text": "2/3 cup",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.6666666666666666,
+                "maximum": 0.6666666666666666
+              },
+              "unit": "cup",
+              "identity": {
+                "proposed_id": "onion-fresh",
+                "source_name": "onion",
+                "catalog_code": "onion-fresh",
+                "status": "candidate-match"
+              },
+              "form": null,
+              "preparation": "chopped",
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "cha-gio-g2-i4",
+              "source_text": "1/2 cup bean thread noodle",
+              "source_quantity_text": "1/2 cup",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "cup",
+              "identity": {
+                "proposed_id": "bean-thread-noodle",
+                "source_name": "bean thread noodle",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": "cut into 1″-1.5″ threads",
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "cha-gio-g2-i5",
+              "source_text": "1/8 cup wood ear mushrooms",
+              "source_quantity_text": "1/8 cup",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.125,
+                "maximum": 0.125
+              },
+              "unit": "cup",
+              "identity": {
+                "proposed_id": "wood-ear-mushrooms",
+                "source_name": "wood ear mushrooms",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": "chopped",
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "cha-gio-g2-i6",
+              "source_text": "1 tsp salt",
+              "source_quantity_text": "1 tsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 1.0,
+                "maximum": 1.0
+              },
+              "unit": "tsp",
+              "identity": {
+                "proposed_id": "salt",
+                "source_name": "salt",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "cha-gio-g2-i7",
+              "source_text": "1 tsp pepper",
+              "source_quantity_text": "1 tsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 1.0,
+                "maximum": 1.0
+              },
+              "unit": "tsp",
+              "identity": {
+                "proposed_id": "pepper-unspecified",
+                "source_name": "pepper",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "cha-gio-g2-i8",
+              "source_text": "1 tsp sugar",
+              "source_quantity_text": "1 tsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 1.0,
+                "maximum": 1.0
+              },
+              "unit": "tsp",
+              "identity": {
+                "proposed_id": "granulated-sugar",
+                "source_name": "sugar",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        },
+        {
+          "id": "cha-gio-g3",
+          "name": "Wrapping Sealer",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "cha-gio-g3-i1",
+              "source_text": "1/4 cup water",
+              "source_quantity_text": "1/4 cup",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.25,
+                "maximum": 0.25
+              },
+              "unit": "cup",
+              "identity": {
+                "proposed_id": "water",
+                "source_name": "water",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "cha-gio-g3-i2",
+              "source_text": "1 tbsp flour",
+              "source_quantity_text": "1 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 1.0,
+                "maximum": 1.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "flour-unspecified",
+                "source_name": "flour",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "cha-gio-g3-i3",
+              "source_text": "oil",
+              "source_quantity_text": null,
+              "quantity": {
+                "kind": "unspecified",
+                "minimum": null,
+                "maximum": null
+              },
+              "unit": null,
+              "identity": {
+                "proposed_id": "cooking-oil-choice",
+                "source_name": "oil",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": "for deep frying; method only",
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        }
+      ],
+      "instructions": [
+        {
+          "number": 1,
+          "text": "Soak noodles and mushrooms in hot water about 30 minutes, then chop. Squeeze chopped onion dry. Salt jicama with ½ tsp of the listed salt, microwave until slightly softened and squeeze dry. Mix filling, adding pork and then jicama. Cook a small sample to check seasoning. Heat flour and water sealer until just boiling. Fill wrappers, fold sides and roll, sealing the edge. Fry at 325°F for 12–16 minutes per batch until golden and cooked through."
+        }
+      ],
+      "notes": [
+        "Original source batch; make ahead and use only the amount the parent needs. Remaining batch is not an extra serving of the parent."
+      ]
+    },
+    {
+      "id": "do-chua",
+      "name": "Vietnamese Daikon & Carrot Pickles Recipe (Đồ Chua)",
+      "source_url": "https://www.hungryhuy.com/vietnamese-pickled-daikon-carrot-recipe-do-chua/",
+      "source_sha256": "4d142d699d5c1862b6d3f0cc0ca6c76d91b94c8d49dc9ece59c66305525662de",
+      "accessed_on": "2026-11-15",
+      "original_yield": [
+        "3",
+        "3 small jars"
+      ],
+      "ingredient_groups": [
+        {
+          "id": "do-chua-g1",
+          "name": "Main",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "do-chua-g1-i1",
+              "source_text": "1/2 lb daikon radish",
+              "source_quantity_text": "1/2 lb",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "lb",
+              "identity": {
+                "proposed_id": "daikon-radish",
+                "source_name": "daikon radish",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g1-i2",
+              "source_text": "1/2 lb carrots",
+              "source_quantity_text": "1/2 lb",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "lb",
+              "identity": {
+                "proposed_id": "carrot-fresh",
+                "source_name": "carrots",
+                "catalog_code": "carrot-fresh",
+                "status": "candidate-match"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g1-i3",
+              "source_text": "1 tbsp salt",
+              "source_quantity_text": "1 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 1.0,
+                "maximum": 1.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "salt",
+                "source_name": "salt",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        },
+        {
+          "id": "do-chua-g2",
+          "name": "Vinegar Solution",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "do-chua-g2-i1",
+              "source_text": "1/2 c water",
+              "source_quantity_text": "1/2 c",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "c",
+              "identity": {
+                "proposed_id": "water",
+                "source_name": "water",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g2-i2",
+              "source_text": "5 tbsp granulated white sugar",
+              "source_quantity_text": "5 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 5.0,
+                "maximum": 5.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "granulated-sugar",
+                "source_name": "granulated white sugar",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g2-i3",
+              "source_text": "4 tbsp distilled vinegar",
+              "source_quantity_text": "4 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 4.0,
+                "maximum": 4.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "distilled-vinegar",
+                "source_name": "distilled vinegar",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g2-i4",
+              "source_text": "filtered water",
+              "source_quantity_text": null,
+              "quantity": {
+                "kind": "unspecified",
+                "minimum": null,
+                "maximum": null
+              },
+              "unit": null,
+              "identity": {
+                "proposed_id": "water",
+                "source_name": "filtered water",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        }
+      ],
+      "instructions": [
+        {
+          "number": 1,
+          "text": "Julienne daikon and carrot, toss with salt and stand 15 minutes. Rinse and squeeze dry; pack into jars. Boil the measured water, dissolve sugar and add vinegar. Divide among jars and top up with filtered water to submerge. The source leaves jars at a sunny window, checking every 12–24 hours for 2–5 days, then refrigerates; this handling requires human review."
+        }
+      ],
+      "notes": [
+        "Original source batch; make ahead and use only the amount the parent needs. Remaining batch is not an extra serving of the parent.",
+        "Handling requires human review."
+      ]
+    },
+    {
+      "id": "nuoc-cham",
+      "name": "Vietnamese Dipping Fish Sauce Recipe (Nước Chấm/Nước Mắm Chấm)",
+      "source_url": "https://www.hungryhuy.com/vietnamese-dipping-fish-sauce-recipe-nuoc-cham-nuoc-mam-cham/",
+      "source_sha256": "14036ba8fc4af0fd9d307666eeb0f87d8d728e71b8467cc6ec826e45e5daa35d",
+      "accessed_on": "2026-11-15",
+      "original_yield": [
+        "3"
+      ],
+      "ingredient_groups": [
+        {
+          "id": "nuoc-cham-g1",
+          "name": "Main",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "nuoc-cham-g1-i1",
+              "source_text": "6 tbsp water",
+              "source_quantity_text": "6 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 6.0,
+                "maximum": 6.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "water",
+                "source_name": "water",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "nuoc-cham-g1-i2",
+              "source_text": "2 tbsp sugar",
+              "source_quantity_text": "2 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 2.0,
+                "maximum": 2.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "granulated-sugar",
+                "source_name": "sugar",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "nuoc-cham-g1-i3",
+              "source_text": "1.5 tbsp freshly squeezed lime or lemon juice",
+              "source_quantity_text": "1.5 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 1.5,
+                "maximum": 1.5
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "squeezed-lime-or-lemon-juice",
+                "source_name": "freshly squeezed lime or lemon juice",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "nuoc-cham-g1-i4",
+              "source_text": "2 tbsp fish sauce",
+              "source_quantity_text": "2 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 2.0,
+                "maximum": 2.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "fish-sauce",
+                "source_name": "fish sauce",
+                "catalog_code": "fish-sauce",
+                "status": "candidate-match"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        },
+        {
+          "id": "nuoc-cham-g2",
+          "name": "Optional Ingredients",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "nuoc-cham-g2-i1",
+              "source_text": "1/2 clove minced garlic",
+              "source_quantity_text": "1/2 clove",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "clove",
+              "identity": {
+                "proposed_id": "garlic-fresh",
+                "source_name": "minced garlic",
+                "catalog_code": "garlic-fresh",
+                "status": "candidate-match"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": true,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "nuoc-cham-g2-i2",
+              "source_text": "1/2 minced bird's eye or Thai chile",
+              "source_quantity_text": "1/2",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": null,
+              "identity": {
+                "proposed_id": "bird-s-eye-or-thai-chile",
+                "source_name": "minced bird's eye or Thai chile",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": true,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        }
+      ],
+      "instructions": [
+        {
+          "number": 1,
+          "text": "Mix water and sugar until dissolved, then add citrus juice and fish sauce gradually to taste. Add optional minced garlic and chile."
+        }
+      ],
+      "notes": [
+        "Original source batch; make ahead and use only the amount the parent needs. Remaining batch is not an extra serving of the parent."
+      ]
+    }
+  ],
+  "defining_ingredients": [
+    "g1-i2"
+  ],
+  "defining_techniques": [
+    "rolling / wrapping"
+  ],
+  "optional_variations": [],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 9
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Parent 15-minute assembly time excludes the linked egg-roll preparation and multi-day pickle batch.",
+      "Embedded components keep source batch quantities and may require advance preparation; parent card times exclude their work unless stated.",
+      "One or more card times are absent; null is not zero. Method durations remain in instructions."
+    ]
+  }
+}

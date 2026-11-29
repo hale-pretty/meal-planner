@@ -1,0 +1,713 @@
+{
+  "schema_version": "1.0.0",
+  "id": "vn-crisp-savoury-rice-crepes",
+  "name": "Crisp savoury rice crepes",
+  "native_name": "Bánh xèo",
+  "collection": "Vietnamese",
+  "cuisine": "Vietnamese",
+  "country_code": "VN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Vietnamese diaspora family preparation published by Hungry Huy.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "hungry-huy",
+    "url": "https://www.hungryhuy.com/banh-xeo-savory-vietnamese-crepes/",
+    "author": "Hungry Huy",
+    "title": "Bánh Xèo (Vietnamese Sizzling Pancakes / Crêpes)",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Hungry Huy; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "698663bc07fa3031d7a4d1618a14073dbf9aeca658b6da3a83b49fa0fa18aa10",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "12",
+      "12 crêpes"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT10M",
+      "minutes": 10
+    },
+    "cooking": {
+      "source_text": "PT40M",
+      "minutes": 40
+    },
+    "resting_marinating": {
+      "minimum_minutes": 180,
+      "maximum_minutes": null,
+      "source_note": "Batter rests at least 3 hours or overnight."
+    },
+    "total": {
+      "source_text": "PT230M",
+      "minutes": 230
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Batter",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "255 g rice flour",
+          "source_quantity_text": "255 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 255.0,
+            "maximum": 255.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "rice-flour",
+            "source_name": "rice flour",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "85 g all-purpose flour",
+          "source_quantity_text": "85 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 85.0,
+            "maximum": 85.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "wheat-flour-plain",
+            "source_name": "all-purpose flour",
+            "catalog_code": "wheat-flour-plain",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "2-3 tsp turmeric",
+          "source_quantity_text": "2-3 tsp",
+          "quantity": {
+            "kind": "range",
+            "minimum": 2.0,
+            "maximum": 3.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "turmeric",
+            "source_name": "turmeric",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "28 fl oz filtered water",
+          "source_quantity_text": "28 fl oz",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 28.0,
+            "maximum": 28.0
+          },
+          "unit": "fl oz",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "filtered water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "14 fl oz coconut cream",
+          "source_quantity_text": "14 fl oz",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 14.0,
+            "maximum": 14.0
+          },
+          "unit": "fl oz",
+          "identity": {
+            "proposed_id": "coconut-cream",
+            "source_name": "coconut cream",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "if unavailable, coconut milk",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "1 tsp salt",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "1 sprig green onions",
+          "source_quantity_text": "1 sprig",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "sprig",
+          "identity": {
+            "proposed_id": "scallion-fresh",
+            "source_name": "green onions",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "chopped about 1/2\" long",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Filling",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "1/2 c dry mung beans",
+          "source_quantity_text": "1/2 c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "mung-bean-dry",
+            "source_name": "dry mung beans",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "dry",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "1.5 lb pork belly",
+          "source_quantity_text": "1.5 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.5,
+            "maximum": 1.5
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "pork-belly",
+            "source_name": "pork belly",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i3",
+          "source_text": "1 lb shrimp",
+          "source_quantity_text": "1 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "shrimp-raw",
+            "source_name": "shrimp",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "size 45/50 or 60/70",
+          "optional": false,
+          "alternative_notes": "size 45/50 or 60/70",
+          "produced_by": null
+        },
+        {
+          "id": "g2-i4",
+          "source_text": "1 medium yellow onion",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "onion-yellow-fresh",
+            "source_name": "medium yellow onion",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "thinly sliced",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i5",
+          "source_text": "1.5 lb bean sprouts",
+          "source_quantity_text": "1.5 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.5,
+            "maximum": 1.5
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "bean-sprout-fresh",
+            "source_name": "bean sprouts",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Vegetables",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g3-i1",
+          "source_text": "1 head mustard greens",
+          "source_quantity_text": "1 head",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "head",
+          "identity": {
+            "proposed_id": "mustard-greens",
+            "source_name": "mustard greens",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "caỉ xanh",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i2",
+          "source_text": "1 bunch mint",
+          "source_quantity_text": "1 bunch",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "bunch",
+          "identity": {
+            "proposed_id": "mint-fresh",
+            "source_name": "mint",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i3",
+          "source_text": "1 bunch cilantro",
+          "source_quantity_text": "1 bunch",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "bunch",
+          "identity": {
+            "proposed_id": "coriander-leaf-fresh",
+            "source_name": "cilantro",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i4",
+          "source_text": "1 bunch Vietnamese perilla (tía tô)",
+          "source_quantity_text": "1 bunch",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "bunch",
+          "identity": {
+            "proposed_id": "perilla-vietnamese-fresh",
+            "source_name": "Vietnamese perilla (tía tô)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "optional",
+          "optional": true,
+          "alternative_notes": "optional",
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Other ingredients",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g4-i1",
+          "source_text": "Vietnamese prepared dipping sauce",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "vietnamese-prepared-dipping-sauce",
+            "source_name": "Vietnamese prepared dipping sauce",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": "nuoc-cham"
+        },
+        {
+          "id": "g4-i2",
+          "source_text": "neutral oil",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "neutral-oil-choice",
+            "source_name": "neutral oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "for frying",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Mix batter except scallion and rest at least 3 hours or overnight. Soften mung beans by steaming or soaking; boil pork belly until tender and slice. Prepare shrimp, sprouts, greens and herbs."
+    },
+    {
+      "number": 2,
+      "text": "Add scallion to batter. Heat 1–2 tsp frying oil over medium-high; sauté some onion, pork and shrimp. Swirl in a thin layer of batter."
+    },
+    {
+      "number": 3,
+      "text": "Reduce to medium; add mung beans and sprouts and cover about 3 minutes. Uncover and cook medium-low 5–7 minutes until crisp and cooked through. Fold and serve immediately with greens, herbs and dipping sauce."
+    }
+  ],
+  "components": [
+    {
+      "id": "nuoc-cham",
+      "name": "Vietnamese Dipping Fish Sauce Recipe (Nước Chấm/Nước Mắm Chấm)",
+      "source_url": "https://www.hungryhuy.com/vietnamese-dipping-fish-sauce-recipe-nuoc-cham-nuoc-mam-cham/",
+      "source_sha256": "14036ba8fc4af0fd9d307666eeb0f87d8d728e71b8467cc6ec826e45e5daa35d",
+      "accessed_on": "2026-11-15",
+      "original_yield": [
+        "3"
+      ],
+      "ingredient_groups": [
+        {
+          "id": "nuoc-cham-g1",
+          "name": "Main",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "nuoc-cham-g1-i1",
+              "source_text": "6 tbsp water",
+              "source_quantity_text": "6 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 6.0,
+                "maximum": 6.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "water",
+                "source_name": "water",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "nuoc-cham-g1-i2",
+              "source_text": "2 tbsp sugar",
+              "source_quantity_text": "2 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 2.0,
+                "maximum": 2.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "granulated-sugar",
+                "source_name": "sugar",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "nuoc-cham-g1-i3",
+              "source_text": "1.5 tbsp freshly squeezed lime or lemon juice",
+              "source_quantity_text": "1.5 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 1.5,
+                "maximum": 1.5
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "squeezed-lime-or-lemon-juice",
+                "source_name": "freshly squeezed lime or lemon juice",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "nuoc-cham-g1-i4",
+              "source_text": "2 tbsp fish sauce",
+              "source_quantity_text": "2 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 2.0,
+                "maximum": 2.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "fish-sauce",
+                "source_name": "fish sauce",
+                "catalog_code": "fish-sauce",
+                "status": "candidate-match"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        },
+        {
+          "id": "nuoc-cham-g2",
+          "name": "Optional Ingredients",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "nuoc-cham-g2-i1",
+              "source_text": "1/2 clove minced garlic",
+              "source_quantity_text": "1/2 clove",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "clove",
+              "identity": {
+                "proposed_id": "garlic-fresh",
+                "source_name": "minced garlic",
+                "catalog_code": "garlic-fresh",
+                "status": "candidate-match"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": true,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "nuoc-cham-g2-i2",
+              "source_text": "1/2 minced bird's eye or Thai chile",
+              "source_quantity_text": "1/2",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": null,
+              "identity": {
+                "proposed_id": "bird-s-eye-or-thai-chile",
+                "source_name": "minced bird's eye or Thai chile",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": true,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        }
+      ],
+      "instructions": [
+        {
+          "number": 1,
+          "text": "Mix water and sugar until dissolved, then add citrus juice and fish sauce gradually to taste. Add optional minced garlic and chile."
+        }
+      ],
+      "notes": [
+        "Original source batch; make ahead and use only the amount the parent needs. Remaining batch is not an extra serving of the parent."
+      ]
+    }
+  ],
+  "defining_ingredients": [
+    "g1-i1",
+    "g1-i2",
+    "g1-i5",
+    "g2-i2",
+    "g2-i3"
+  ],
+  "defining_techniques": [
+    "boiling",
+    "frying",
+    "sautéing",
+    "steaming",
+    "mixing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g2-i3",
+      "source_note": "size 45/50 or 60/70"
+    },
+    {
+      "ingredient_id": "g3-i4",
+      "source_note": "optional"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 18
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Embedded components keep source batch quantities and may require advance preparation; parent card times exclude their work unless stated."
+    ]
+  }
+}

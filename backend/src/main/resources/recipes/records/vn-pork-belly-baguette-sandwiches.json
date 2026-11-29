@@ -1,0 +1,759 @@
+{
+  "schema_version": "1.0.0",
+  "id": "vn-pork-belly-baguette-sandwiches",
+  "name": "Pork belly baguette sandwiches",
+  "native_name": "Bánh mì",
+  "collection": "Vietnamese",
+  "cuisine": "Vietnamese",
+  "country_code": "VN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Vietnamese diaspora family preparation published by Hungry Huy.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "hungry-huy",
+    "url": "https://www.hungryhuy.com/banh-mi-recipe/",
+    "author": "Hungry Huy",
+    "title": "Bánh Mì Recipe - Vietnamese Sandwiches w/ Pork Belly",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Hungry Huy; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "a8342425cf7254a60db17aab73b771f5cd5d9410af48f3cb9eb3f4ecfc760b0a",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "6"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT20M",
+      "minutes": 20
+    },
+    "cooking": {
+      "source_text": null,
+      "minutes": null
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT20M",
+      "minutes": 20
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "4 to 6 Vietnamese baguettes",
+          "source_quantity_text": "4 to 6",
+          "quantity": {
+            "kind": "range",
+            "minimum": 4.0,
+            "maximum": 6.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "vietnamese-baguettes",
+            "source_name": "Vietnamese baguettes",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "1 to 1.5 lb homemade pork belly",
+          "source_quantity_text": "1 to 1.5 lb",
+          "quantity": {
+            "kind": "range",
+            "minimum": 1.0,
+            "maximum": 1.5
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "pork-belly-prepared",
+            "source_name": "homemade pork belly",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "or",
+          "optional": false,
+          "alternative_notes": "or",
+          "produced_by": "pork-belly"
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "1 to 1.5 lb grilled pork",
+          "source_quantity_text": "1 to 1.5 lb",
+          "quantity": {
+            "kind": "range",
+            "minimum": 1.0,
+            "maximum": 1.5
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "grilled-pork",
+            "source_name": "grilled pork",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "2-3 crunchy cucumbers",
+          "source_quantity_text": "2-3",
+          "quantity": {
+            "kind": "range",
+            "minimum": 2.0,
+            "maximum": 3.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "cucumber-crisp-fresh",
+            "source_name": "crunchy cucumbers",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "Persian cucumbers are ideal",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "mayonnaise",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "mayonnaise",
+            "source_name": "mayonnaise",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "Vietnamese pate",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "vietnamese-pate",
+            "source_name": "Vietnamese pate",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "Homemade Vietnamese pickles / Đồ chua – as much as you'd like",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "do-chua-prepared",
+            "source_name": "Homemade Vietnamese pickles / Đồ chua – as much as you'd like",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": "do-chua"
+        },
+        {
+          "id": "g1-i8",
+          "source_text": "8 to 12 sprigs cilantro",
+          "source_quantity_text": "8 to 12",
+          "quantity": {
+            "kind": "range",
+            "minimum": 8.0,
+            "maximum": 12.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "coriander-leaf-fresh",
+            "source_name": "sprigs cilantro",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i9",
+          "source_text": "Maggi or soy sauce",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "maggi-or-soy-sauce-choice",
+            "source_name": "Maggi or soy sauce",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i10",
+          "source_text": "1 to 2 medium jalapeños",
+          "source_quantity_text": "1 to 2",
+          "quantity": {
+            "kind": "range",
+            "minimum": 1.0,
+            "maximum": 2.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "jalapeno",
+            "source_name": "medium jalapeños",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "thinly sliced",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i11",
+          "source_text": "1 medium yellow onion",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "onion-yellow-fresh",
+            "source_name": "medium yellow onion",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "thinly sliced, optional",
+          "optional": true,
+          "alternative_notes": "thinly sliced, optional",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i12",
+          "source_text": "freshly ground black pepper",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "black-pepper-ground",
+            "source_name": "freshly ground black pepper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "ground",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Prepare the linked pork-belly component ahead, or select the source’s grilled-pork alternative. Warm baguettes without making them brittle and split, leaving the back attached."
+    },
+    {
+      "number": 2,
+      "text": "Slice washed cucumber, jalapeño, optional onion and cilantro. Spread mayonnaise and/or pâté inside each loaf. Layer sliced pork, vegetables and pickles, then season with Maggi or soy sauce and pepper."
+    }
+  ],
+  "components": [
+    {
+      "id": "pork-belly",
+      "name": "Pork Belly Recipe for Bánh Mì (Vietnamese Sandwiches)",
+      "source_url": "https://www.hungryhuy.com/pork-belly-recipe-for-banh-mi/",
+      "source_sha256": "b740dd96250966d036e775cb4a299373bd6a5aeefaa03c2becd948bde892a8cd",
+      "accessed_on": "2026-11-15",
+      "original_yield": [
+        "6"
+      ],
+      "ingredient_groups": [
+        {
+          "id": "pork-belly-g1",
+          "name": "Main",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "pork-belly-g1-i1",
+              "source_text": "2 pounds belly",
+              "source_quantity_text": "2 pounds",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 2.0,
+                "maximum": 2.0
+              },
+              "unit": "pounds",
+              "identity": {
+                "proposed_id": "belly",
+                "source_name": "belly",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "pork-belly-g1-i2",
+              "source_text": "1/2 packet Chinese barbecue seasoning",
+              "source_quantity_text": "1/2",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": null,
+              "identity": {
+                "proposed_id": "packet-chinese-barbecue-seasoning",
+                "source_name": "packet Chinese barbecue seasoning",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": "I used this kind from Noh",
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "pork-belly-g1-i3",
+              "source_text": "1 medium yellow onion",
+              "source_quantity_text": "1",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 1.0,
+                "maximum": 1.0
+              },
+              "unit": null,
+              "identity": {
+                "proposed_id": "onion-yellow-fresh",
+                "source_name": "medium yellow onion",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": "quartered",
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "pork-belly-g1-i4",
+              "source_text": "2 teaspoon salt",
+              "source_quantity_text": "2 teaspoon",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 2.0,
+                "maximum": 2.0
+              },
+              "unit": "teaspoon",
+              "identity": {
+                "proposed_id": "salt",
+                "source_name": "salt",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "pork-belly-g1-i5",
+              "source_text": "2 teaspoon onion powder",
+              "source_quantity_text": "2 teaspoon",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 2.0,
+                "maximum": 2.0
+              },
+              "unit": "teaspoon",
+              "identity": {
+                "proposed_id": "onion-powder",
+                "source_name": "onion powder",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "pork-belly-g1-i6",
+              "source_text": "1 tablespoon soy sauce",
+              "source_quantity_text": "1 tablespoon",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 1.0,
+                "maximum": 1.0
+              },
+              "unit": "tablespoon",
+              "identity": {
+                "proposed_id": "soy-sauce",
+                "source_name": "soy sauce",
+                "catalog_code": "soy-sauce",
+                "status": "candidate-match"
+              },
+              "form": null,
+              "preparation": "for color",
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "pork-belly-g1-i7",
+              "source_text": "water",
+              "source_quantity_text": null,
+              "quantity": {
+                "kind": "unspecified",
+                "minimum": null,
+                "maximum": null
+              },
+              "unit": null,
+              "identity": {
+                "proposed_id": "water",
+                "source_name": "water",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": "enough to reach two-thirds up pork; method only",
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        }
+      ],
+      "instructions": [
+        {
+          "number": 1,
+          "text": "Mix salt, onion powder, soy sauce and barbecue seasoning and coat belly. Refrigerate covered 1–24 hours. Roll and tie, place with onion in a snug pot and add water two-thirds up the pork. Bring to a boil and maintain a medium boil about 90 minutes, turning a quarter-turn every 15 minutes, until skin is tender. Cool, untie and slice."
+        }
+      ],
+      "notes": [
+        "Original source batch; make ahead and use only the amount the parent needs. Remaining batch is not an extra serving of the parent."
+      ]
+    },
+    {
+      "id": "do-chua",
+      "name": "Vietnamese Daikon & Carrot Pickles Recipe (Đồ Chua)",
+      "source_url": "https://www.hungryhuy.com/vietnamese-pickled-daikon-carrot-recipe-do-chua/",
+      "source_sha256": "4d142d699d5c1862b6d3f0cc0ca6c76d91b94c8d49dc9ece59c66305525662de",
+      "accessed_on": "2026-11-15",
+      "original_yield": [
+        "3",
+        "3 small jars"
+      ],
+      "ingredient_groups": [
+        {
+          "id": "do-chua-g1",
+          "name": "Main",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "do-chua-g1-i1",
+              "source_text": "1/2 lb daikon radish",
+              "source_quantity_text": "1/2 lb",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "lb",
+              "identity": {
+                "proposed_id": "daikon-radish",
+                "source_name": "daikon radish",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g1-i2",
+              "source_text": "1/2 lb carrots",
+              "source_quantity_text": "1/2 lb",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "lb",
+              "identity": {
+                "proposed_id": "carrot-fresh",
+                "source_name": "carrots",
+                "catalog_code": "carrot-fresh",
+                "status": "candidate-match"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g1-i3",
+              "source_text": "1 tbsp salt",
+              "source_quantity_text": "1 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 1.0,
+                "maximum": 1.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "salt",
+                "source_name": "salt",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        },
+        {
+          "id": "do-chua-g2",
+          "name": "Vinegar Solution",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "do-chua-g2-i1",
+              "source_text": "1/2 c water",
+              "source_quantity_text": "1/2 c",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "c",
+              "identity": {
+                "proposed_id": "water",
+                "source_name": "water",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g2-i2",
+              "source_text": "5 tbsp granulated white sugar",
+              "source_quantity_text": "5 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 5.0,
+                "maximum": 5.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "granulated-sugar",
+                "source_name": "granulated white sugar",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g2-i3",
+              "source_text": "4 tbsp distilled vinegar",
+              "source_quantity_text": "4 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 4.0,
+                "maximum": 4.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "distilled-vinegar",
+                "source_name": "distilled vinegar",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g2-i4",
+              "source_text": "filtered water",
+              "source_quantity_text": null,
+              "quantity": {
+                "kind": "unspecified",
+                "minimum": null,
+                "maximum": null
+              },
+              "unit": null,
+              "identity": {
+                "proposed_id": "water",
+                "source_name": "filtered water",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        }
+      ],
+      "instructions": [
+        {
+          "number": 1,
+          "text": "Julienne daikon and carrot, toss with salt and stand 15 minutes. Rinse and squeeze dry; pack into jars. Boil the measured water, dissolve sugar and add vinegar. Divide among jars and top up with filtered water to submerge. The source leaves jars at a sunny window, checking every 12–24 hours for 2–5 days, then refrigerates; this handling requires human review."
+        }
+      ],
+      "notes": [
+        "Original source batch; make ahead and use only the amount the parent needs. Remaining batch is not an extra serving of the parent.",
+        "Handling requires human review."
+      ]
+    }
+  ],
+  "defining_ingredients": [
+    "g1-i1"
+  ],
+  "defining_techniques": [
+    "grilling"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i2",
+      "source_note": "or"
+    },
+    {
+      "ingredient_id": "g1-i3",
+      "source_note": "Explicitly optional in source group."
+    },
+    {
+      "ingredient_id": "g1-i11",
+      "source_note": "thinly sliced, optional"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 12
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "The belly component makes a source batch; the parent uses 1–1½ lb cooked belly. Do not add the grilled-pork alternative as a second meat.",
+      "Embedded components keep source batch quantities and may require advance preparation; parent card times exclude their work unless stated.",
+      "One or more card times are absent; null is not zero. Method durations remain in instructions."
+    ]
+  }
+}

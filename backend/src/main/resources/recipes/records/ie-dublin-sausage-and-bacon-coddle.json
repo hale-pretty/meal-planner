@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.0.0",
+  "id": "ie-dublin-sausage-and-bacon-coddle",
+  "name": "Dublin sausage and bacon coddle",
+  "native_name": "Dublin coddle",
+  "collection": "Irish",
+  "cuisine": "Irish",
+  "country_code": "IE",
+  "region": "Dublin",
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Regional attribution is retained only where the selected source supports it.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "irish-american-mom",
+    "url": "https://www.irishamericanmom.com/dublin-coddle/",
+    "author": "Irish American Mom",
+    "title": "Dublin Coddle",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Irish American Mom; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "c866496aea1c862610e9c5d38a30eaa2a314a01eac9655e0467f10383bd884ef",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "4",
+      "4 Servings"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT20M",
+      "minutes": 20
+    },
+    "cooking": {
+      "source_text": "PT135M",
+      "minutes": 135
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT155M",
+      "minutes": 155
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "8 slices bacon",
+          "source_quantity_text": "8 slices",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 8.0,
+            "maximum": 8.0
+          },
+          "unit": "slices",
+          "identity": {
+            "proposed_id": "bacon",
+            "source_name": "bacon",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "chopped into 1-inch pieces",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "½ pound Irish pork sausages",
+          "source_quantity_text": "½ pound",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "pound",
+          "identity": {
+            "proposed_id": "irish-pork-sausage-raw",
+            "source_name": "Irish pork sausages",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "8 sausage links",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "1 pound potatoes",
+          "source_quantity_text": "1 pound",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "pound",
+          "identity": {
+            "proposed_id": "potato-fresh",
+            "source_name": "potatoes",
+            "catalog_code": "potato-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "peeled and cut into 1-inch pieces (about 8 medium potatoes)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "3 medium onions",
+          "source_quantity_text": "3",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "onion-fresh",
+            "source_name": "medium onions",
+            "catalog_code": "onion-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "sliced into rings",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "Ground black pepper",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "black-pepper-ground",
+            "source_name": "Ground black pepper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "ground",
+          "preparation": "to season",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "3 tablespoons chopped parsley",
+          "source_quantity_text": "3 tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "parsley-fresh",
+            "source_name": "chopped parsley",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "divided",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "2 cups chicken broth",
+          "source_quantity_text": "2 cups",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "cups",
+          "identity": {
+            "proposed_id": "chicken-broth",
+            "source_name": "chicken broth",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Method-only ingredients",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "1 teaspoon oil",
+          "source_quantity_text": "1 teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "cooking-oil-choice",
+            "source_name": "oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "for browning sausages; method only",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Lightly brown sausages in the method’s teaspoon of oil without cooking through. Slice onions, dice potatoes and cut bacon into 1-inch pieces."
+    },
+    {
+      "number": 2,
+      "text": "In a Dutch oven, layer half the onion, sausage and bacon, season with pepper and half the parsley, then add half the potatoes. Repeat and pour in broth, reaching about 1 inch below the top layer."
+    },
+    {
+      "number": 3,
+      "text": "Bring to a boil and simmer gently, covered, about 2 hours. Serve in bowls."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g1-i2",
+    "g1-i3",
+    "g1-i7"
+  ],
+  "defining_techniques": [
+    "simmering",
+    "boiling"
+  ],
+  "optional_variations": [],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 7
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Card potato count and weight do not agree; keep source weight and flag count."
+    ]
+  }
+}

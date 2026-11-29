@@ -1,0 +1,817 @@
+{
+  "schema_version": "1.0.0",
+  "id": "vn-vegetarian-fresh-spring-rolls",
+  "name": "Vegetarian fresh spring rolls",
+  "native_name": "Gỏi cuốn chay",
+  "collection": "Vietnamese",
+  "cuisine": "Vietnamese",
+  "country_code": "VN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Vietnamese diaspora family preparation published by Hungry Huy.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "hungry-huy",
+    "url": "https://www.hungryhuy.com/vegetarian-spring-rolls/",
+    "author": "Huy Vu",
+    "title": "Vegetarian Spring Rolls",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Huy Vu; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "fc5a87662011d948c49baa77c9a6d187d3547ff0774c415928a9568ac5a02714",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "8"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT35M",
+      "minutes": 35
+    },
+    "cooking": {
+      "source_text": "PT25M",
+      "minutes": 25
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT60M",
+      "minutes": 60
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Sauteed mushrooms",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "1 c sliced mushrooms",
+          "source_quantity_text": "1 c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "mushrooms",
+            "source_name": "sliced mushrooms",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "kosher salt",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "kosher-salt",
+            "source_name": "kosher salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Peanut dipping sauce",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "2 tbsp neutral oil",
+          "source_quantity_text": "2 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "neutral-oil-choice",
+            "source_name": "neutral oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "4 cloves garlic",
+          "source_quantity_text": "4 cloves",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": "cloves",
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "garlic",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "minced",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i3",
+          "source_text": "5 tbsp hoisin sauce",
+          "source_quantity_text": "5 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 5.0,
+            "maximum": 5.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "hoisin-sauce",
+            "source_name": "hoisin sauce",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i4",
+          "source_text": "2 tbsp peanut butter",
+          "source_quantity_text": "2 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "peanut-butter",
+            "source_name": "peanut butter",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i5",
+          "source_text": "½ c hot water",
+          "source_quantity_text": "½ c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "water-hot",
+            "source_name": "hot water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i6",
+          "source_text": "1 tsp Sambal chile paste",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "sambal",
+            "source_name": "Sambal chile paste",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "optional",
+          "optional": true,
+          "alternative_notes": "optional",
+          "produced_by": null
+        },
+        {
+          "id": "g2-i7",
+          "source_text": "3 tbsp crushed peanuts",
+          "source_quantity_text": "3 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "peanut-crushed",
+            "source_name": "crushed peanuts",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Filling",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g3-i1",
+          "source_text": "6 oz vermicelli rice noodles",
+          "source_quantity_text": "6 oz",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 6.0,
+            "maximum": 6.0
+          },
+          "unit": "oz",
+          "identity": {
+            "proposed_id": "rice-vermicelli-dry",
+            "source_name": "vermicelli rice noodles",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "bánh hỏi",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i2",
+          "source_text": "1 head greens",
+          "source_quantity_text": "1 head",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "head",
+          "identity": {
+            "proposed_id": "greens",
+            "source_name": "greens",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "green leaf lettuce, shredded cabbage",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i3",
+          "source_text": "1 bunch herbs",
+          "source_quantity_text": "1 bunch",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "bunch",
+          "identity": {
+            "proposed_id": "herbs",
+            "source_name": "herbs",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "rau ram, mint, cilantro, Thai basil",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i4",
+          "source_text": "1 medium carrots",
+          "source_quantity_text": "1 medium",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "medium",
+          "identity": {
+            "proposed_id": "carrot-fresh",
+            "source_name": "carrots",
+            "catalog_code": "carrot-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "julienned",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i5",
+          "source_text": "2 Persian cucumbers",
+          "source_quantity_text": "2",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "cucumber-persian-fresh",
+            "source_name": "Persian cucumbers",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "julienned",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i6",
+          "source_text": "2 sweet peppers",
+          "source_quantity_text": "2",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "sweet-peppers",
+            "source_name": "sweet peppers",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "julienned",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i7",
+          "source_text": "1 small jalapenos",
+          "source_quantity_text": "1 small",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "small",
+          "identity": {
+            "proposed_id": "jalapeno",
+            "source_name": "jalapenos",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "thin slices",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i8",
+          "source_text": "1 c đồ chua",
+          "source_quantity_text": "1 c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "do-chua-prepared",
+            "source_name": "đồ chua",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "Vietnamese pickled daikon and carrots",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": "do-chua"
+        },
+        {
+          "id": "g3-i9",
+          "source_text": "green onions",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "scallion-fresh",
+            "source_name": "green onions",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "batons",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i10",
+          "source_text": "chives",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "chive-fresh",
+            "source_name": "chives",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i11",
+          "source_text": "16 oz protein",
+          "source_quantity_text": "16 oz",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 16.0,
+            "maximum": 16.0
+          },
+          "unit": "oz",
+          "identity": {
+            "proposed_id": "plant-protein-choice",
+            "source_name": "protein",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "cut into thin ¼-inch batons (tofu, seitan, plant-based meat)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Wraps",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g4-i1",
+          "source_text": "rice paper wrappers",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "rice-paper-dry",
+            "source_name": "rice paper wrappers",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i2",
+          "source_text": "water",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Soften the mushrooms in a pan over medium heat for 3–5 minutes; season with salt."
+    },
+    {
+      "number": 2,
+      "text": "Fry the sauce garlic in its oil for 30 seconds. Stir in hoisin, then peanut butter loosened with hot water. Boil 1–2 minutes; finish with optional sambal and peanuts."
+    },
+    {
+      "number": 3,
+      "text": "Cook the vermicelli following its packet. Arrange the filling vegetables, herbs and protein beside a damp board. Briefly wet each wrapper, add noodles, mushrooms and filling, tuck in both sides and roll tightly. Serve with the sauce."
+    }
+  ],
+  "components": [
+    {
+      "id": "do-chua",
+      "name": "Vietnamese Daikon & Carrot Pickles Recipe (Đồ Chua)",
+      "source_url": "https://www.hungryhuy.com/vietnamese-pickled-daikon-carrot-recipe-do-chua/",
+      "source_sha256": "4d142d699d5c1862b6d3f0cc0ca6c76d91b94c8d49dc9ece59c66305525662de",
+      "accessed_on": "2026-11-15",
+      "original_yield": [
+        "3",
+        "3 small jars"
+      ],
+      "ingredient_groups": [
+        {
+          "id": "do-chua-g1",
+          "name": "Main",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "do-chua-g1-i1",
+              "source_text": "1/2 lb daikon radish",
+              "source_quantity_text": "1/2 lb",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "lb",
+              "identity": {
+                "proposed_id": "daikon-radish",
+                "source_name": "daikon radish",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g1-i2",
+              "source_text": "1/2 lb carrots",
+              "source_quantity_text": "1/2 lb",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "lb",
+              "identity": {
+                "proposed_id": "carrot-fresh",
+                "source_name": "carrots",
+                "catalog_code": "carrot-fresh",
+                "status": "candidate-match"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g1-i3",
+              "source_text": "1 tbsp salt",
+              "source_quantity_text": "1 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 1.0,
+                "maximum": 1.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "salt",
+                "source_name": "salt",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        },
+        {
+          "id": "do-chua-g2",
+          "name": "Vinegar Solution",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "do-chua-g2-i1",
+              "source_text": "1/2 c water",
+              "source_quantity_text": "1/2 c",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "c",
+              "identity": {
+                "proposed_id": "water",
+                "source_name": "water",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g2-i2",
+              "source_text": "5 tbsp granulated white sugar",
+              "source_quantity_text": "5 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 5.0,
+                "maximum": 5.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "granulated-sugar",
+                "source_name": "granulated white sugar",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g2-i3",
+              "source_text": "4 tbsp distilled vinegar",
+              "source_quantity_text": "4 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 4.0,
+                "maximum": 4.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "distilled-vinegar",
+                "source_name": "distilled vinegar",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "do-chua-g2-i4",
+              "source_text": "filtered water",
+              "source_quantity_text": null,
+              "quantity": {
+                "kind": "unspecified",
+                "minimum": null,
+                "maximum": null
+              },
+              "unit": null,
+              "identity": {
+                "proposed_id": "water",
+                "source_name": "filtered water",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            }
+          ]
+        }
+      ],
+      "instructions": [
+        {
+          "number": 1,
+          "text": "Julienne daikon and carrot, toss with salt and stand 15 minutes. Rinse and squeeze dry; pack into jars. Boil the measured water, dissolve sugar and add vinegar. Divide among jars and top up with filtered water to submerge. The source leaves jars at a sunny window, checking every 12–24 hours for 2–5 days, then refrigerates; this handling requires human review."
+        }
+      ],
+      "notes": [
+        "Original source batch; make ahead and use only the amount the parent needs. Remaining batch is not an extra serving of the parent.",
+        "Handling requires human review."
+      ]
+    }
+  ],
+  "defining_ingredients": [
+    "g3-i1",
+    "g4-i1"
+  ],
+  "defining_techniques": [
+    "boiling",
+    "frying",
+    "sautéing",
+    "rolling / wrapping"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g2-i6",
+      "source_note": "optional"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 22
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Protein alternatives are choices, not cumulative ingredients.",
+      "Embedded components keep source batch quantities and may require advance preparation; parent card times exclude their work unless stated."
+    ]
+  }
+}

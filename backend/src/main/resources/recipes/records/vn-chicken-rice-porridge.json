@@ -1,0 +1,412 @@
+{
+  "schema_version": "1.0.0",
+  "id": "vn-chicken-rice-porridge",
+  "name": "Chicken rice porridge",
+  "native_name": "Cháo gà",
+  "collection": "Vietnamese",
+  "cuisine": "Vietnamese",
+  "country_code": "VN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Vietnamese diaspora family preparation published by Hungry Huy.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "hungry-huy",
+    "url": "https://www.hungryhuy.com/chao-ga-vietnamese-porridge/",
+    "author": "Huy Vu",
+    "title": "Cháo Gà (Vietnamese Chicken Rice Porridge / Congee)",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Huy Vu; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "ebb50a8566a175619d494a1e2e8792789ecfcc5927f791ce4d9deaf9145b4992",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "12",
+      "12 bowls"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT15M",
+      "minutes": 15
+    },
+    "cooking": {
+      "source_text": "PT180M",
+      "minutes": 180
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": null,
+      "minutes": null
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "3 lb chicken or turkey",
+          "source_quantity_text": "3 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "poultry-chicken-or-turkey-choice",
+            "source_name": "chicken or turkey",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "cooked",
+          "preparation": "bone in, cooked or raw",
+          "optional": false,
+          "alternative_notes": "bone in, cooked or raw",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "28 c filtered water",
+          "source_quantity_text": "28 c",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 28.0,
+            "maximum": 28.0
+          },
+          "unit": "c",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "filtered water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "87 g fresh ginger root",
+          "source_quantity_text": "87 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 87.0,
+            "maximum": 87.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "ginger-fresh",
+            "source_name": "fresh ginger root",
+            "catalog_code": "ginger-fresh",
+            "status": "candidate-match"
+          },
+          "form": "fresh",
+          "preparation": "peeled, sliced into 1/4\" pieces",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "1 large yellow onion",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "onion-yellow-fresh",
+            "source_name": "large yellow onion",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "halved",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "2 tbsp salt",
+          "source_quantity_text": "2 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "2 tbsp fish sauce",
+          "source_quantity_text": "2 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "fish-sauce",
+            "source_name": "fish sauce",
+            "catalog_code": "fish-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "334 g long grain white rice*",
+          "source_quantity_text": "334 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 334.0,
+            "maximum": 334.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "white-rice-long-grain-dry",
+            "source_name": "long grain white rice*",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i8",
+          "source_text": "334 g short grain white rice*",
+          "source_quantity_text": "334 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 334.0,
+            "maximum": 334.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "white-rice-short-grain-dry",
+            "source_name": "short grain white rice*",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Garnish",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "2-3 tbsp ginger",
+          "source_quantity_text": "2-3 tbsp",
+          "quantity": {
+            "kind": "range",
+            "minimum": 2.0,
+            "maximum": 3.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "ginger-fresh",
+            "source_name": "ginger",
+            "catalog_code": "ginger-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "peeled, finely julienned",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "3 stalks green onions",
+          "source_quantity_text": "3 stalks",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "stalks",
+          "identity": {
+            "proposed_id": "scallion-fresh",
+            "source_name": "green onions",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "thinly sliced",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i3",
+          "source_text": "1 bunch cilantro",
+          "source_quantity_text": "1 bunch",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "bunch",
+          "identity": {
+            "proposed_id": "coriander-leaf-fresh",
+            "source_name": "cilantro",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "chopped into 1/3\" pieces",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i4",
+          "source_text": "sambal chile paste",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "sambal",
+            "source_name": "sambal chile paste",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i5",
+          "source_text": "youtiao / dau chao quay / chinese donut",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "youtiao-dau-chao-quay-chinese-donut",
+            "source_name": "youtiao / dau chao quay / chinese donut",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Simmer poultry with about 85% of the water, ginger, onion, salt and fish sauce; skim and maintain water coverage. If starting with cooked poultry, reserve most meat first."
+    },
+    {
+      "number": 2,
+      "text": "After 90–120 minutes, cool poultry about 10 minutes, strip the meat and return bones. Discard onion and ginger; continue extracting bones for about 3 hours total."
+    },
+    {
+      "number": 3,
+      "text": "For the selected one-pot rice method, simmer both raw rices in the broth for 45–60 minutes until very soft. Remove bones; adjust consistency with remaining water and seasoning. Serve meat with porridge and the listed garnishes."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g1-i7",
+    "g1-i8"
+  ],
+  "defining_techniques": [
+    "simmering"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i1",
+      "source_note": "bone in, cooked or raw"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 13
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Source also permits separately cooking rice with equal scoops water, then simmering it in broth 10–20 minutes.",
+      "One or more card times are absent; null is not zero. Method durations remain in instructions."
+    ]
+  }
+}

@@ -1,0 +1,429 @@
+{
+  "schema_version": "1.0.0",
+  "id": "vn-pandan-coconut-waffles",
+  "name": "Pandan coconut waffles",
+  "native_name": "Bánh kẹp lá dứa",
+  "collection": "Vietnamese",
+  "cuisine": "Vietnamese",
+  "country_code": "VN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Vietnamese diaspora family preparation published by Hungry Huy.",
+  "meal_types": [
+    "breakfast"
+  ],
+  "source": {
+    "publisher_id": "hungry-huy",
+    "url": "https://www.hungryhuy.com/pandan-waffle-recipe/",
+    "author": "Huy Vu",
+    "title": "Pandan Waffle Recipe (Bánh Kẹp Lá Dứa)",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Huy Vu; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "94172da9a5b8f248248a0f26be452028ac82f5d738bf625702f1c730019ca735",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "8",
+      "8 Waffles"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT10M",
+      "minutes": 10
+    },
+    "cooking": {
+      "source_text": "PT20M",
+      "minutes": 20
+    },
+    "resting_marinating": {
+      "minimum_minutes": 60,
+      "maximum_minutes": null,
+      "source_note": "Batter rests at least 1 hour."
+    },
+    "total": {
+      "source_text": "PT90M",
+      "minutes": 90
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Pandan option 1 – fresh extract (recommended)* See notes below",
+      "choice_set": "pandan-extract",
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "35 g pandan leaves",
+          "source_quantity_text": "35 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 35.0,
+            "maximum": 35.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "pandan-leaf",
+            "source_name": "pandan leaves",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "fresh",
+          "preparation": "fresh or frozen, cut into 3\" sections",
+          "optional": false,
+          "alternative_notes": "fresh or frozen, cut into 3\" sections",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "118 g water",
+          "source_quantity_text": "118 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 118.0,
+            "maximum": 118.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Pandan option 2 – store-bought natural extract",
+      "choice_set": "pandan-extract",
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "50 g store-bought natural pandan extract",
+          "source_quantity_text": "50 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 50.0,
+            "maximum": 50.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "store-bought-natural-pandan-extract",
+            "source_name": "store-bought natural pandan extract",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "103 g water",
+          "source_quantity_text": "103 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 103.0,
+            "maximum": 103.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Dry ingredients",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g3-i1",
+          "source_text": "285 g tapioca starch",
+          "source_quantity_text": "285 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 285.0,
+            "maximum": 285.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "tapioca-starch",
+            "source_name": "tapioca starch",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i2",
+          "source_text": "73 g rice flour",
+          "source_quantity_text": "73 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 73.0,
+            "maximum": 73.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "rice-flour",
+            "source_name": "rice flour",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i3",
+          "source_text": "75 g all purpose flour",
+          "source_quantity_text": "75 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 75.0,
+            "maximum": 75.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "wheat-flour-plain",
+            "source_name": "all purpose flour",
+            "catalog_code": "wheat-flour-plain",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i4",
+          "source_text": "10 g baking powder",
+          "source_quantity_text": "10 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 10.0,
+            "maximum": 10.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "baking-powder",
+            "source_name": "baking powder",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i5",
+          "source_text": "1 g salt",
+          "source_quantity_text": "1 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "Wet ingredients",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g4-i1",
+          "source_text": "3 large eggs",
+          "source_quantity_text": "3",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "egg-whole",
+            "source_name": "large eggs",
+            "catalog_code": "egg-whole",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i2",
+          "source_text": "200 g sugar",
+          "source_quantity_text": "200 g",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 200.0,
+            "maximum": 200.0
+          },
+          "unit": "g",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i3",
+          "source_text": "13.5 fl oz coconut cream",
+          "source_quantity_text": "13.5 fl oz",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 13.5,
+            "maximum": 13.5
+          },
+          "unit": "fl oz",
+          "identity": {
+            "proposed_id": "coconut-cream",
+            "source_name": "coconut cream",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g4-i4",
+          "source_text": "1 tbsp neutral cooking oil",
+          "source_quantity_text": "1 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "neutral-oil-choice",
+            "source_name": "neutral cooking oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "For fresh extract, blend washed pandan leaves with 118 g water, strain and squeeze. Alternatively mix the purchased extract with its 103 g water; use one extract option."
+    },
+    {
+      "number": 2,
+      "text": "Mix dry ingredients. Beat eggs with sugar, coconut cream, the selected extract and oil; sift in the dry mixture and fold gently, leaving small lumps. Rest at least 1 hour."
+    },
+    {
+      "number": 3,
+      "text": "Heat a waffle iron to medium-high. Stir batter before each portion; cook until golden with green flecks. Cool briefly on a rack to crisp."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g2-i1",
+    "g3-i2",
+    "g3-i3",
+    "g4-i1",
+    "g4-i3"
+  ],
+  "defining_techniques": [
+    "blending",
+    "mixing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i1",
+      "source_note": "fresh or frozen, cut into 3\" sections"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 13
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "The two pandan groups are mutually exclusive.",
+      "Use one pandan-extract group; both groups are retained as source alternatives."
+    ]
+  }
+}

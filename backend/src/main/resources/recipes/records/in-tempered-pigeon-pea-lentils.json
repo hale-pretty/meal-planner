@@ -1,0 +1,688 @@
+{
+  "schema_version": "1.0.0",
+  "id": "in-tempered-pigeon-pea-lentils",
+  "name": "Tempered pigeon pea lentils",
+  "native_name": "दाल तड़का",
+  "collection": "Other Asian",
+  "cuisine": "Indian",
+  "country_code": "IN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Regional attribution is retained only where the selected source supports it.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "swasthi",
+    "url": "https://www.indianhealthyrecipes.com/dal-tadka/",
+    "author": "swasthi",
+    "title": "Dal Tadka Recipe (Restaurant Style)",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from swasthi; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "05dfcdfd2e003d6376aede3b4cd4d1e78d8c383d3468564f02ee54ac1f7dd6fe",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "4"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT10M",
+      "minutes": 10
+    },
+    "cooking": {
+      "source_text": "PT30M",
+      "minutes": 30
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT40M",
+      "minutes": 40
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "1 cup (200 grams) toor dal",
+          "source_quantity_text": "1 cup (200 grams)",
+          "quantity": {
+            "kind": "unparsed",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "toor-dal",
+            "source_name": "toor dal",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(split pigeon peas or ¾ cup toor dal, ¼ cup moong dal or red lentils & 2 tbsps chana dal)",
+          "optional": false,
+          "alternative_notes": "(split pigeon peas or ¾ cup toor dal, ¼ cup moong dal or red lentils & 2 tbsps chana dal)",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "3 cups water",
+          "source_quantity_text": "3 cups",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "cups",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(to cook dal)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "¾ cup hot water",
+          "source_quantity_text": "¾ cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.75,
+            "maximum": 0.75
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "water-hot",
+            "source_name": "hot water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(use only if required to adjust the consistency)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "1½ to 2 tablespoon oil",
+          "source_quantity_text": "1½ to 2 tablespoon",
+          "quantity": {
+            "kind": "range",
+            "minimum": 1.5,
+            "maximum": 2.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "cooking-oil-choice",
+            "source_name": "oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "½ teaspoon cumin seeds",
+          "source_quantity_text": "½ teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "cumin-seeds",
+            "source_name": "cumin seeds",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(jeera)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "1 teaspoon (4) garlic",
+          "source_quantity_text": "1 teaspoon (4)",
+          "quantity": {
+            "kind": "unparsed",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "garlic",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "cloves, fine chopped",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "1 teaspoon (1 inch) ginger",
+          "source_quantity_text": "1 teaspoon (1 inch)",
+          "quantity": {
+            "kind": "unparsed",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "ginger-fresh",
+            "source_name": "ginger",
+            "catalog_code": "ginger-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "peeled & fine chopped",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i8",
+          "source_text": "1 medium (⅓ to ½ cup) onion",
+          "source_quantity_text": "1 medium (⅓ to ½ cup)",
+          "quantity": {
+            "kind": "unparsed",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "onion-fresh",
+            "source_name": "onion",
+            "catalog_code": "onion-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "(fine chopped)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i9",
+          "source_text": "1 green chilli",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "green-chili",
+            "source_name": "green chilli",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(chopped, optional)",
+          "optional": true,
+          "alternative_notes": "(chopped, optional)",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i10",
+          "source_text": "2 medium (1 cup) tomatoes",
+          "source_quantity_text": "2 medium (1 cup)",
+          "quantity": {
+            "kind": "unparsed",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "tomato-fresh",
+            "source_name": "tomatoes",
+            "catalog_code": "tomato-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "(deseeded, fine chopped)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i11",
+          "source_text": "¼ teaspoon turmeric",
+          "source_quantity_text": "¼ teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.25,
+            "maximum": 0.25
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "turmeric",
+            "source_name": "turmeric",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i12",
+          "source_text": "½ to ¾ teaspoon red chilli powder",
+          "source_quantity_text": "½ to ¾ teaspoon",
+          "quantity": {
+            "kind": "range",
+            "minimum": 0.5,
+            "maximum": 0.75
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "red-chilli-powder",
+            "source_name": "red chilli powder",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i13",
+          "source_text": "½ teaspoon garam masala",
+          "source_quantity_text": "½ teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "garam-masala",
+            "source_name": "garam masala",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i14",
+          "source_text": "1 teaspoon salt",
+          "source_quantity_text": "1 teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(more to adjust)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i15",
+          "source_text": "1 tablespoon kasuri methi",
+          "source_quantity_text": "1 tablespoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "kasuri-methi",
+            "source_name": "kasuri methi",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "dried",
+          "preparation": "(dried fenugreek leaves)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i16",
+          "source_text": "1 to 2 tablespoon coriander leaves",
+          "source_quantity_text": "1 to 2 tablespoon",
+          "quantity": {
+            "kind": "range",
+            "minimum": 1.0,
+            "maximum": 2.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "coriander-leaf-fresh",
+            "source_name": "coriander leaves",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(fine chopped, more for garnish)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i17",
+          "source_text": "1 medium lemon",
+          "source_quantity_text": "1 medium",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "medium",
+          "identity": {
+            "proposed_id": "lemon-fresh",
+            "source_name": "lemon",
+            "catalog_code": "lemon-fresh",
+            "status": "candidate-match"
+          },
+          "form": "dried",
+          "preparation": "(to serve, or use 1 tsp amchur – dried mango powder)",
+          "optional": false,
+          "alternative_notes": "(to serve, or use 1 tsp amchur – dried mango powder)",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i18",
+          "source_text": "2 tablespoons ghee",
+          "source_quantity_text": "2 tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "ghee",
+            "source_name": "ghee",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(oil for a vegan dish)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i19",
+          "source_text": "½ to ¾ teaspoon cumin seeds",
+          "source_quantity_text": "½ to ¾ teaspoon",
+          "quantity": {
+            "kind": "range",
+            "minimum": 0.5,
+            "maximum": 0.75
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "cumin-seeds",
+            "source_name": "cumin seeds",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i20",
+          "source_text": "2 dried red chilies",
+          "source_quantity_text": "2",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "dried-red-chilies",
+            "source_name": "dried red chilies",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "dried",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i21",
+          "source_text": "½ to 1 tablespoon garlic",
+          "source_quantity_text": "½ to 1 tablespoon",
+          "quantity": {
+            "kind": "range",
+            "minimum": 0.5,
+            "maximum": 1.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "garlic",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "fine chopped (I use 1 tbsp)",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i22",
+          "source_text": "⅛ teaspoon hing",
+          "source_quantity_text": "⅛ teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.125,
+            "maximum": 0.125
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "hing",
+            "source_name": "hing",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(asafoetida) (or gluten-free hing)",
+          "optional": false,
+          "alternative_notes": "(asafoetida) (or gluten-free hing)",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i23",
+          "source_text": "⅓ teaspoon red chilli powder",
+          "source_quantity_text": "⅓ teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.3333333333333333,
+            "maximum": 0.3333333333333333
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "red-chilli-powder",
+            "source_name": "red chilli powder",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i24",
+          "source_text": "¼ teaspoon mustard seeds",
+          "source_quantity_text": "¼ teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.25,
+            "maximum": 0.25
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "mustard-seeds",
+            "source_name": "mustard seeds",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "(optional)",
+          "optional": true,
+          "alternative_notes": "(optional)",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i25",
+          "source_text": "1 sprig curry leaves",
+          "source_quantity_text": "1 sprig",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "sprig",
+          "identity": {
+            "proposed_id": "curry-leaves",
+            "source_name": "curry leaves",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "dry",
+          "preparation": "(optional, pat dry)",
+          "optional": true,
+          "alternative_notes": "(optional, pat dry)",
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Rinse dal. Cook in 3 cups water: pressure-cook 3–4 whistles, or use the source Instant Pot option, high pressure 10 minutes with natural release. Mash lightly and adjust with hot water only as needed."
+    },
+    {
+      "number": 2,
+      "text": "Heat main oil and splutter cumin; sauté ginger and garlic, then onion and optional green chile until golden. Briefly stir in main ground spices; add tomatoes and salt and soften. Add to dal and simmer 6–7 minutes. Stir in kasuri methi and coriander."
+    },
+    {
+      "number": 3,
+      "text": "For tadka, heat ghee, fry cumin and optional mustard, then dried chile, garlic and optional curry leaves without browning garlic. Add hing and tadka chile powder, remove from heat and pour over dal. Serve with lemon."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i10"
+  ],
+  "defining_techniques": [
+    "simmering",
+    "frying",
+    "sautéing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i1",
+      "source_note": "(split pigeon peas or ¾ cup toor dal, ¼ cup moong dal or red lentils & 2 tbsps chana dal)"
+    },
+    {
+      "ingredient_id": "g1-i9",
+      "source_note": "(chopped, optional)"
+    },
+    {
+      "ingredient_id": "g1-i17",
+      "source_note": "(to serve, or use 1 tsp amchur – dried mango powder)"
+    },
+    {
+      "ingredient_id": "g1-i22",
+      "source_note": "(asafoetida) (or gluten-free hing)"
+    },
+    {
+      "ingredient_id": "g1-i24",
+      "source_note": "(optional)"
+    },
+    {
+      "ingredient_id": "g1-i25",
+      "source_note": "(optional, pat dry)"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 25
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Optional dhungar smoke is documented but omitted from this selected method; no coal is treated as a food ingredient.",
+      "Some quantity text is compound or approximate; retain text and review before scaling."
+    ]
+  }
+}

@@ -1,0 +1,486 @@
+{
+  "schema_version": "1.0.0",
+  "id": "vn-chinese-sausage-and-jicama-fresh-rolls",
+  "name": "Chinese sausage and jicama fresh rolls",
+  "native_name": "Bò bía",
+  "collection": "Vietnamese",
+  "cuisine": "Vietnamese",
+  "country_code": "VN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Vietnamese diaspora family preparation published by Hungry Huy.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "hungry-huy",
+    "url": "https://www.hungryhuy.com/cach-lam-bo-bia-recipe-vietnamese-spring-rolls-with-chinese-sausage-jicama-carrot-egg/",
+    "author": "Huy Vu",
+    "title": "Bò Bía - Vietnamese Spring Rolls With Chinese Sausage, Jicama, Carrot, Egg",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Huy Vu; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "1c7a6b75448e3ed468cd4f45c06262a09a8e5c53b0286a4af974cdc789a1ddf6",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "4"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT20M",
+      "minutes": 20
+    },
+    "cooking": {
+      "source_text": "PT30M",
+      "minutes": 30
+    },
+    "resting_marinating": {
+      "minimum_minutes": 120,
+      "maximum_minutes": null,
+      "source_note": "Dried shrimp soak 2 hours or overnight refrigerated."
+    },
+    "total": {
+      "source_text": "PT50M",
+      "minutes": 50
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "3-4 tbsp dried shrimp",
+          "source_quantity_text": "3-4 tbsp",
+          "quantity": {
+            "kind": "range",
+            "minimum": 3.0,
+            "maximum": 4.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "dried-shrimp",
+            "source_name": "dried shrimp",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "dried",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "1/2 lb jicama",
+          "source_quantity_text": "1/2 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "jicama",
+            "source_name": "jicama",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "jullienne",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "1 small carrot",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "carrot-fresh",
+            "source_name": "small carrot",
+            "catalog_code": "carrot-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "juilliend",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "2 tsp salt",
+          "source_quantity_text": "2 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "3 Chinese sausages",
+          "source_quantity_text": "3",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "chinese-sausage-lap-cheong",
+            "source_name": "Chinese sausages",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "lạp xưởng – I like the Kam Yen Jan brand",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "2 large eggs",
+          "source_quantity_text": "2",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "egg-whole",
+            "source_name": "large eggs",
+            "catalog_code": "egg-whole",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "2-3 leaves of red leaf lettuce",
+          "source_quantity_text": "2-3 leaves",
+          "quantity": {
+            "kind": "range",
+            "minimum": 2.0,
+            "maximum": 3.0
+          },
+          "unit": "leaves",
+          "identity": {
+            "proposed_id": "lettuce-red-leaf-fresh",
+            "source_name": "of red leaf lettuce",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i8",
+          "source_text": "1 package rice paper",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "rice-paper-dry",
+            "source_name": "package rice paper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "bánh tráng – I used 22 cm",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Dipping Sauce",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "1 garlic clove",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "garlic clove",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": "finely chopped",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "1/2 tsp oil",
+          "source_quantity_text": "1/2 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "cooking-oil-choice",
+            "source_name": "oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i3",
+          "source_text": "2 tbsp hoisin sauce",
+          "source_quantity_text": "2 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "hoisin-sauce",
+            "source_name": "hoisin sauce",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i4",
+          "source_text": "2 tbsp water",
+          "source_quantity_text": "2 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "more or less, to desired thickness",
+          "optional": false,
+          "alternative_notes": "more or less, to desired thickness",
+          "produced_by": null
+        },
+        {
+          "id": "g2-i5",
+          "source_text": "1 tsp sugar",
+          "source_quantity_text": "1 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i6",
+          "source_text": "crushed peanuts",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "peanut-crushed",
+            "source_name": "crushed peanuts",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i7",
+          "source_text": "Sambal Oelek chili paste",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "sambal-oelek",
+            "source_name": "Sambal Oelek chili paste",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Method-only ingredients",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g3-i1",
+          "source_text": "1 cup water",
+          "source_quantity_text": "1 cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "for simmering jicama and carrot; method only",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Soak dried shrimp in warm water 2 hours or overnight refrigerated. Simmer julienned jicama and carrot with salt and 1 cup water about 15 minutes. Make a thin egg omelette and slice into ribbons; pan-fry diagonally sliced sausage until cooked."
+    },
+    {
+      "number": 2,
+      "text": "Briefly soften wrappers in warm water, add lettuce and portions of vegetables, shrimp, egg and sausage, tuck in sides and roll."
+    },
+    {
+      "number": 3,
+      "text": "Brown sauce garlic in oil. Mix hoisin, water and sugar, add to garlic and bring just to a boil; finish with peanuts and sambal. Serve with rolls."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g1-i6",
+    "g1-i8"
+  ],
+  "defining_techniques": [
+    "simmering",
+    "boiling",
+    "frying",
+    "sautéing",
+    "rolling / wrapping",
+    "mixing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g2-i4",
+      "source_note": "more or less, to desired thickness"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 15
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": []
+  }
+}

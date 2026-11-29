@@ -1,0 +1,483 @@
+{
+  "schema_version": "1.0.0",
+  "id": "th-wide-rice-noodles-with-chinese-broccoli",
+  "name": "Wide rice noodles with Chinese broccoli",
+  "native_name": "ผัดซีอิ๊ว",
+  "collection": "Other Asian",
+  "cuisine": "Thai",
+  "country_code": "TH",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Regional attribution is retained only where the selected source supports it.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "hot-thai-kitchen",
+    "url": "https://hot-thai-kitchen.com/pad-see-ew-new/",
+    "author": "Pailin Chongchitnant",
+    "title": "Authentic Thai Pad See Ew ผัดซีอิ้ว",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Pailin Chongchitnant; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "c8bec2dc4a1afc92b89922554239f235e486a194e5846e15048bad43cf57addf",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "2",
+      "2 servings"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT20M",
+      "minutes": 20
+    },
+    "cooking": {
+      "source_text": "PT10M",
+      "minutes": 10
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT30M",
+      "minutes": 30
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Marinated Meat",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "8 oz (225 g) protein of your choice, thinly sliced (see note 1)",
+          "source_quantity_text": "8 oz",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 8.0,
+            "maximum": 8.0
+          },
+          "unit": "oz",
+          "identity": {
+            "proposed_id": "protein-choice",
+            "source_name": "(225 g) protein of your choice, thinly sliced (see note 1)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "2 tsp (10 ml) soy sauce for marinating meat, omit if using shrimp or tofu",
+          "source_quantity_text": "2 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "soy-sauce",
+            "source_name": "(10 ml) soy sauce for marinating meat, omit if using shrimp or tofu",
+            "catalog_code": "soy-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "¼ tsp (1 ml) sugar",
+          "source_quantity_text": "¼ tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.25,
+            "maximum": 0.25
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "(1 ml) sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Pad See Ew",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "3-4 Tbsp (45-60 ml)vegetable oil",
+          "source_quantity_text": "3-4 Tbsp",
+          "quantity": {
+            "kind": "range",
+            "minimum": 3.0,
+            "maximum": 4.0
+          },
+          "unit": "Tbsp",
+          "identity": {
+            "proposed_id": "vegetable-oil",
+            "source_name": "(45-60 ml)vegetable oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "4 cloves garlic, chopped",
+          "source_quantity_text": "4 cloves",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": "cloves",
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "garlic, chopped",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i3",
+          "source_text": "2 large eggs",
+          "source_quantity_text": "2",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "egg-whole",
+            "source_name": "large eggs",
+            "catalog_code": "egg-whole",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i4",
+          "source_text": "4-6 stalks (150 g) Chinese broccoli, aka gai lan, stems thinly sliced on a bias, leaves roughly chopped",
+          "source_quantity_text": "4-6 stalks",
+          "quantity": {
+            "kind": "range",
+            "minimum": 4.0,
+            "maximum": 6.0
+          },
+          "unit": "stalks",
+          "identity": {
+            "proposed_id": "gai-lan-fresh",
+            "source_name": "(150 g) Chinese broccoli, aka gai lan, stems thinly sliced on a bias, leaves roughly chopped",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i5",
+          "source_text": "1 lb (450g) fresh wide rice noodles (ho fun noodles), store bought or make your own (see note 2)",
+          "source_quantity_text": "1 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "ho-fun-rice-noodle-fresh",
+            "source_name": "(450g) fresh wide rice noodles (ho fun noodles), store bought or make your own (see note 2)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "fresh",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i6",
+          "source_text": "4 tsp granulated sugar",
+          "source_quantity_text": "4 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "granulated-sugar",
+            "source_name": "granulated sugar",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i7",
+          "source_text": "Ground white pepper, to taste",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "white-pepper-ground",
+            "source_name": "Ground white pepper, to taste",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "ground",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i8",
+          "source_text": "Optional condiment but highly recommended: chili vinegar (prik nam som)",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "prik-nam-som-prepared",
+            "source_name": "Optional condiment but highly recommended: chili vinegar (prik nam som)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": true,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Sauce",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g3-i1",
+          "source_text": "2 Tbsp (30 ml) oyster sauce",
+          "source_quantity_text": "2 Tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "Tbsp",
+          "identity": {
+            "proposed_id": "oyster-sauce",
+            "source_name": "(30 ml) oyster sauce",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i2",
+          "source_text": "1 Tbsp (15 ml) soy sauce",
+          "source_quantity_text": "1 Tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "Tbsp",
+          "identity": {
+            "proposed_id": "soy-sauce",
+            "source_name": "(15 ml) soy sauce",
+            "catalog_code": "soy-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i3",
+          "source_text": "1 ½ tsp (7.5 ml) fish sauce",
+          "source_quantity_text": "1 ½ tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.5,
+            "maximum": 1.5
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "fish-sauce",
+            "source_name": "(7.5 ml) fish sauce",
+            "catalog_code": "fish-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i4",
+          "source_text": "1 ½ tsp (7.5 ml) Golden Mountain sauce, or sub Maggi Seasoning",
+          "source_quantity_text": "1 ½ tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.5,
+            "maximum": 1.5
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "golden-mountain-sauce-or-sub-maggi-seasoning",
+            "source_name": "(7.5 ml) Golden Mountain sauce, or sub Maggi Seasoning",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g3-i5",
+          "source_text": "2 tsp (10 ml) Thai black soy sauce (see note 3)",
+          "source_quantity_text": "2 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "soy-sauce-thai-black",
+            "source_name": "(10 ml) Thai black soy sauce (see note 3)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Marinate chosen sliced protein with soy sauce and sugar; omit marinade soy for shrimp or tofu. Separate fresh noodles and divide into two portions. Combine sauce ingredients and divide equally."
+    },
+    {
+      "number": 2,
+      "text": "Sear protein in 1 tbsp oil over high heat until cooked and remove. For each portion, warm garlic in 1½ tbsp oil over medium-high, add one egg and scramble briefly, then toss in Chinese broccoli 10–15 seconds."
+    },
+    {
+      "number": 3,
+      "text": "Add half the noodles, sauce and 2 tsp sugar. Toss over high heat, then leave undisturbed 15–30 seconds to char; turn and char again. Return half the protein without its juices. Repeat for second portion; serve with white pepper and optional chile vinegar."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i2",
+    "g2-i3",
+    "g2-i5"
+  ],
+  "defining_techniques": [
+    "marinating",
+    "mixing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g2-i8",
+      "source_note": "Explicitly optional in source group."
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 16
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": []
+  }
+}

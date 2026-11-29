@@ -1,0 +1,412 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gr-greek-chickpea-rice-with-lemon-and-tahini",
+  "name": "Greek chickpea rice with lemon and tahini",
+  "native_name": null,
+  "collection": "European",
+  "cuisine": "Greek",
+  "country_code": "GR",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Regional attribution is retained only where the selected source supports it.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "olive-tomato",
+    "url": "https://www.olivetomato.com/greek-chickpeas-and-rice-lemon-tahini/",
+    "author": "Elena Paravantes, MS, RD",
+    "title": "Greek Chickpeas and Rice with Lemon & Tahini",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Elena Paravantes, MS, RD; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "4e35e203d21d4cc2f3e86f8cc9366748b688fd3d7071af5bd057c9dea5e4619e",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "2",
+      "2 servings"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT10M",
+      "minutes": 10
+    },
+    "cooking": {
+      "source_text": "PT25M",
+      "minutes": 25
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT35M",
+      "minutes": 35
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "1 ½ cup canned or ¾ cup dry chickpeas",
+          "source_quantity_text": "1 ½ cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.5,
+            "maximum": 1.5
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "chickpea-canned-or-dry-choice",
+            "source_name": "canned or ¾ cup dry chickpeas",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "canned",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "1 tablespoon tahini",
+          "source_quantity_text": "1 tablespoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": "tablespoon",
+          "identity": {
+            "proposed_id": "tahini",
+            "source_name": "tahini",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "Juice from 1 ½ lemons plus more for serving",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "lemon-juice",
+            "source_name": "Juice from 1 ½ lemons plus more for serving",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "2 tablespoons extra virgin olive oil",
+          "source_quantity_text": "2 tablespoons",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "olive-oil-extra-virgin",
+            "source_name": "extra virgin olive oil",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "1 medium onion chopped",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "onion-fresh",
+            "source_name": "medium onion chopped",
+            "catalog_code": "onion-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "1 garlic clove minced",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "garlic-fresh",
+            "source_name": "garlic clove minced",
+            "catalog_code": "garlic-fresh",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "¾ cup uncooked medium grain rice",
+          "source_quantity_text": "¾ cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.75,
+            "maximum": 0.75
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "medium-grain-rice-dry",
+            "source_name": "uncooked medium grain rice",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "uncooked",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i8",
+          "source_text": "½ teaspoon salt",
+          "source_quantity_text": "½ teaspoon",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 0.5,
+            "maximum": 0.5
+          },
+          "unit": "teaspoon",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i9",
+          "source_text": "Pepper",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "pepper-unspecified",
+            "source_name": "Pepper",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i10",
+          "source_text": "1 bay leaf",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "bay-leaf",
+            "source_name": "bay leaf",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i11",
+          "source_text": "Parsley",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "parsley-fresh",
+            "source_name": "Parsley",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Method-only ingredients",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g2-i1",
+          "source_text": "3-4 tablespoons water",
+          "source_quantity_text": "3-4 tablespoons",
+          "quantity": {
+            "kind": "range",
+            "minimum": 3.0,
+            "maximum": 4.0
+          },
+          "unit": "tablespoons",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "tahini mixture; method only",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g2-i2",
+          "source_text": "1½ cup water",
+          "source_quantity_text": "1½ cup",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.5,
+            "maximum": 1.5
+          },
+          "unit": "cup",
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "or reserved chickpea liquid; method only",
+          "optional": false,
+          "alternative_notes": "or reserved chickpea liquid; method only",
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Choose canned chickpeas, or soak dry chickpeas overnight and simmer 20–40 minutes, reserving their cooking water. Soften onion in olive oil. Mix tahini, lemon juice and 3–4 tbsp water."
+    },
+    {
+      "number": 2,
+      "text": "Add garlic to onion for 1 minute, then stir in uncooked rice and chickpeas. Add tahini mixture, salt, pepper, bay and about 1½ cups reserved chickpea water or plain water."
+    },
+    {
+      "number": 3,
+      "text": "Simmer 15–20 minutes until rice is cooked and liquid absorbed, adding hot water if needed. Serve with parsley and extra lemon."
+    }
+  ],
+  "components": [],
+  "defining_ingredients": [
+    "g1-i1",
+    "g1-i7"
+  ],
+  "defining_techniques": [
+    "simmering",
+    "sautéing",
+    "mixing"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g2-i2",
+      "source_note": "or reserved chickpea liquid; method only"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 11
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Canned and dry chickpeas are alternatives; card time excludes soaking and cooking dried chickpeas."
+    ]
+  }
+}

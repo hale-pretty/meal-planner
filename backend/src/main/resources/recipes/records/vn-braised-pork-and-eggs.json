@@ -1,0 +1,391 @@
+{
+  "schema_version": "1.0.0",
+  "id": "vn-braised-pork-and-eggs",
+  "name": "Braised pork and eggs",
+  "native_name": "Thịt kho trứng",
+  "collection": "Vietnamese",
+  "cuisine": "Vietnamese",
+  "country_code": "VN",
+  "region": null,
+  "origin_notes": "Country identifies the selected culinary version, not a verified historical invention. Vietnamese diaspora family preparation published by Hungry Huy.",
+  "meal_types": [
+    "lunch",
+    "dinner"
+  ],
+  "source": {
+    "publisher_id": "hungry-huy",
+    "url": "https://www.hungryhuy.com/how-to-make-thit-heo-kho-voi-trung-vietnamese-braised-pork-with-hard-boiled-eggs/",
+    "author": "Huy Vu",
+    "title": "Thịt Kho - Vietnamese Braised Pork with Eggs",
+    "accessed_on": "2026-11-15",
+    "instruction_reuse_status": "original-factual-summary-no-license-granted",
+    "attribution": "Adapted in wording from Huy Vu; ingredient choices and cooking facts follow the linked source.",
+    "license_url": null,
+    "html_sha256": "83389e89e8539f630d840a2d255fdc9702a3a810dbb00fa779e0929b23f698e8",
+    "access_method": "html-recipe-card"
+  },
+  "original_yield": {
+    "source_value": [
+      "5"
+    ],
+    "status": "stated"
+  },
+  "times": {
+    "preparation": {
+      "source_text": "PT10M",
+      "minutes": 10
+    },
+    "cooking": {
+      "source_text": "PT120M",
+      "minutes": 120
+    },
+    "resting_marinating": {
+      "minimum_minutes": null,
+      "maximum_minutes": null,
+      "source_note": "No separate resting/marinating duration extracted; see instructions for overlaps and optional waits."
+    },
+    "total": {
+      "source_text": "PT130M",
+      "minutes": 130
+    }
+  },
+  "ingredient_groups": [
+    {
+      "id": "g1",
+      "name": "Main",
+      "choice_set": null,
+      "ingredients": [
+        {
+          "id": "g1-i1",
+          "source_text": "2 lb pork",
+          "source_quantity_text": "2 lb",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "lb",
+          "identity": {
+            "proposed_id": "pork",
+            "source_name": "pork",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "I like 50% belly 50% shoulder",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i2",
+          "source_text": "tap water",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "tap water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "for first boil",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i3",
+          "source_text": "6 fl oz Rico coconut soda",
+          "source_quantity_text": "6 fl oz",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 6.0,
+            "maximum": 6.0
+          },
+          "unit": "fl oz",
+          "identity": {
+            "proposed_id": "coconut-soda",
+            "source_name": "Rico coconut soda",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "Coke or 7-Up works in a pinch",
+          "optional": false,
+          "alternative_notes": "Coke or 7-Up works in a pinch",
+          "produced_by": null
+        },
+        {
+          "id": "g1-i4",
+          "source_text": "3 tbsp fish sauce",
+          "source_quantity_text": "3 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 3.0,
+            "maximum": 3.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "fish-sauce",
+            "source_name": "fish sauce",
+            "catalog_code": "fish-sauce",
+            "status": "candidate-match"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i5",
+          "source_text": "2 tsp salt",
+          "source_quantity_text": "2 tsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 2.0,
+            "maximum": 2.0
+          },
+          "unit": "tsp",
+          "identity": {
+            "proposed_id": "salt",
+            "source_name": "salt",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i6",
+          "source_text": "filtered water",
+          "source_quantity_text": null,
+          "quantity": {
+            "kind": "unspecified",
+            "minimum": null,
+            "maximum": null
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "water",
+            "source_name": "filtered water",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i7",
+          "source_text": "4 tbsp caramel color (nuoc mau)",
+          "source_quantity_text": "4 tbsp",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 4.0,
+            "maximum": 4.0
+          },
+          "unit": "tbsp",
+          "identity": {
+            "proposed_id": "caramel-color",
+            "source_name": "caramel color (nuoc mau)",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "Depending on how dark your caramel sauce gets, you may not need to use all of it.",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": "nuoc-mau"
+        },
+        {
+          "id": "g1-i8",
+          "source_text": "8 large hard-boiled eggs",
+          "source_quantity_text": "8",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 8.0,
+            "maximum": 8.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "egg-hard-boiled",
+            "source_name": "large hard-boiled eggs",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": "hard-boiled",
+          "preparation": null,
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        },
+        {
+          "id": "g1-i9",
+          "source_text": "1 yellow onion",
+          "source_quantity_text": "1",
+          "quantity": {
+            "kind": "exact",
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "unit": null,
+          "identity": {
+            "proposed_id": "onion-yellow-fresh",
+            "source_name": "yellow onion",
+            "catalog_code": null,
+            "status": "proposed"
+          },
+          "form": null,
+          "preparation": "split into 8 large chunks",
+          "optional": false,
+          "alternative_notes": null,
+          "produced_by": null
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "instructions": [
+    {
+      "number": 1,
+      "text": "Cut pork into 1½-inch cubes. Boil in cleaning water 1–2 minutes, drain and rinse. Add coconut soda, fish sauce, salt and just enough filtered water to cover."
+    },
+    {
+      "number": 2,
+      "text": "Simmer gently 1½–2 hours, covered for the first 40 minutes then uncovered; stir about every 20 minutes. Prepare the linked caramel and add to taste up to the listed amount."
+    },
+    {
+      "number": 3,
+      "text": "Cover eggs with cold water by 1 inch, bring to a boil and stand off heat 8 minutes; cool and peel. Add eggs and onion for the last 30–40 minutes. Reduce liquid by about one-third and adjust seasoning."
+    }
+  ],
+  "components": [
+    {
+      "id": "nuoc-mau",
+      "name": "Vietnamese Caramel Sauce (Nước Màu)",
+      "source_url": "https://www.hungryhuy.com/how-to-make-nuoc-mau-caramel/",
+      "source_sha256": "5997a4e2b25b54e190089d9b8d94a8b48c40fe94e2edaa9fe4a159289311d526",
+      "accessed_on": "2026-11-15",
+      "original_yield": [
+        "1",
+        "1 cup"
+      ],
+      "ingredient_groups": [
+        {
+          "id": "nuoc-mau-g1",
+          "name": "Main",
+          "choice_set": null,
+          "ingredients": [
+            {
+              "id": "nuoc-mau-g1-i1",
+              "source_text": "4 tbsp sugar",
+              "source_quantity_text": "4 tbsp",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 4.0,
+                "maximum": 4.0
+              },
+              "unit": "tbsp",
+              "identity": {
+                "proposed_id": "granulated-sugar",
+                "source_name": "sugar",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": null,
+              "optional": false,
+              "alternative_notes": null,
+              "produced_by": null
+            },
+            {
+              "id": "nuoc-mau-g1-i2",
+              "source_text": "1/2 c filtered warm water",
+              "source_quantity_text": "1/2 c",
+              "quantity": {
+                "kind": "exact",
+                "minimum": 0.5,
+                "maximum": 0.5
+              },
+              "unit": "c",
+              "identity": {
+                "proposed_id": "filtered-warm-water",
+                "source_name": "filtered warm water",
+                "catalog_code": null,
+                "status": "proposed"
+              },
+              "form": null,
+              "preparation": "(or half for a thicker sauce)",
+              "optional": false,
+              "alternative_notes": "(or half for a thicker sauce)",
+              "produced_by": null
+            }
+          ]
+        }
+      ],
+      "instructions": [
+        {
+          "number": 1,
+          "text": "Heat sugar over medium heat, stirring for even melting and browning, about 8–10 minutes. Once very dark and beginning to smoke, continue stirring 20–40 seconds. Remove from heat and carefully add warm water to stop cooking; stir until dissolved."
+        }
+      ],
+      "notes": [
+        "Original source batch; make ahead and use only the amount the parent needs. Remaining batch is not an extra serving of the parent."
+      ]
+    }
+  ],
+  "defining_ingredients": [
+    "g1-i1",
+    "g1-i3",
+    "g1-i8"
+  ],
+  "defining_techniques": [
+    "simmering",
+    "boiling"
+  ],
+  "optional_variations": [
+    {
+      "ingredient_id": "g1-i3",
+      "source_note": "Coke or 7-Up works in a pinch"
+    }
+  ],
+  "adaptation_notes": [
+    "Instructions independently condensed; no ingredient substitutions made to fit the current catalog.",
+    "Source measurements retained without inferred cup-to-gram conversions."
+  ],
+  "dietary_classification": {
+    "status": "unreviewed",
+    "vegetarian": null,
+    "vegan": null,
+    "gluten_free": null
+  },
+  "review": {
+    "source_check": {
+      "status": "research-checked",
+      "checked_on": "2026-11-15",
+      "checked_by": "Codex research agent",
+      "evidence": "Individually opened complete recipe page; card quantities and groups checked against the rendered source; method read for order, timing, temperature and accompaniments.",
+      "source_card_ingredient_count": 9
+    },
+    "human_status": "pending",
+    "reviewer": null,
+    "reviewed_on": null,
+    "cooking_tested": false,
+    "unresolved_questions": [
+      "Hard-boiled eggs in the card are prepared in the method; buy eight eggs, not eight cooked plus eight raw.",
+      "Embedded components keep source batch quantities and may require advance preparation; parent card times exclude their work unless stated."
+    ]
+  }
+}

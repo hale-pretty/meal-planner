@@ -45,7 +45,7 @@ npm ci
 npm run dev
 ```
 
-Open **http://localhost:5173** in your browser. Without AI credentials, the app runs in **sample mode** using the 7 curated recipes packaged in `backend/src/main/resources/`.
+Open **http://localhost:5173** in your browser. Without AI credentials, the app runs in **sample mode** using the 7 shopping-covered recipes from the 90-recipe collection in `backend/src/main/resources/recipes/records/`.
 
 ## Optional: Live AI Generation
 
