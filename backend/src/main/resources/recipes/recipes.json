@@ -14,6 +14,7 @@
       "cookingTimeMinutes": 10,
       "sourceAuthor": "Sarah",
       "sourceUrl": "https://thewoksoflife.com/stir-fried-tomato-and-egg/",
+      "imageUrl": null,
       "ingredients": [
         {
           "code": "tomato-fresh",
@@ -99,6 +100,7 @@
       "cookingTimeMinutes": 50,
       "sourceAuthor": "Irish American Mom",
       "sourceUrl": "https://www.irishamericanmom.com/traditional-irish-potato-soup/",
+      "imageUrl": null,
       "ingredients": [
         {
           "code": "onion-fresh",
@@ -177,6 +179,7 @@
       "cookingTimeMinutes": 55,
       "sourceAuthor": "Irish American Mom",
       "sourceUrl": "https://www.irishamericanmom.com/boxty-irish-potato-pancakes/",
+      "imageUrl": null,
       "ingredients": [
         {
           "code": "potato-fresh",
@@ -243,6 +246,7 @@
       "cookingTimeMinutes": 30,
       "sourceAuthor": "Holly Nilsson",
       "sourceUrl": "https://www.spendwithpennies.com/french-toast/",
+      "imageUrl": null,
       "ingredients": [
         {
           "code": "thick-sliced-bread",
@@ -317,6 +321,7 @@
       "cookingTimeMinutes": 30,
       "sourceAuthor": "Holly Nilsson",
       "sourceUrl": "https://www.spendwithpennies.com/fluffy-pancakes/",
+      "imageUrl": null,
       "ingredients": [
         {
           "code": "wheat-flour-plain",
@@ -401,6 +406,7 @@
       "cookingTimeMinutes": 6,
       "sourceAuthor": "Holly Nilsson",
       "sourceUrl": "https://www.spendwithpennies.com/fluffy-scrambled-eggs/",
+      "imageUrl": null,
       "ingredients": [
         {
           "code": "egg-whole",
@@ -462,6 +468,7 @@
       "cookingTimeMinutes": 75,
       "sourceAuthor": "Huy Vu",
       "sourceUrl": "https://www.hungryhuy.com/chicken-pho-recipe/",
+      "imageUrl": null,
       "ingredients": [
         {
           "code": "onion-fresh",

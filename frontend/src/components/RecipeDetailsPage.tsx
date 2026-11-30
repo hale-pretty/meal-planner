@@ -82,7 +82,7 @@ export default function RecipeDetailsPage() {
         className="w-20 rounded-lg border border-line-strong px-3 py-2" />
     </label>
     <div className="mt-6"><button type="button" onClick={() => createChecklist()} className="button-primary"><Icon name="bag" />Create shopping list</button></div>
-    </div><KitchenPhoto /></div>
+    </div><KitchenPhoto imageUrl={recipe.imageUrl} alt={recipe.name} caption={recipe.imageUrl ? (recipe.sourceAuthor ? `Photo · ${recipe.sourceAuthor}` : 'Dish photo') : 'Illustrative food photo'} /></div>
     {showReplaceDialog && <Modal onClose={() => setShowReplaceDialog(false)} labelledBy="replace-checklist-title" describedBy="replace-checklist-description">
         <h3 id="replace-checklist-title" className="text-xl font-semibold text-ink">Replace shopping list?</h3>
         <p id="replace-checklist-description" className="mt-3 leading-relaxed text-muted">This replaces your current list. Your product choices and “Have it” marks will be cleared.</p>

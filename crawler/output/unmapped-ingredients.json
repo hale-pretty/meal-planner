@@ -1,0 +1,300 @@
+{
+  "ingredients": [
+    {
+      "code": "aubergine",
+      "name": "Aubergine",
+      "form": null,
+      "unit": "EACH",
+      "vegetarian": true,
+      "vegan": true,
+      "seenInRecipes": [
+        "it-mediterranean-halloumi-bulgur"
+      ],
+      "rawLabels": [
+        "1 aubergine "
+      ]
+    },
+    {
+      "code": "baby-leaf-salad",
+      "name": "Baby leaf salad",
+      "form": null,
+      "unit": "G",
+      "vegetarian": true,
+      "vegan": true,
+      "seenInRecipes": [
+        "fr-honey-mustard-chicken-with-greens"
+      ],
+      "rawLabels": [
+        "Baby leaf salad (50g)"
+      ]
+    },
+    {
+      "code": "basa-fillets",
+      "name": "Basa fillets",
+      "form": null,
+      "unit": "EACH",
+      "vegetarian": false,
+      "vegan": false,
+      "seenInRecipes": [
+        "th-coconut-poached-basa-tom-kha-rice",
+        "fr-crispy-fish-with-tarragon-sauce"
+      ],
+      "rawLabels": [
+        "Basa fillets (2pcs)"
+      ]
+    },
+    {
+      "code": "bulgur-wheat",
+      "name": "Bulgur wheat",
+      "form": null,
+      "unit": "G",
+      "vegetarian": true,
+      "vegan": true,
+      "seenInRecipes": [
+        "it-mediterranean-halloumi-bulgur"
+      ],
+      "rawLabels": [
+        "150g pilavlik bulgur "
+      ]
+    },
+    {
+      "code": "cherry-tomatoes",
+      "name": "Cherry tomatoes",
+      "form": null,
+      "unit": "G",
+      "vegetarian": true,
+      "vegan": true,
+      "seenInRecipes": [
+        "it-mediterranean-halloumi-bulgur"
+      ],
+      "rawLabels": [
+        "125g cherry tomatoes"
+      ]
+    },
+    {
+      "code": "cider-vinegar",
+      "name": "Cider vinegar",
+      "form": null,
+      "unit": "ML",
+      "vegetarian": true,
+      "vegan": true,
+      "seenInRecipes": [
+        "fr-honey-mustard-chicken-with-greens"
+      ],
+      "rawLabels": [
+        "Cider vinegar (15ml)"
+      ]
+    },
+    {
+      "code": "cornish-clotted-cream",
+      "name": "Cornish clotted cream",
+      "form": null,
+      "unit": "G",
+      "vegetarian": true,
+      "vegan": false,
+      "seenInRecipes": [
+        "fr-crispy-fish-with-tarragon-sauce"
+      ],
+      "rawLabels": [
+        "Cornish clotted cream (40g)"
+      ]
+    },
+    {
+      "code": "dill",
+      "name": "Dill",
+      "form": null,
+      "unit": "G",
+      "vegetarian": true,
+      "vegan": true,
+      "seenInRecipes": [
+        "fr-crispy-fish-with-tarragon-sauce"
+      ],
+      "rawLabels": [
+        "Dill (5g)"
+      ]
+    },
+    {
+      "code": "fine-green-beans",
+      "name": "Fine green beans",
+      "form": null,
+      "unit": "G",
+      "vegetarian": true,
+      "vegan": true,
+      "seenInRecipes": [
+        "fr-honey-mustard-chicken-with-greens"
+      ],
+      "rawLabels": [
+        "Fine green beans (160g)"
+      ]
+    },
+    {
+      "code": "halloumi",
+      "name": "Halloumi",
+      "form": null,
+      "unit": "G",
+      "vegetarian": true,
+      "vegan": false,
+      "seenInRecipes": [
+        "it-mediterranean-halloumi-bulgur"
+      ],
+      "rawLabels": [
+        "200g hallumi"
+      ]
+    },
+    {
+      "code": "honey",
+      "name": "Honey",
+      "form": null,
+      "unit": "G",
+      "vegetarian": true,
+      "vegan": false,
+      "seenInRecipes": [
+        "fr-honey-mustard-chicken-with-greens"
+      ],
+      "rawLabels": [
+        "Honey (25g) x2"
+      ]
+    },
+    {
+      "code": "intense-vegetable-stock-mix",
+      "name": "Intense vegetable stock mix",
+      "form": null,
+      "unit": "G",
+      "vegetarian": true,
+      "vegan": true,
+      "seenInRecipes": [
+        "fr-crispy-fish-with-tarragon-sauce"
+      ],
+      "rawLabels": [
+        "Intense vegetable stock mix (5.5g)"
+      ]
+    },
+    {
+      "code": "lemongrass-and-lime-leaf-paste",
+      "name": "Lemongrass and lime leaf paste",
+      "form": null,
+      "unit": "G",
+      "vegetarian": true,
+      "vegan": true,
+      "seenInRecipes": [
+        "th-coconut-poached-basa-tom-kha-rice"
+      ],
+      "rawLabels": [
+        "Lemongrass and lime leaf paste (20g)"
+      ]
+    },
+    {
+      "code": "pumpkin-seeds",
+      "name": "Pumpkin seeds",
+      "form": null,
+      "unit": "G",
+      "vegetarian": true,
+      "vegan": true,
+      "seenInRecipes": [
+        "it-mediterranean-halloumi-bulgur"
+      ],
+      "rawLabels": [
+        "30g pumpkin seeds"
+      ]
+    },
+    {
+      "code": "red-wine-vinegar",
+      "name": "Red wine vinegar",
+      "form": null,
+      "unit": "ML",
+      "vegetarian": true,
+      "vegan": true,
+      "seenInRecipes": [
+        "it-mediterranean-halloumi-bulgur"
+      ],
+      "rawLabels": [
+        "15ml red wine vinegar"
+      ]
+    },
+    {
+      "code": "skinless-chicken-thighs",
+      "name": "Skinless chicken thighs",
+      "form": null,
+      "unit": "G",
+      "vegetarian": false,
+      "vegan": false,
+      "seenInRecipes": [
+        "fr-honey-mustard-chicken-with-greens"
+      ],
+      "rawLabels": [
+        "Skinless chicken thighs (320g)"
+      ]
+    },
+    {
+      "code": "solid-creamed-coconut",
+      "name": "Solid creamed coconut",
+      "form": null,
+      "unit": "G",
+      "vegetarian": true,
+      "vegan": true,
+      "seenInRecipes": [
+        "th-coconut-poached-basa-tom-kha-rice"
+      ],
+      "rawLabels": [
+        "Solid creamed coconut (25g)"
+      ]
+    },
+    {
+      "code": "spring-greens",
+      "name": "Spring greens",
+      "form": null,
+      "unit": "G",
+      "vegetarian": true,
+      "vegan": true,
+      "seenInRecipes": [
+        "fr-crispy-fish-with-tarragon-sauce"
+      ],
+      "rawLabels": [
+        "Spring greens (150g)"
+      ]
+    },
+    {
+      "code": "white-cup-mushrooms",
+      "name": "White cup mushrooms",
+      "form": null,
+      "unit": "G",
+      "vegetarian": true,
+      "vegan": true,
+      "seenInRecipes": [
+        "th-coconut-poached-basa-tom-kha-rice",
+        "fr-crispy-fish-with-tarragon-sauce"
+      ],
+      "rawLabels": [
+        "White cup mushrooms (160g)"
+      ]
+    },
+    {
+      "code": "white-wine-vinegar",
+      "name": "White wine vinegar",
+      "form": null,
+      "unit": "ML",
+      "vegetarian": true,
+      "vegan": true,
+      "seenInRecipes": [
+        "fr-crispy-fish-with-tarragon-sauce"
+      ],
+      "rawLabels": [
+        "White wine vinegar (15ml)"
+      ]
+    },
+    {
+      "code": "wholegrain-mustard",
+      "name": "Wholegrain mustard",
+      "form": null,
+      "unit": "G",
+      "vegetarian": true,
+      "vegan": true,
+      "seenInRecipes": [
+        "fr-honey-mustard-chicken-with-greens"
+      ],
+      "rawLabels": [
+        "Wholegrain mustard (21g)"
+      ]
+    }
+  ]
+}

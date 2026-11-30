@@ -16,13 +16,21 @@ public record MealSuggestionsResponse(String generationMode, String message, Lis
             List<String> dietLabels,
             String sourceAuthor,
             String sourceUrl,
+            String imageUrl,
             List<Ingredient> ingredients,
             List<Step> steps) {
+        public Recipe(String code, String name, String nativeName, String description, String cuisine, String mealType,
+                int servings, int cookingTimeMinutes, List<String> dietLabels, String sourceAuthor, String sourceUrl,
+                List<Ingredient> ingredients, List<Step> steps) {
+            this(code, name, nativeName, description, cuisine, mealType, servings, cookingTimeMinutes, dietLabels,
+                    sourceAuthor, sourceUrl, null, ingredients, steps);
+        }
+
         public Recipe(String code, String name, String description, String cuisine, String mealType,
                 int servings, int cookingTimeMinutes, List<String> dietLabels, List<Ingredient> ingredients,
                 List<Step> steps) {
             this(code, name, null, description, cuisine, mealType, servings, cookingTimeMinutes, dietLabels,
-                    null, null, ingredients, steps);
+                    null, null, null, ingredients, steps);
         }
     }
 

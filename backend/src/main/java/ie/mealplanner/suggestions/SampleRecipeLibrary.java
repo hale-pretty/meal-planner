@@ -35,12 +35,13 @@ public class SampleRecipeLibrary {
             List<String> dietLabels,
             String sourceAuthor,
             String sourceUrl,
+            String imageUrl,
             List<MealSuggestionsResponse.Ingredient> ingredients,
             List<MealSuggestionsResponse.Step> steps) {
         public MealSuggestionsResponse.Recipe toRecipe(String mealType) {
             return new MealSuggestionsResponse.Recipe(
                     code, name, nativeName, description, cuisine, mealType,
-                    servings, cookingTimeMinutes, dietLabels, sourceAuthor, sourceUrl, ingredients, steps);
+                    servings, cookingTimeMinutes, dietLabels, sourceAuthor, sourceUrl, imageUrl, ingredients, steps);
         }
 
         public MealSuggestionsResponse.Recipe toDefaultRecipe() {
@@ -132,6 +133,10 @@ public class SampleRecipeLibrary {
                 if (sourceUrl != null && !sourceUrl.startsWith("https://")) {
                     throw new IOException("Unsafe sourceUrl on " + code);
                 }
+                String imageUrl = nullableText(node.path("imageUrl"));
+                if (imageUrl != null && !imageUrl.startsWith("https://")) {
+                    throw new IOException("Unsafe imageUrl on " + code);
+                }
 
                 loaded.put(code, new CuratedRecipe(
                         code,
@@ -145,6 +150,7 @@ public class SampleRecipeLibrary {
                         List.copyOf(dietLabels),
                         nullableText(node.path("sourceAuthor")),
                         sourceUrl,
+                        imageUrl,
                         List.copyOf(ingredients),
                         List.copyOf(steps)));
             }

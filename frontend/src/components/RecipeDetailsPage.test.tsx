@@ -14,6 +14,8 @@ const suggestions: MealSuggestionsResponse = {
     code: 'soup', name: 'Potato soup', description: 'A warming soup.', cuisine: 'irish', mealType: 'dinner',
     servings: 2, cookingTimeMinutes: 30, dietLabels: ['vegetarian'],
     ingredients: [{ code: 'potato', name: 'Potato', form: 'Fresh', quantity: 500, unit: 'G', note: 'peeled and diced' }],
+    imageUrl: 'https://production-media.gousto.co.uk/cms/mood-image/potato-soup.jpg',
+    sourceAuthor: 'Gousto',
     steps: [{ number: 1, instruction: 'Chop the potatoes.' }, { number: 2, instruction: 'Simmer until soft.' }],
   }],
 }
@@ -31,6 +33,8 @@ describe('recipe details', () => {
     const user = userEvent.setup()
     renderDetails('soup')
     expect(screen.getByRole('heading', { name: 'Potato soup' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Potato soup' })).toHaveAttribute('src', 'https://production-media.gousto.co.uk/cms/mood-image/potato-soup.jpg')
+    expect(screen.getByText('Photo · Gousto')).toBeInTheDocument()
     expect(screen.getByText('A warming soup.')).toBeInTheDocument()
     expect(screen.getByText('500 g Potato, Fresh (peeled and diced)')).toBeInTheDocument()
     expect(screen.getByText('Chop the potatoes.')).toBeInTheDocument()

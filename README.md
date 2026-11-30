@@ -7,6 +7,7 @@ A full-stack web application (and optional Chrome extension) for shoppers in Ire
 - `backend/` — Java 21, Spring Boot 3.5, Gradle (stateless in-memory JSON catalog & recipe engine)
 - `frontend/` — React 19, TypeScript, Vite, Tailwind CSS v4, React Router, TanStack Query
 - `extension/` — Optional Manifest V3 Chrome extension (WXT + React) to step through selected items in Dunnes, Tesco, or Asia Market carts
+- `crawler/` — Standalone deterministic TypeScript recipe crawler (`Node 22 + Zod + Vitest`) targeting Gousto Cookbook's metric JSON endpoints
 - `recipes-archive/` — Archived legacy research recipe records (`legacy-records/*.json`) preserved for converting additional curated dishes
 
 ## Architecture & Unified Data Model
@@ -92,6 +93,18 @@ npm run build
 
 In `chrome://extensions`, enable **Developer mode** and load `extension/.output/chrome-mv3` as an unpacked extension.
 
+## Deterministic Recipe Crawler (`crawler/`)
+
+Crawls Gousto Cookbook recipes politely (`1.5s` delay between requests), strictly rejects non-metric units, accepts unmapped metric ingredients, captures finished-dish `imageUrl`s, and stages results in `crawler/output/`:
+
+```sh
+cd crawler
+npm ci
+npm run crawl -- --limit 36     # Fetch & cache across cuisines, then normalize
+npm run normalize               # Pure offline deterministic pass over .cache/
+npm run promote                 # Promote 100% store-covered recipes to backend
+```
+
 ## Running Tests & Builds
 
 **Backend:**
@@ -116,4 +129,11 @@ npm run typecheck
 npm test
 npm run build
 npm run test:e2e
+```
+
+**Crawler:**
+```sh
+cd crawler
+npm run typecheck
+npm test
 ```

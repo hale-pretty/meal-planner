@@ -21,6 +21,7 @@ export type MealRecipe = {
   dietLabels: string[]
   sourceAuthor?: string | null
   sourceUrl?: string | null
+  imageUrl?: string | null
   ingredients: MealIngredient[]
   steps: { number: number; instruction: string }[]
 }
@@ -66,6 +67,7 @@ export function isMealRecipe(value: unknown): value is MealRecipe {
     && Array.isArray(recipe.dietLabels) && recipe.dietLabels.every((label) => typeof label === 'string')
     && nullableString(recipe.sourceAuthor)
     && (recipe.sourceUrl === undefined || recipe.sourceUrl === null || (typeof recipe.sourceUrl === 'string' && recipe.sourceUrl.startsWith('https://')))
+    && (recipe.imageUrl === undefined || recipe.imageUrl === null || (typeof recipe.imageUrl === 'string' && recipe.imageUrl.startsWith('https://')))
     && Array.isArray(recipe.ingredients) && recipe.ingredients.every((ingredient) =>
       typeof ingredient === 'object' && ingredient !== null && typeof ingredient.code === 'string'
       && typeof ingredient.name === 'string' && (ingredient.form === null || typeof ingredient.form === 'string')

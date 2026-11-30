@@ -17,6 +17,7 @@ type RawSeedRecipe = {
   cookingTimeMinutes: number
   sourceAuthor: string | null
   sourceUrl: string | null
+  imageUrl?: string | null
   ingredients: { code: string; quantity: number; unit: string; note: string | null }[]
   steps: { number: number; instruction: string }[]
 }
@@ -46,6 +47,7 @@ export const unifiedRecipes: MealRecipe[] = rawRecipes.map(r => {
     dietLabels,
     sourceAuthor: r.sourceAuthor,
     sourceUrl: r.sourceUrl,
+    imageUrl: r.imageUrl ?? null,
     ingredients: r.ingredients.map(i => {
       const p = policies.get(i.code)!
       return { code: i.code, name: p.name, form: p.form, quantity: i.quantity, unit: i.unit, note: i.note }

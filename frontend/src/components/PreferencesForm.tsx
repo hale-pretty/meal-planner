@@ -223,7 +223,7 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
           <p className="mt-2 text-muted">{suggestions.message}</p>
           {suggestions.recipes.length === 0 ? <p role="status" className="mt-4 rounded-lg bg-cream p-4 text-ink">No recipes match these choices. Try another cuisine or allow more cooking time.</p>
             : <ul className="recipe-grid">{suggestions.recipes.map((recipe, index) => <li key={recipe.code} className="recipe-card">
-              <div className="recipe-card-photo"><img src={`/images/${index % 3 === 0 ? 'kitchen' : index % 3 === 1 ? 'pasta' : 'bowl'}-inspiration.jpg`} alt="" width="800" height="500" loading="lazy" /><span>Illustrative photo · not this recipe</span></div>
+              <div className="recipe-card-photo"><img src={recipe.imageUrl ?? `/images/${index % 3 === 0 ? 'kitchen' : index % 3 === 1 ? 'pasta' : 'bowl'}-inspiration.jpg`} alt={recipe.imageUrl ? recipe.name : ''} width="800" height="500" loading="lazy" /><span>{recipe.imageUrl ? (recipe.sourceAuthor ? `Photo · ${recipe.sourceAuthor}` : 'Dish photo') : 'Illustrative photo · not this recipe'}</span></div>
               <div className="recipe-card-body">
               <span className="text-xs font-semibold uppercase tracking-wide text-primary">{suggestions.generationMode === 'live' ? 'AI-generated recipe' : 'Sample recipe'}</span>
               <h3 className="mt-2 text-lg font-semibold text-ink">{recipe.name}</h3>

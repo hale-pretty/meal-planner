@@ -18,10 +18,22 @@ export function Badge({ children, sage = false }: { children: ReactNode; sage?: 
   return <span className={`badge${sage ? ' badge-sage' : ''}`}>{children}</span>
 }
 
-export function KitchenPhoto({ className = '', showCaption = true }: { className?: string; showCaption?: boolean }) {
+export function KitchenPhoto({
+  className = '',
+  showCaption = true,
+  imageUrl,
+  alt = 'A colorful bowl of fresh vegetables and greens on a rustic table',
+  caption = 'Illustrative food photo',
+}: {
+  className?: string
+  showCaption?: boolean
+  imageUrl?: string | null
+  alt?: string
+  caption?: string
+}) {
   return <figure className={`kitchen-photo ${className}`}>
-    <img src="/images/kitchen-inspiration.jpg" alt="A colorful bowl of fresh vegetables and greens on a rustic table" width="1400" height="933" />
-    {showCaption && <figcaption>Illustrative food photo</figcaption>}
+    <img src={imageUrl ?? '/images/kitchen-inspiration.jpg'} alt={imageUrl ? alt : 'A colorful bowl of fresh vegetables and greens on a rustic table'} width="1400" height="933" />
+    {showCaption && <figcaption>{caption}</figcaption>}
   </figure>
 }
 

@@ -4,6 +4,7 @@
 **/node_modules/
 **/dist/
 **/.playwright-mcp/
+crawler/.cache/
 
 # Local configuration and credentials
 .env
