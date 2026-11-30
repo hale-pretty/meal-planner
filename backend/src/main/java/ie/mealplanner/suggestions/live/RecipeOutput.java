@@ -1,6 +1,7 @@
 package ie.mealplanner.suggestions.live;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import ie.mealplanner.catalog.Ingredient;
 import ie.mealplanner.preferences.Cuisine;
 import ie.mealplanner.preferences.PreferenceRequest;
 import ie.mealplanner.suggestions.MealSuggestionsResponse;
@@ -19,13 +20,13 @@ import static ie.mealplanner.suggestions.live.GenerationFailure.Category.INVALID
 final class RecipeOutput {
     private RecipeOutput() { }
 
-    static Map<String, Object> schema(List<LiveSuggestionProvider.CatalogIngredient> catalog) {
+    static Map<String, Object> schema(List<Ingredient> catalog) {
         return object(Map.of("recipes", array(object(Map.of(
                 "name", text(200), "description", text(1000),
                 "cuisine", choice(java.util.Arrays.stream(Cuisine.values()).filter(c -> c != Cuisine.ANY).map(Cuisine::code).toList()),
                 "mealType", choice(List.of("breakfast", "lunch", "dinner")),
                 "servings", integer(1, 8), "cookingTimeMinutes", integer(1, 720),
-                "ingredients", array(object(Map.of("code", choice(catalog.stream().map(i -> i.code()).toList()),
+                "ingredients", array(object(Map.of("code", choice(catalog.stream().map(Ingredient::code).toList()),
                         "quantity", Map.of("type", "number", "exclusiveMinimum", 0, "maximum", 100000),
                         "unit", choice(List.of("G", "ML", "EACH")))), 1, 20),
                 "steps", array(object(Map.of("number", integer(1, 20), "instruction", text(2000))), 1, 20)
@@ -33,10 +34,10 @@ final class RecipeOutput {
     }
 
     static MealSuggestionsResponse validate(JsonNode output, JsonNode schema, PreferenceRequest request,
-            List<LiveSuggestionProvider.CatalogIngredient> catalog) {
+            List<Ingredient> catalog) {
         checkShape(output, schema);
-        Map<String, LiveSuggestionProvider.CatalogIngredient> byCode = catalog.stream()
-                .collect(Collectors.toMap(i -> i.code(), Function.identity()));
+        Map<String, Ingredient> byCode = catalog.stream()
+                .collect(Collectors.toMap(Ingredient::code, Function.identity()));
         List<MealSuggestionsResponse.Recipe> recipes = new ArrayList<>();
         Set<String> names = new HashSet<>();
         for (JsonNode recipe : output.get("recipes")) {
@@ -50,19 +51,19 @@ final class RecipeOutput {
             Set<String> codes = new HashSet<>();
             boolean vegetarian = true;
             boolean vegan = true;
-            for (JsonNode ingredient : recipe.get("ingredients")) {
-                String code = ingredient.get("code").asText();
-                var identity = byCode.get(code);
-                var policy = IngredientPolicy.forCode(code);
-                require(identity != null && policy != null && codes.add(code));
-                require(!request.excludedIngredientCodes().contains(code) && policy.permits(request.diet()));
-                String unit = ingredient.get("unit").asText();
-                require(policy.units().contains(unit));
-                BigDecimal quantity = ingredient.get("quantity").decimalValue();
+            for (JsonNode item : recipe.get("ingredients")) {
+                String code = item.get("code").asText();
+                var canonical = byCode.get(code);
+                require(canonical != null && codes.add(code));
+                require(!request.excludedIngredientCodes().contains(code) && canonical.permits(request.diet()));
+                String unit = item.get("unit").asText();
+                require(canonical.unit().name().equals(unit));
+                BigDecimal quantity = item.get("quantity").decimalValue();
                 require(!unit.equals("EACH") || quantity.stripTrailingZeros().scale() <= 0);
-                vegetarian &= policy.vegetarian();
-                vegan &= policy.vegan();
-                ingredients.add(new MealSuggestionsResponse.Ingredient(code, identity.name(), identity.form(), quantity, unit));
+                vegetarian &= canonical.vegetarian();
+                vegan &= canonical.vegan();
+                ingredients.add(new MealSuggestionsResponse.Ingredient(
+                        code, canonical.name(), canonical.form(), quantity, unit));
             }
             List<MealSuggestionsResponse.Step> steps = new ArrayList<>();
             for (JsonNode step : recipe.get("steps")) {

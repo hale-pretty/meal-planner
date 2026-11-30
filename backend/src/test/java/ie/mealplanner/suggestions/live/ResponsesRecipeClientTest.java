@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import ie.mealplanner.catalog.Ingredient;
+import ie.mealplanner.catalog.PackUnit;
 import ie.mealplanner.preferences.*;
 import java.io.IOException;
 import java.net.SocketTimeoutException;
@@ -36,8 +38,9 @@ class ResponsesRecipeClientTest {
     private ResponsesRecipeClient client;
     private final PreferenceRequest preferences = new PreferenceRequest(Cuisine.IRISH, MealType.DINNER, 2, 30,
             Diet.VEGAN, List.of("milk-whole"), null);
-    private final List<LiveSuggestionProvider.CatalogIngredient> catalog = List.of(
-            new LiveSuggestionProvider.CatalogIngredient("potato-fresh", "Potatoes", "fresh"));
+    private final List<Ingredient> catalog = List.of(
+            new Ingredient("potato-fresh", "Potatoes", "fresh", PackUnit.G, true, true),
+            new Ingredient("salt", "Salt", null, PackUnit.G, true, true));
 
     @BeforeEach void setup() {
         var builder = RestClient.builder().baseUrl("https://provider.invalid/v1").defaultHeader("Authorization", "Bearer test-only");
@@ -49,8 +52,11 @@ class ResponsesRecipeClientTest {
         return (ObjectNode) mapper.readTree("""
                 {"recipes":[
                   {"name":"Potato soup","description":"A potato soup.","cuisine":"irish","mealType":"dinner",
-                   "servings":2,"cookingTimeMinutes":30,"ingredients":[{"code":"potato-fresh","quantity":400,"unit":"G"}],
-                   "steps":[{"number":1,"instruction":"Simmer potatoes in water until tender."}]},
+                   "servings":2,"cookingTimeMinutes":30,"ingredients":[
+                     {"code":"potato-fresh","quantity":400,"unit":"G"},
+                     {"code":"salt","quantity":4,"unit":"G"}
+                   ],
+                   "steps":[{"number":1,"instruction":"Simmer potatoes in salted water until tender."}]},
                   {"name":"Potato mash","description":"Simple mash.","cuisine":"irish","mealType":"dinner",
                    "servings":2,"cookingTimeMinutes":25,"ingredients":[{"code":"potato-fresh","quantity":500,"unit":"G"}],
                    "steps":[{"number":1,"instruction":"Boil potatoes until tender and mash."}]},
@@ -73,7 +79,7 @@ class ResponsesRecipeClientTest {
                 .andRespond(withSuccess(response, MediaType.APPLICATION_JSON));
     }
 
-    @Test void sendsStructuredPreferencesAndResolvesCatalogMetadata() throws Exception {
+    @Test void sendsStructuredPreferencesAndResolvesCatalogMetadataIncludingNullForms() throws Exception {
         server.expect(requestTo("https://provider.invalid/v1/responses"))
                 .andExpect(method(HttpMethod.POST))
                 .andExpect(header("Authorization", "Bearer test-only"))
@@ -95,6 +101,9 @@ class ResponsesRecipeClientTest {
                     assertThat(context.path("preferences").has("retailerCode")).isFalse();
                     assertThat(context.at("/preferences/excludedIngredientCodes/0").asText()).isEqualTo("milk-whole");
                     assertThat(context.at("/ingredients/0/code").asText()).isEqualTo("potato-fresh");
+                    assertThat(context.at("/ingredients/0/unit").asText()).isEqualTo("G");
+                    assertThat(context.at("/ingredients/1/code").asText()).isEqualTo("salt");
+                    assertThat(context.at("/ingredients/1/form").isNull()).isTrue();
                     assertThat(body.toString()).doesNotContain("product_url", "packLabel", "test-only");
                 }).andRespond(withSuccess(envelope(batch().toString()), MediaType.APPLICATION_JSON));
         var result = client.generate(preferences, catalog);
@@ -103,6 +112,7 @@ class ResponsesRecipeClientTest {
         assertThat(result.recipes()).extracting(r -> r.code()).doesNotHaveDuplicates().allMatch(code -> code.startsWith("live-"));
         assertThat(result.recipes().getFirst().ingredients().getFirst().name()).isEqualTo("Potatoes");
         assertThat(result.recipes().getFirst().ingredients().getFirst().form()).isEqualTo("fresh");
+        assertThat(result.recipes().getFirst().ingredients().get(1).form()).isNull();
         assertThat(result.recipes().getFirst().dietLabels()).containsExactly("vegetarian", "vegan");
         server.verify();
     }
@@ -174,7 +184,7 @@ class ResponsesRecipeClientTest {
         var batch = batch();
         ingredient((ObjectNode) batch.at("/recipes/0")).put("code", "chicken-breast-raw");
         var expanded = new ArrayList<>(catalog);
-        expanded.add(new LiveSuggestionProvider.CatalogIngredient("chicken-breast-raw", "Chicken", "raw"));
+        expanded.add(new Ingredient("chicken-breast-raw", "Chicken", "raw", PackUnit.G, false, false));
         respond(envelope(batch.toString()));
         fails(INVALID_OUTPUT, preferences, expanded);
     }
@@ -189,7 +199,7 @@ class ResponsesRecipeClientTest {
         var batch = batch();
         ingredient((ObjectNode) batch.at("/recipes/0")).put("code", "egg-whole").put("unit", "EACH").put("quantity", 1.5);
         var expanded = new ArrayList<>(catalog);
-        expanded.add(new LiveSuggestionProvider.CatalogIngredient("egg-whole", "Eggs", "whole"));
+        expanded.add(new Ingredient("egg-whole", "Eggs", "whole", PackUnit.EACH, true, false));
         respond(envelope(batch.toString()));
         fails(INVALID_OUTPUT, new PreferenceRequest(Cuisine.IRISH, MealType.DINNER, 2, 30, Diet.NONE, List.of(), null), expanded);
     }
@@ -275,7 +285,7 @@ class ResponsesRecipeClientTest {
     }
 
     private void fails(GenerationFailure.Category category, PreferenceRequest request,
-            List<LiveSuggestionProvider.CatalogIngredient> ingredients) {
+            List<Ingredient> ingredients) {
         assertThatThrownBy(() -> client.generate(request, ingredients)).isInstanceOfSatisfying(GenerationFailure.class, failure -> {
             assertThat(failure.category()).isEqualTo(category);
             assertThat(failure).hasMessage("Meal generation failed").hasNoCause();

@@ -1,0 +1,771 @@
+{
+  "retailers": [
+    {
+      "code": "tesco",
+      "name": "Tesco Ireland",
+      "websiteUrl": "https://www.tesco.ie"
+    },
+    {
+      "code": "dunnes",
+      "name": "Dunnes Stores",
+      "websiteUrl": "https://www.dunnesstoresgrocery.com"
+    },
+    {
+      "code": "asia-market",
+      "name": "Asia Market",
+      "websiteUrl": "https://www.asiamarket.ie"
+    }
+  ],
+  "products": [
+    {
+      "ingredientCode": "salt",
+      "retailerCode": "tesco",
+      "name": "Dri-Pak Table Salt 750G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/313164995",
+      "packQuantity": 750,
+      "packUnit": "G",
+      "packLabel": "750 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "egg-whole",
+      "retailerCode": "tesco",
+      "name": "Tesco Free Range Eggs Large Box Of 12",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/260300783",
+      "packQuantity": 12,
+      "packUnit": "EACH",
+      "packLabel": "Box of 12",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "butter",
+      "retailerCode": "tesco",
+      "name": "Tesco Butter 454G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/256148289",
+      "packQuantity": 454,
+      "packUnit": "G",
+      "packLabel": "454 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "wheat-flour-plain",
+      "retailerCode": "tesco",
+      "name": "Tesco Plain Flour 2Kg Bag",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/251959276",
+      "packQuantity": 2000,
+      "packUnit": "G",
+      "packLabel": "2 kg bag",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "chicken-breast-raw",
+      "retailerCode": "tesco",
+      "name": "Tesco Irish Chicken Breast Fillets 500G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/313963527",
+      "packQuantity": 500,
+      "packUnit": "G",
+      "packLabel": "500 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "chicken-whole-raw",
+      "retailerCode": "tesco",
+      "name": "Tesco Irish Large Whole Chicken 2Kg",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/293332585",
+      "packQuantity": 2000,
+      "packUnit": "G",
+      "packLabel": "2 kg",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "tomato-fresh",
+      "retailerCode": "tesco",
+      "name": "Tesco Salad Tomatoes 6 Pack",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/255208088",
+      "packQuantity": 6,
+      "packUnit": "EACH",
+      "packLabel": "6 pack",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "garlic-fresh",
+      "retailerCode": "tesco",
+      "name": "Tesco Garlic 4 Pack",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/285392755",
+      "packQuantity": null,
+      "packUnit": null,
+      "packLabel": "4 pack (sold without weight)",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "olive-oil",
+      "retailerCode": "tesco",
+      "name": "Tesco Olive Oil 1L",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/254918424",
+      "packQuantity": 1000,
+      "packUnit": "ML",
+      "packLabel": "1 litre",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "potato-fresh",
+      "retailerCode": "tesco",
+      "name": "Tesco Organic Potatoes 2Kg",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/292140312",
+      "packQuantity": 2000,
+      "packUnit": "G",
+      "packLabel": "2 kg",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "granulated-sugar",
+      "retailerCode": "asia-market",
+      "name": "SIUCRA Sugar 1kg 小 糖",
+      "productUrl": "https://www.asiamarket.ie/products/siucra-sugar-1kg",
+      "packQuantity": 1000,
+      "packUnit": "G",
+      "packLabel": "1 kg",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "black-pepper-ground",
+      "retailerCode": "asia-market",
+      "name": "EAST END Ground Black Pepper 100g 印度黑胡椒粉",
+      "productUrl": "https://www.asiamarket.ie/products/east-end-ground-black-pepper-100g",
+      "packQuantity": 100,
+      "packUnit": "G",
+      "packLabel": "100 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "white-pepper-ground",
+      "retailerCode": "asia-market",
+      "name": "EAST END Ground White Pepper 100g 白胡椒粉",
+      "productUrl": "https://www.asiamarket.ie/products/east-end-ground-white-pepper-100g",
+      "packQuantity": 100,
+      "packUnit": "G",
+      "packLabel": "100 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "scallion-fresh",
+      "retailerCode": "asia-market",
+      "name": "FRESH Spring Onions/Scallion 青蔥",
+      "productUrl": "https://www.asiamarket.ie/products/springonions",
+      "packQuantity": null,
+      "packUnit": null,
+      "packLabel": "Bunch, sold without fixed weight",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "shallot-fresh",
+      "retailerCode": "asia-market",
+      "name": "FRESH Banana Shallots 250g",
+      "productUrl": "https://www.asiamarket.ie/products/fresh-banana-shallots-250g",
+      "packQuantity": 250,
+      "packUnit": "G",
+      "packLabel": "250 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "ginger-fresh",
+      "retailerCode": "asia-market",
+      "name": "FRESH Ginger 1kg",
+      "productUrl": "https://www.asiamarket.ie/products/fresh-ginger-1kg",
+      "packQuantity": 1000,
+      "packUnit": "G",
+      "packLabel": "1 kg",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "lemongrass-fresh",
+      "retailerCode": "asia-market",
+      "name": "FRESH Lemongrass 新鮮香茅",
+      "productUrl": "https://www.asiamarket.ie/products/fresh-lemongrass",
+      "packQuantity": null,
+      "packUnit": null,
+      "packLabel": "Pack, sold without fixed weight",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "fish-sauce",
+      "retailerCode": "asia-market",
+      "name": "SQUID Brand Fish Sauce 300ml 魷魚露",
+      "productUrl": "https://www.asiamarket.ie/products/squid-brand-fish-sauce-300ml",
+      "packQuantity": 300,
+      "packUnit": "ML",
+      "packLabel": "300 ml",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "vegetable-oil",
+      "retailerCode": "asia-market",
+      "name": "HS Soya Oil 1L 大豆油",
+      "productUrl": "https://www.asiamarket.ie/products/hs-soya-oil-1l",
+      "packQuantity": 1000,
+      "packUnit": "ML",
+      "packLabel": "1 litre",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "sesame-oil",
+      "retailerCode": "asia-market",
+      "name": "LEE KUM KEE Pure Sesame Oil (Vegan suitable) 207ml 李錦記純正麻油",
+      "productUrl": "https://www.asiamarket.ie/products/lee-kum-kee-pure-sesame-oil-vegansuitable-207ml",
+      "packQuantity": 207,
+      "packUnit": "ML",
+      "packLabel": "207 ml",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "soy-sauce",
+      "retailerCode": "asia-market",
+      "name": "KIKKOMAN Naturally Brewed Soy Sauce 150ml 萬字醬油 小",
+      "productUrl": "https://www.asiamarket.ie/products/kikkoman-soy-sauce-150ml",
+      "packQuantity": 150,
+      "packUnit": "ML",
+      "packLabel": "150 ml",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "shaoxing-wine",
+      "retailerCode": "asia-market",
+      "name": "PAGODA Shaoxing Cooking Wine 750ml 绍兴料酒",
+      "productUrl": "https://www.asiamarket.ie/products/pagoda-shaoxing-cooking-wine-750ml",
+      "packQuantity": 750,
+      "packUnit": "ML",
+      "packLabel": "750 ml",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "mirin",
+      "retailerCode": "asia-market",
+      "name": "TAKAO Mirin (Sweet Cooking Sauce) 200ml TAKAO 味醂",
+      "productUrl": "https://www.asiamarket.ie/products/takao-mirin-sweet-cooking-sauce-200ml",
+      "packQuantity": 200,
+      "packUnit": "ML",
+      "packLabel": "200 ml",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "sake",
+      "retailerCode": "asia-market",
+      "name": "MORITA Ryorishu Cooking Sake (Japanese Rice Wine) 500ml 日本料理素",
+      "productUrl": "https://www.asiamarket.ie/products/morita-ryorishu-cooking-sake-japanese-rice-wine-500ml",
+      "packQuantity": 500,
+      "packUnit": "ML",
+      "packLabel": "500 ml",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "msg",
+      "retailerCode": "asia-market",
+      "name": "AJINOMOTO Monosodium Glutamate (MSG) 200g 味精",
+      "productUrl": "https://www.asiamarket.ie/products/ajinomoto-monosodium-glutamate-msg-200g",
+      "packQuantity": 200,
+      "packUnit": "G",
+      "packLabel": "200 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "brown-sugar",
+      "retailerCode": "asia-market",
+      "name": "TAIKOO Brown Sugar 350g 太古紅糖",
+      "productUrl": "https://www.asiamarket.ie/products/taikoo-brown-sugar-350g",
+      "packQuantity": 350,
+      "packUnit": "G",
+      "packLabel": "350 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "coconut-milk",
+      "retailerCode": "asia-market",
+      "name": "CHAOKOH Coconut Milk (Tin) 400ml 小椰奶",
+      "productUrl": "https://www.asiamarket.ie/products/chaokoh-coconut-milk-tin-400ml",
+      "packQuantity": 400,
+      "packUnit": "ML",
+      "packLabel": "400 ml tin",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "cucumber",
+      "retailerCode": "asia-market",
+      "name": "FRESH Cucumber 1pc",
+      "productUrl": "https://www.asiamarket.ie/products/fresh-cucumber",
+      "packQuantity": 1,
+      "packUnit": "EACH",
+      "packLabel": "1 each",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "lemon-fresh",
+      "retailerCode": "asia-market",
+      "name": "FRESH Lemon 1pc",
+      "productUrl": "https://www.asiamarket.ie/products/fresh-lemon-1pc",
+      "packQuantity": 1,
+      "packUnit": "EACH",
+      "packLabel": "1 each",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "lime-fresh",
+      "retailerCode": "asia-market",
+      "name": "Fresh Lime 1pc",
+      "productUrl": "https://www.asiamarket.ie/products/fresh-lime-1pc",
+      "packQuantity": 1,
+      "packUnit": "EACH",
+      "packLabel": "1 each",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "corn-starch",
+      "retailerCode": "asia-market",
+      "name": "KNORR Kingsford Cornstarch 420g 英粟粉",
+      "productUrl": "https://www.asiamarket.ie/products/knorr-corn-starch-454g",
+      "packQuantity": 420,
+      "packUnit": "G",
+      "packLabel": "420 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "tapioca-starch",
+      "retailerCode": "asia-market",
+      "name": "COCKBRAND Tapioca Starch 400g 公雞標牌凌粉",
+      "productUrl": "https://www.asiamarket.ie/products/cock-brand-tapioca-starch-400g",
+      "packQuantity": 400,
+      "packUnit": "G",
+      "packLabel": "400 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "rice-flour",
+      "retailerCode": "asia-market",
+      "name": "FLCK Rice Flour 450g 富隆正記粘米粉",
+      "productUrl": "https://www.asiamarket.ie/products/flck-rice-flour-450g",
+      "packQuantity": 450,
+      "packUnit": "G",
+      "packLabel": "450 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "rice-noodles-pho-dry",
+      "retailerCode": "asia-market",
+      "name": "BAMBOOTREE Rice Noodles 5mm (L) 400g 竹樹牌 越南米粉 5mm",
+      "productUrl": "https://www.asiamarket.ie/products/bambootree-rice-noodles-5mm-400g",
+      "packQuantity": 400,
+      "packUnit": "G",
+      "packLabel": "400 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "baking-soda",
+      "retailerCode": "asia-market",
+      "name": "ARM & HAMMER Baking Soda 454g 斧頭泡打粉",
+      "productUrl": "https://www.asiamarket.ie/products/arm-hammer-baking-soda-454g",
+      "packQuantity": 454,
+      "packUnit": "G",
+      "packLabel": "454 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "bay-leaf",
+      "retailerCode": "asia-market",
+      "name": "EAST END Bay Leaves 40g 香叶",
+      "productUrl": "https://www.asiamarket.ie/products/east-end-bay-leaves-40g",
+      "packQuantity": 40,
+      "packUnit": "G",
+      "packLabel": "40 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "cinnamon-stick",
+      "retailerCode": "asia-market",
+      "name": "COCKBRAND Cinnamon Stick 57g 泰國桂皮",
+      "productUrl": "https://www.asiamarket.ie/products/cock-brand-cinnamon-stick-57g",
+      "packQuantity": 57,
+      "packUnit": "G",
+      "packLabel": "57 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "cumin-ground",
+      "retailerCode": "asia-market",
+      "name": "HEERA Cumin Powder 100g 孜然粉",
+      "productUrl": "https://www.asiamarket.ie/products/heera-cumin-powder-100g",
+      "packQuantity": 100,
+      "packUnit": "G",
+      "packLabel": "100 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "cumin-seeds",
+      "retailerCode": "asia-market",
+      "name": "HEERA Cumin (Jeera) Whole 1kg 孜然粒",
+      "productUrl": "https://www.asiamarket.ie/products/heera-cumin-whole-1kg",
+      "packQuantity": 1000,
+      "packUnit": "G",
+      "packLabel": "1 kg",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "coriander-ground",
+      "retailerCode": "asia-market",
+      "name": "HEERA Coriander Powder 100g 芫西粉",
+      "productUrl": "https://www.asiamarket.ie/products/heera-coriander-powder-100g",
+      "packQuantity": 100,
+      "packUnit": "G",
+      "packLabel": "100 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "garam-masala",
+      "retailerCode": "asia-market",
+      "name": "EAST END Garam Masala Mixed Spice Powder 100g 混合香料粉",
+      "productUrl": "https://www.asiamarket.ie/products/east-end-garam-masala-mixed-spice-powder-100g",
+      "packQuantity": 100,
+      "packUnit": "G",
+      "packLabel": "100 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "kashmiri-red-chili-powder",
+      "retailerCode": "asia-market",
+      "name": "HEERA Kashmiri Chilli Powder 400g 印度克什米爾紅椒粉",
+      "productUrl": "https://www.asiamarket.ie/products/heera-kashmiri-chilli-powder-400g",
+      "packQuantity": 400,
+      "packUnit": "G",
+      "packLabel": "400 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "lentil-green-dry",
+      "retailerCode": "asia-market",
+      "name": "EAST END Green Lentils 500g 綠扁豆",
+      "productUrl": "https://www.asiamarket.ie/products/eastend-green-lentils-500g",
+      "packQuantity": 500,
+      "packUnit": "G",
+      "packLabel": "500 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "lentil-red-split-dry",
+      "retailerCode": "asia-market",
+      "name": "EAST END Red Split Lentils 500g 印度紅色小粒扁豆",
+      "productUrl": "https://www.asiamarket.ie/products/east-end-red-split-lentils-500g",
+      "packQuantity": 500,
+      "packUnit": "G",
+      "packLabel": "500 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "tomato-paste",
+      "retailerCode": "asia-market",
+      "name": "WHITE TOWER Tomato Paste 28-30% 860g 中罐番茄膏",
+      "productUrl": "https://www.asiamarket.ie/products/whitetower-tomato-paste-28-30-860g",
+      "packQuantity": 860,
+      "packUnit": "G",
+      "packLabel": "860 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "coriander-leaf-fresh",
+      "retailerCode": "tesco",
+      "name": "Tesco Fresh Herbs Coriander 30G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/263162480",
+      "packQuantity": 30,
+      "packUnit": "G",
+      "packLabel": "30 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "parsley-fresh",
+      "retailerCode": "tesco",
+      "name": "Tesco Fresh Herbs Flat Parsley 37G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/263161636",
+      "packQuantity": 37,
+      "packUnit": "G",
+      "packLabel": "37 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "mint-fresh",
+      "retailerCode": "tesco",
+      "name": "Tesco Fresh Herbs Mint 25G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/263161607",
+      "packQuantity": 25,
+      "packUnit": "G",
+      "packLabel": "25 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "basil-fresh",
+      "retailerCode": "tesco",
+      "name": "Tesco Fresh Herbs Basil 25G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/263160833",
+      "packQuantity": 25,
+      "packUnit": "G",
+      "packLabel": "25 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "olive-oil-extra-virgin",
+      "retailerCode": "tesco",
+      "name": "Tesco Extra Virgin Olive Oil 1Ltr",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/254516076",
+      "packQuantity": 1000,
+      "packUnit": "ML",
+      "packLabel": "1 litre",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "baking-powder",
+      "retailerCode": "tesco",
+      "name": "Dr.Oetker Baking Powder Tub 170G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/282996414",
+      "packQuantity": 170,
+      "packUnit": "G",
+      "packLabel": "170 g tub",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "vanilla-extract",
+      "retailerCode": "tesco",
+      "name": "Dr. Oetker Vanilla Extract 95Ml",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/297393528",
+      "packQuantity": 95,
+      "packUnit": "ML",
+      "packLabel": "95 ml",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "cream",
+      "retailerCode": "tesco",
+      "name": "Tesco Fresh Cream 250Ml (Bottle)",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/260349846",
+      "packQuantity": 250,
+      "packUnit": "ML",
+      "packLabel": "250 ml bottle",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "chicken-stock",
+      "retailerCode": "tesco",
+      "name": "Tesco Finest Chicken Stock 450Ml",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/278756935",
+      "packQuantity": 450,
+      "packUnit": "ML",
+      "packLabel": "450 ml",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "buttermilk",
+      "retailerCode": "tesco",
+      "name": "Cuinneog Natural Butter Milk 1L",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/305207559",
+      "packQuantity": 1000,
+      "packUnit": "ML",
+      "packLabel": "1 litre",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "cinnamon",
+      "retailerCode": "tesco",
+      "name": "Schwartz Ground Cinnamon 39G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/301392397",
+      "packQuantity": 39,
+      "packUnit": "G",
+      "packLabel": "39 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "thick-sliced-bread",
+      "retailerCode": "tesco",
+      "name": "Tesco White Toastie Thick Sliced Bread 800g",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/306278259",
+      "packQuantity": 800,
+      "packUnit": "G",
+      "packLabel": "800 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "star-anise",
+      "retailerCode": "tesco",
+      "name": "Schwartz Star Anise Whole 10G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/307750241",
+      "packQuantity": 10,
+      "packUnit": "G",
+      "packLabel": "10 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "fennel-seeds",
+      "retailerCode": "tesco",
+      "name": "Tesco Fennel Seeds 36G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/287851739",
+      "packQuantity": 36,
+      "packUnit": "G",
+      "packLabel": "36 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "whole-cloves",
+      "retailerCode": "tesco",
+      "name": "Tesco Whole Cloves 30G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/268595570",
+      "packQuantity": 30,
+      "packUnit": "G",
+      "packLabel": "30 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "coriander-seeds",
+      "retailerCode": "asia-market",
+      "name": "HEERA Coriander Whole-Big (Dhaniya Whole) 100g 大芫茜籽",
+      "productUrl": "https://www.asiamarket.ie/products/heera-coriander-whole-100g",
+      "packQuantity": 100,
+      "packUnit": "G",
+      "packLabel": "100 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "cardamom",
+      "retailerCode": "asia-market",
+      "name": "EASTEND Green Cardamom 50g 綠豆蔻",
+      "productUrl": "https://www.asiamarket.ie/products/eastend-green-cardamom-50g",
+      "packQuantity": 50,
+      "packUnit": "G",
+      "packLabel": "50 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "tofu-firm",
+      "retailerCode": "tesco",
+      "name": "The Tofoo Co Naked Tofu 280G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/294476706",
+      "packQuantity": 280,
+      "packUnit": "G",
+      "packLabel": "280 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "tomato-plum-fresh",
+      "retailerCode": "tesco",
+      "name": "Tesco Plum Tomato Tray 500G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/305496435",
+      "packQuantity": 500,
+      "packUnit": "G",
+      "packLabel": "500 g tray",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "white-rice-dry",
+      "retailerCode": "tesco",
+      "name": "Tesco Easy Cook Long Grain Rice 1Kg",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/254877356",
+      "packQuantity": 1000,
+      "packUnit": "G",
+      "packLabel": "1 kg",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "wheat-pasta-dry",
+      "retailerCode": "tesco",
+      "name": "Tesco Short Spaghetti Pasta 500G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/254878401",
+      "packQuantity": 500,
+      "packUnit": "G",
+      "packLabel": "500 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "tomato-canned",
+      "retailerCode": "tesco",
+      "name": "Tesco Italian Finely Chopped Tomatoes 400G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/254757959",
+      "packQuantity": 400,
+      "packUnit": "G",
+      "packLabel": "400 g (including tomato juice)",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "onion-fresh",
+      "retailerCode": "tesco",
+      "name": "Tesco Brown Onions Loose",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/253557034",
+      "packQuantity": null,
+      "packUnit": null,
+      "packLabel": "Loose, sold by weight",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "carrot-fresh",
+      "retailerCode": "tesco",
+      "name": "Tesco Carrot Bag 500G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/294329565",
+      "packQuantity": 500,
+      "packUnit": "G",
+      "packLabel": "500 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "milk-whole",
+      "retailerCode": "tesco",
+      "name": "Tesco Fresh Milk1ltr",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/292769732",
+      "packQuantity": 1000,
+      "packUnit": "ML",
+      "packLabel": "1 litre",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "wheat-pasta-dry",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Spaghetti 500g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-spaghetti-500g-id-100884813",
+      "packQuantity": 500,
+      "packUnit": "G",
+      "packLabel": "500 g",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "tomato-canned",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores My Family Favourites Chopped Tomatoes in Tomato Juice 400g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-my-family-favourites-chopped-tomatoes-in-tomato-juice-400g-id-100806212",
+      "packQuantity": 400,
+      "packUnit": "G",
+      "packLabel": "400 g (including tomato juice)",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "onion-fresh",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Irish Onions 1kg",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-my-family-favourites-onions-1kg-id-100290685",
+      "packQuantity": 1000,
+      "packUnit": "G",
+      "packLabel": "1 kg",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "carrot-fresh",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Organic Carrots 1kg",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-organic-carrots-1kg-100704661",
+      "packQuantity": 1000,
+      "packUnit": "G",
+      "packLabel": "1 kg",
+      "verifiedOn": "2026-11-24"
+    },
+    {
+      "ingredientCode": "milk-whole",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Irish Whole Milk 1 Litre",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-irish-whole-milk-1-litre-id-100806906",
+      "packQuantity": 1000,
+      "packUnit": "ML",
+      "packLabel": "1 litre",
+      "verifiedOn": "2026-11-24"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 export type Choice = { code: string; label: string }
-export type IngredientOption = { code: string; name: string; form: string }
+export type IngredientOption = { code: string; name: string; form: string | null }
 export type RetailerOption = { code: string; name: string }
 
 export type OptionsResponse = {
@@ -33,7 +33,7 @@ function isChoice(value: unknown): value is Choice {
 
 function isIngredient(value: unknown): value is IngredientOption {
   return isRecord(value) && typeof value.code === 'string'
-    && typeof value.name === 'string' && typeof value.form === 'string'
+    && typeof value.name === 'string' && (value.form === null || typeof value.form === 'string')
 }
 
 function isRetailer(value: unknown): value is RetailerOption {

@@ -1,13 +1,16 @@
 package ie.mealplanner.suggestions.live;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import ie.mealplanner.catalog.CatalogLibrary;
 import ie.mealplanner.catalog.Ingredient;
-import ie.mealplanner.catalog.IngredientRepository;
-import ie.mealplanner.catalog.ProductRepository;
+import ie.mealplanner.catalog.PackUnit;
+import ie.mealplanner.catalog.Product;
+import ie.mealplanner.catalog.Retailer;
 import ie.mealplanner.preferences.*;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import java.util.List;
-import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -26,19 +29,14 @@ class LiveGenerationConfigurationTest {
 
     private final ApplicationContextRunner runner = new ApplicationContextRunner()
             .withUserConfiguration(LiveGenerationConfiguration.class)
-            .withBean(IngredientRepository.class, () -> mock(IngredientRepository.class))
-            .withBean(ProductRepository.class, () -> {
-                var repository = mock(ProductRepository.class);
-                when(repository.findCoveredIngredientCodes()).thenReturn(Set.of("potato-fresh"));
-                return repository;
-            })
+            .withBean(CatalogLibrary.class, () -> mock(CatalogLibrary.class))
             .withBean(RestClient.Builder.class, RestClient::builder)
             .withBean(ObjectMapper.class, ObjectMapper::new);
 
     @Test void disabledByDefaultWithoutCredentials() {
         runner.run(context -> {
             assertThat(context).hasNotFailed().doesNotHaveBean(LiveSuggestionProvider.class);
-            verifyNoInteractions(context.getBean(IngredientRepository.class));
+            verifyNoInteractions(context.getBean(CatalogLibrary.class));
         });
     }
 
@@ -82,7 +80,7 @@ class LiveGenerationConfigurationTest {
         runner.withPropertyValues("meal-planner.live.enabled=true", "meal-planner.live.provider=openai",
                 "meal-planner.live.api-key=test-only", "meal-planner.live.model=test-model").run(context -> {
             assertThat(context).hasNotFailed().hasSingleBean(LiveSuggestionProvider.class);
-            verifyNoInteractions(context.getBean(IngredientRepository.class));
+            verifyNoInteractions(context.getBean(CatalogLibrary.class));
         });
     }
 
@@ -127,13 +125,13 @@ class LiveGenerationConfigurationTest {
             response.getHeaders().setContentType(MediaType.APPLICATION_JSON);
             return response;
         });
+        var tesco = new Retailer("tesco", "Tesco", "https://www.tesco.ie");
+        var potatoes = new Ingredient("potato-fresh", "Potatoes", "fresh", PackUnit.G, true, true);
+        var product = new Product("potato-fresh", tesco, "Potatoes", "https://www.tesco.ie/p1", new BigDecimal("1000"), PackUnit.G, "1 kg", LocalDate.of(2026, 11, 24));
+        var catalog = new CatalogLibrary(List.of(potatoes), List.of(tesco), List.of(product));
+
         new ApplicationContextRunner().withUserConfiguration(LiveGenerationConfiguration.class)
-                .withBean(IngredientRepository.class, () -> mock(IngredientRepository.class))
-                .withBean(ProductRepository.class, () -> {
-                    var repository = mock(ProductRepository.class);
-                    when(repository.findCoveredIngredientCodes()).thenReturn(Set.of("potato-fresh"));
-                    return repository;
-                })
+                .withBean(CatalogLibrary.class, () -> catalog)
                 .withBean(ObjectMapper.class, () -> mapper)
                 .withBean(RestClient.Builder.class, () -> builder)
                 .withPropertyValues("meal-planner.live.enabled=true", "meal-planner.live.provider=" + provider,
@@ -141,8 +139,6 @@ class LiveGenerationConfigurationTest {
                         "meal-planner.live.deepseek.api-key=deepseek-test-key", "meal-planner.live.deepseek.model=deepseek-test-model")
                 .run(context -> {
                     assertThat(context).hasNotFailed();
-                    when(context.getBean(IngredientRepository.class).findAllByOrderByNameAscCodeAsc())
-                            .thenReturn(List.of(new Ingredient("potato-fresh", "Potatoes", "fresh")));
                     assertThatThrownBy(() -> context.getBean(LiveSuggestionProvider.class).suggest(PREFERENCES))
                             .isInstanceOfSatisfying(GenerationFailure.class,
                                     error -> assertThat(error.category()).isEqualTo(GenerationFailure.Category.INCOMPLETE));

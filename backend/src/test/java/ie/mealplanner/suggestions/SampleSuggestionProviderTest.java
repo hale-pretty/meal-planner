@@ -1,15 +1,17 @@
 package ie.mealplanner.suggestions;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import ie.mealplanner.catalog.CatalogLibrary;
 import ie.mealplanner.preferences.*;
-import ie.mealplanner.suggestions.live.IngredientPolicy;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.*;
 
 class SampleSuggestionProviderTest {
-    private final SampleRecipeLibrary library = new SampleRecipeLibrary(new ObjectMapper());
-    private final SampleSuggestionProvider provider = new SampleSuggestionProvider(library);
+    private final ObjectMapper mapper = new ObjectMapper();
+    private final CatalogLibrary catalog = new CatalogLibrary(mapper);
+    private final SampleRecipeLibrary library = new SampleRecipeLibrary(mapper, catalog);
+    private final SampleSuggestionProvider provider = new SampleSuggestionProvider(library, catalog);
 
     @Test void everyCuisineIsSelectableAndMainPreferencesFilterTogether() {
         for (Cuisine cuisine : Cuisine.values()) {
@@ -43,7 +45,7 @@ class SampleSuggestionProviderTest {
         for (var recipe : vegetarian.recipes()) {
             assertThat(recipe.dietLabels()).contains("vegetarian");
             assertThat(recipe.ingredients()).allSatisfy(i ->
-                    assertThat(IngredientPolicy.forCode(i.code()).permits(Diet.VEGETARIAN)).isTrue());
+                    assertThat(catalog.ingredient(i.code()).permits(Diet.VEGETARIAN)).isTrue());
         }
         assertThat(provider.suggest(new PreferenceRequest(Cuisine.VIETNAMESE, MealType.DINNER, 2, 0,
                 Diet.NONE, List.of("chicken-whole-raw"), null)).recipes()).isEmpty();

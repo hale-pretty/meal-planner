@@ -1,8 +1,7 @@
 package ie.mealplanner.preferences;
 
 import ie.mealplanner.api.ApiExceptionHandler;
-import ie.mealplanner.catalog.IngredientRepository;
-import ie.mealplanner.catalog.RetailerRepository;
+import ie.mealplanner.catalog.CatalogLibrary;
 import jakarta.validation.Valid;
 import jakarta.validation.Validation;
 import java.util.List;
@@ -14,7 +13,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -35,9 +33,8 @@ class PreferenceBindingTest {
 
     @Test void validatesBoundRequestsAndNeverReflectsInvalidValues() throws Exception {
         try (var factory = Validation.buildDefaultValidatorFactory()) {
-            var ingredients = mock(IngredientRepository.class);
-            when(ingredients.findAllByCodeIn(any())).thenReturn(List.of());
-            var validator = new PreferenceValidator(factory.getValidator(), ingredients, mock(RetailerRepository.class));
+            var catalog = new CatalogLibrary(List.of(), List.of(), List.of());
+            var validator = new PreferenceValidator(factory.getValidator(), catalog);
             MockMvc mvc = MockMvcBuilders.standaloneSetup(new BindingFixture(validator))
                     .setControllerAdvice(new ApiExceptionHandler()).build();
             mvc.perform(post("/test-preferences").contentType(MediaType.APPLICATION_JSON).content(VALID))

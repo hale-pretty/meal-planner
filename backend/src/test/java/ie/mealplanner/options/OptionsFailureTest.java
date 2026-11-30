@@ -8,7 +8,6 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -23,28 +22,20 @@ class OptionsFailureTest {
     @Autowired private ObjectMapper mapper;
     @MockitoBean private OptionsService service;
 
-    @Test void sanitizesDatabaseAndUnexpectedFailuresAndGeneratesRequestIds() throws Exception {
-        String secret = "SELECT password FROM private jdbc:postgresql://credential";
-        doThrow(new DataAccessResourceFailureException(secret)).when(service).options();
-        String database = mvc.perform(get("/api/v1/options")).andExpect(status().isServiceUnavailable())
-                .andExpect(jsonPath("$.code").value("DATABASE_UNAVAILABLE")).andReturn().getResponse().getContentAsString();
+    @Test void sanitizesUnexpectedFailuresAndGeneratesUniqueRequestIds() throws Exception {
+        String secret = "private internal secret token";
         doThrow(new IllegalStateException(secret)).when(service).options();
-        String unexpected = mvc.perform(get("/api/v1/options")).andExpect(status().isInternalServerError())
+        String first = mvc.perform(get("/api/v1/options")).andExpect(status().isInternalServerError())
                 .andExpect(jsonPath("$.code").value("INTERNAL_ERROR")).andReturn().getResponse().getContentAsString();
-        for (String body : List.of(database, unexpected)) {
-            assertThat(body).doesNotContain(secret, "SELECT", "password", "jdbc:", "Exception", "stackTrace");
+        String second = mvc.perform(get("/api/v1/options")).andExpect(status().isInternalServerError())
+                .andExpect(jsonPath("$.code").value("INTERNAL_ERROR")).andReturn().getResponse().getContentAsString();
+        for (String body : List.of(first, second)) {
+            assertThat(body).doesNotContain(secret, "secret", "Exception", "stackTrace");
             assertThat(UUID.fromString(mapper.readTree(body).get("requestId").asText())).isNotNull();
             assertThat(mapper.readTree(body).size()).isEqualTo(4);
             assertThat(mapper.readTree(body).get("fieldErrors").size()).isZero();
         }
-        assertThat(mapper.readTree(database).get("requestId")).isNotEqualTo(mapper.readTree(unexpected).get("requestId"));
-    }
-
-    @Test void transactionAcquisitionFailuresAreDatabaseFailures() throws Exception {
-        doThrow(new org.springframework.transaction.CannotCreateTransactionException("private connection details"))
-                .when(service).options();
-        mvc.perform(get("/api/v1/options")).andExpect(status().isServiceUnavailable())
-                .andExpect(jsonPath("$.code").value("DATABASE_UNAVAILABLE"));
+        assertThat(mapper.readTree(first).get("requestId")).isNotEqualTo(mapper.readTree(second).get("requestId"));
     }
 
     @Test void invalidPreferencesHaveSafeFieldErrors() throws Exception {

@@ -6,11 +6,9 @@ import ie.mealplanner.suggestions.live.GenerationFailure;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
-import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
-import org.springframework.transaction.CannotCreateTransactionException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -33,11 +31,6 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(InvalidProductMatchesException.class)
     ResponseEntity<Object> invalidProductMatches(InvalidProductMatchesException exception) {
         return response(400, "INVALID_PRODUCT_MATCH_REQUEST", "Check the product matching request", exception.fieldErrors());
-    }
-
-    @ExceptionHandler({DataAccessException.class, CannotCreateTransactionException.class})
-    ResponseEntity<Object> databaseUnavailable(Exception exception) {
-        return response(503, "DATABASE_UNAVAILABLE", "The catalog is temporarily unavailable", List.of());
     }
 
     @ExceptionHandler(Exception.class)

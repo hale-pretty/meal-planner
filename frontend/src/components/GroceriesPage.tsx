@@ -138,7 +138,7 @@ export default function GroceriesPage() {
       {matches.isError && <div className="mt-4" role="alert"><p className="text-amber-900">We couldn’t load store products. Your shopping list is unchanged.</p><button type="button" onClick={() => void matches.refetch()} disabled={matches.isFetching} className="mt-2 font-semibold text-primary underline">{matches.isFetching ? 'Retrying…' : 'Retry products'}</button></div>}
       <ul aria-label="Grocery items" className="grocery-items">{groceries.map((item) => <li key={item.key} className={`grocery-item${item.status !== 'needed' ? ' is-handled' : ''}`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className={item.status !== 'needed' ? 'text-muted line-through' : 'text-ink'}>{formatQuantity(item.quantity)} {item.unit} {item.name}{item.form && item.form !== 'As sold' ? `, ${item.form}` : ''}</span>
+          <span className={item.status !== 'needed' ? 'text-muted line-through' : 'text-ink'}>{formatQuantity(item.quantity)} {item.unit} {item.name}{item.form ? `, ${item.form}` : ''}</span>
           <button type="button" aria-pressed={item.status === 'have-it'} onClick={() => updateStatus(item.key, 'have-it')} className="have-it-button">{item.status === 'have-it' ? 'Have it ✓' : 'Have it'}</button>
         </div>
         {item.status === 'needed' && matches.data && <div className="mt-3 space-y-3">

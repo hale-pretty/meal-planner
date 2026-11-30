@@ -1,7 +1,6 @@
 package ie.mealplanner.suggestions;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import ie.mealplanner.PostgresIntegrationTest;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -13,7 +12,7 @@ import org.springframework.http.HttpStatus;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class MealSuggestionsEndpointTest extends PostgresIntegrationTest {
+class MealSuggestionsEndpointTest {
     @Autowired TestRestTemplate http;
 
     @Test void explicitLiveRequestFailsWhenDisabled() {

@@ -3,7 +3,7 @@ export type BaseUnit = 'G' | 'ML' | 'EACH'
 export type MealIngredient = {
   code: string
   name: string
-  form: string
+  form: string | null
   quantity: number
   unit: string
   note?: string | null
@@ -68,7 +68,7 @@ export function isMealRecipe(value: unknown): value is MealRecipe {
     && (recipe.sourceUrl === undefined || recipe.sourceUrl === null || (typeof recipe.sourceUrl === 'string' && recipe.sourceUrl.startsWith('https://')))
     && Array.isArray(recipe.ingredients) && recipe.ingredients.every((ingredient) =>
       typeof ingredient === 'object' && ingredient !== null && typeof ingredient.code === 'string'
-      && typeof ingredient.name === 'string' && typeof ingredient.form === 'string'
+      && typeof ingredient.name === 'string' && (ingredient.form === null || typeof ingredient.form === 'string')
       && typeof ingredient.quantity === 'number' && Number.isFinite(ingredient.quantity) && ingredient.quantity > 0
       && typeof ingredient.unit === 'string' && VALID_UNITS.has(ingredient.unit.toUpperCase())
       && nullableString(ingredient.note))

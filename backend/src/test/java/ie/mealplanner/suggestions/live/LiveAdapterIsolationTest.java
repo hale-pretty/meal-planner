@@ -1,8 +1,7 @@
 package ie.mealplanner.suggestions.live;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import ie.mealplanner.PostgresIntegrationTest;
-import ie.mealplanner.catalog.IngredientRepository;
+import ie.mealplanner.catalog.CatalogLibrary;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -15,9 +14,9 @@ import static org.mockito.Mockito.*;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
         "meal-planner.live.enabled=true", "meal-planner.live.provider=openai", "meal-planner.live.api-key=test-only", "meal-planner.live.model=test-model"})
-class LiveAdapterIsolationTest extends PostgresIntegrationTest {
+class LiveAdapterIsolationTest {
     @Autowired TestRestTemplate http;
-    @Autowired IngredientRepository ingredients;
+    @Autowired CatalogLibrary catalog;
     @MockitoSpyBean LiveSuggestionProvider live;
 
     @Test void enabledAdapterAdvertisesLiveButExplicitSamplesBypassIt() {
@@ -33,8 +32,9 @@ class LiveAdapterIsolationTest extends PostgresIntegrationTest {
         verify(live, never()).suggest(any());
     }
 
-    @Test void policyCoversEverySeededIngredient() {
-        assertThat(ingredients.findAllByOrderByNameAscCodeAsc()).hasSizeGreaterThanOrEqualTo(70).allSatisfy(ingredient ->
-                assertThat(IngredientPolicy.forCode(ingredient.getCode())).as(ingredient.getCode()).isNotNull());
+    @Test void catalogCoversAllProductsAndIngredients() {
+        assertThat(catalog.ingredients()).hasSize(79);
+        assertThat(catalog.products()).hasSize(75).allSatisfy(product ->
+                assertThat(catalog.ingredient(product.ingredientCode())).isNotNull());
     }
 }

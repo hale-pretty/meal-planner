@@ -1,7 +1,6 @@
 package ie.mealplanner.suggestions;
 
-import ie.mealplanner.PostgresIntegrationTest;
-import ie.mealplanner.catalog.ProductRepository;
+import ie.mealplanner.catalog.CatalogLibrary;
 import ie.mealplanner.productmatches.ProductMatchesRequest;
 import ie.mealplanner.productmatches.ProductMatchesService;
 import org.junit.jupiter.api.Test;
@@ -11,14 +10,14 @@ import org.springframework.boot.test.web.client.TestRestTemplate;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class ShoppingCoverageTest extends PostgresIntegrationTest {
+class ShoppingCoverageTest {
     @Autowired SampleRecipeLibrary library;
-    @Autowired ProductRepository products;
+    @Autowired CatalogLibrary catalog;
     @Autowired ProductMatchesService matches;
     @Autowired TestRestTemplate http;
 
     @Test void everyCuratedRecipeHasStoreProductsForEveryIngredient() {
-        var covered = products.findCoveredIngredientCodes();
+        var covered = catalog.coveredIngredientCodes();
         assertThat(covered).contains("salt", "chicken-whole-raw", "egg-whole", "rice-noodles-pho-dry");
         for (var recipe : library.all()) {
             assertThat(recipe.ingredients()).allSatisfy(i -> assertThat(covered).contains(i.code()));

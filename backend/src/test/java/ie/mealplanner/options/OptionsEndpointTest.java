@@ -1,15 +1,14 @@
 package ie.mealplanner.options;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import ie.mealplanner.PostgresIntegrationTest;
-import ie.mealplanner.preferences.PreferenceValidator;
-import ie.mealplanner.preferences.PreferenceRequest;
 import ie.mealplanner.preferences.Cuisine;
-import ie.mealplanner.preferences.MealType;
 import ie.mealplanner.preferences.Diet;
+import ie.mealplanner.preferences.MealType;
+import ie.mealplanner.preferences.PreferenceRequest;
+import ie.mealplanner.preferences.PreferenceValidator;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.ArrayList;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -19,7 +18,7 @@ import org.springframework.http.HttpStatus;
 import static org.assertj.core.api.Assertions.*;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class OptionsEndpointTest extends PostgresIntegrationTest {
+class OptionsEndpointTest {
     @Autowired private TestRestTemplate http;
     @Autowired private PreferenceValidator validator;
 
@@ -44,7 +43,7 @@ class OptionsEndpointTest extends PostgresIntegrationTest {
         assertThat(body.get("defaults")).isEqualTo(mapper.readTree("""
                 {"cuisine":"any","mealType":"dinner","servings":2,"maxCookingTimeMinutes":30,"diet":"none","excludedIngredientCodes":[],"retailerCode":null,"dishName":null}
                 """));
-        assertThat(body.get("ingredients").size()).isGreaterThanOrEqualTo(70);
+        assertThat(body.get("ingredients").size()).isEqualTo(79);
         assertThat(body.get("retailers").size()).isEqualTo(3);
         body.get("ingredients").forEach(item -> assertFields(item, "code", "name", "form"));
         body.get("retailers").forEach(item -> assertFields(item, "code", "name"));
@@ -54,10 +53,9 @@ class OptionsEndpointTest extends PostgresIntegrationTest {
             assertThat(entries).isSortedAccordingTo(Comparator.comparing((JsonNode n) -> n.get("name").asText(), String.CASE_INSENSITIVE_ORDER)
                     .thenComparing(n -> n.get("code").asText()));
         }
-        assertThat(body.get("ingredients").findValuesAsText("code")).contains("fish-sauce", "tomato-fresh");
+        assertThat(body.get("ingredients").findValuesAsText("code")).contains("fish-sauce", "tomato-fresh", "salt");
         assertThat(body.get("retailers").findValuesAsText("code")).containsExactlyInAnyOrder("tesco", "dunnes", "asia-market");
         assertThat(http.getForObject("/api/v1/options", JsonNode.class)).isEqualTo(body);
-        // Real repository validation includes unmapped ingredients, independent of product coverage.
         validator.validate(new PreferenceRequest(Cuisine.ANY, MealType.DINNER, 2, 30, Diet.NONE, List.of("fish-sauce"), "tesco"));
         assertThatThrownBy(() -> validator.validate(new PreferenceRequest(Cuisine.ANY, MealType.DINNER, 2, 30, Diet.NONE, List.of("unknown"), null)))
                 .isInstanceOf(ie.mealplanner.preferences.InvalidPreferencesException.class);

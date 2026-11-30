@@ -94,7 +94,7 @@ export default function RecipeDetailsPage() {
     <div className="recipe-content-grid"><section className="panel ingredient-panel" aria-labelledby="ingredients-heading">
       <p className="eyebrow">WHAT YOU’LL NEED</p>
       <h2 id="ingredients-heading" className="text-xl font-semibold">Ingredients</h2>
-      <ul className="ingredient-list">{ingredients.map((item) => <li key={item.code}>{formatQuantity(item.quantity)} {item.unit.toLowerCase()} {item.name}{item.form && item.form !== 'As sold' ? `, ${item.form}` : ''}{item.note ? ` (${item.note})` : ''}</li>)}</ul>
+      <ul className="ingredient-list">{ingredients.map((item) => <li key={item.code}>{formatQuantity(item.quantity)} {item.unit.toLowerCase()} {item.name}{item.form ? `, ${item.form}` : ''}{item.note ? ` (${item.note})` : ''}</li>)}</ul>
     </section>
     <section className="panel instructions-panel" aria-labelledby="steps-heading">
       <p className="eyebrow">LET’S GET COOKING</p>

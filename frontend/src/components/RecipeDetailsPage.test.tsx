@@ -50,7 +50,7 @@ describe('recipe details', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Chicken pho' })).toBeInTheDocument()
     expect(screen.getByText('Phở gà')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'view original recipe' })).toHaveAttribute('href', pho.sourceUrl!)
-    expect(screen.getByText(/454 g Rice noodles pho dry/)).toBeInTheDocument()
+    expect(screen.getByText(/454 g Pho rice noodles, dry/)).toBeInTheDocument()
   })
 
   it('explains when a requested recipe cannot be found', async () => {

@@ -1,8 +1,7 @@
 package ie.mealplanner.suggestions.live;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import ie.mealplanner.catalog.IngredientRepository;
-import ie.mealplanner.catalog.ProductRepository;
+import ie.mealplanner.catalog.CatalogLibrary;
 import java.net.http.HttpClient;
 import java.time.Duration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -16,8 +15,8 @@ import org.springframework.web.client.RestClient;
 @ConditionalOnProperty(name = "meal-planner.live.enabled", havingValue = "true")
 public class LiveGenerationConfiguration {
     @Bean
-    LiveSuggestionProvider liveSuggestionProvider(Environment environment, IngredientRepository ingredients,
-            ObjectMapper mapper, RestClient.Builder restClients, ProductRepository products) {
+    LiveSuggestionProvider liveSuggestionProvider(Environment environment, CatalogLibrary catalog,
+            ObjectMapper mapper, RestClient.Builder restClients) {
         String provider = required(environment, "meal-planner.live.provider");
         String prefix;
         String baseUrl;
@@ -42,7 +41,7 @@ public class LiveGenerationConfiguration {
                 .defaultHeader("Authorization", "Bearer " + key)
                 .requestFactory(factory)
                 .build();
-        return new LiveSuggestionProvider(ingredients, new ResponsesRecipeClient(client, mapper, model), products);
+        return new LiveSuggestionProvider(catalog, new ResponsesRecipeClient(client, mapper, model));
     }
 
     private static String required(Environment environment, String property) {

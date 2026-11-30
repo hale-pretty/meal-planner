@@ -5,7 +5,7 @@ import type { MealRecipe } from '../api/mealSuggestions'
 
 const resourcesRoot = resolve(process.cwd(), '../backend/src/main/resources')
 
-type RawPolicy = { code: string; name: string; form: string; vegetarian: boolean; vegan: boolean; units: string[] }
+type RawIngredient = { code: string; name: string; form: string | null; unit: string; vegetarian: boolean; vegan: boolean }
 type RawSeedRecipe = {
   code: string
   name: string
@@ -22,7 +22,7 @@ type RawSeedRecipe = {
 }
 
 const policies = new Map(
-  ((JSON.parse(readFileSync(resolve(resourcesRoot, 'shopping/ingredients.json'), 'utf8')) as { ingredients: RawPolicy[] }).ingredients)
+  ((JSON.parse(readFileSync(resolve(resourcesRoot, 'catalog/ingredients.json'), 'utf8')) as { ingredients: RawIngredient[] }).ingredients)
     .map(i => [i.code, i]),
 )
 

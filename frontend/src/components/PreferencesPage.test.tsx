@@ -11,6 +11,7 @@ import type { MealPlanContextValue } from '../MealPlanContext'
 import { useState } from 'react'
 import PreferencesForm from './PreferencesForm'
 import { unifiedRecipes } from '../test/sampleFixtures'
+import { VISITOR_PLAN_VERSION } from '../visitorPlanStorage'
 
 const fetchMock = vi.fn<typeof fetch>()
 
@@ -35,10 +36,10 @@ const options: OptionsResponse = {
   servings: { min: 1, max: 8 },
   maxCookingTimeMinutes: [0, 15, 30, 45, 60, 120, 240, 720],
   ingredients: [
-    { code: 'tomato-canned', name: 'Tomatoes', form: 'Canned' },
-    { code: 'tomato-cherry', name: 'Cherry tomatoes', form: 'Fresh' },
-    { code: 'rice-white', name: 'Rice', form: 'White' },
-    { code: 'pepper-bell', name: 'Pepper', form: 'Bell' },
+    { code: 'tomato-canned', name: 'Tomatoes', form: 'canned' },
+    { code: 'tomato-cherry', name: 'Cherry tomatoes', form: 'fresh' },
+    { code: 'rice-white', name: 'Rice', form: 'white' },
+    { code: 'salt', name: 'Salt', form: null },
   ],
   retailers: [
     { code: 'dunnes', name: 'Dunnes Stores' },
@@ -205,7 +206,7 @@ describe('preference options and form', () => {
 
   it('falls back from unsupported saved choices and removes exclusions absent from the current catalog', async () => {
     window.localStorage.setItem('meal-planner.visitor-plan', JSON.stringify({
-      version: 5,
+      version: VISITOR_PLAN_VERSION,
       plan: { preferences: { cuisine: 'retired-cuisine', mealType: 'dinner', servings: 99, maxCookingTimeMinutes: 30, diet: 'retired-diet', excludedIngredientCodes: ['removed-ingredient'] }, selectedRecipe: null, servings: null, groceries: [] },
     }))
     fetchMock.mockResolvedValue(optionsResponse())
@@ -296,7 +297,7 @@ describe('preference options and form', () => {
 
     await user.type(search, 'cAnNeD')
     const matches = screen.getByRole('list', { name: 'Matching ingredients' })
-    const addTomatoes = within(matches).getByRole('button', { name: 'Add Tomatoes (Canned) to exclusions' })
+    const addTomatoes = within(matches).getByRole('button', { name: 'Add Tomatoes (canned) to exclusions' })
     expect(within(matches).queryByRole('button', { name: /Cherry tomatoes/ })).not.toBeInTheDocument()
     await user.click(addTomatoes)
 
@@ -304,10 +305,15 @@ describe('preference options and form', () => {
     expect(screen.getByRole('list', { name: 'Excluded ingredients' })).toHaveTextContent('Tomatoes')
     await user.type(search, 'tomato')
     expect(screen.getByRole('list', { name: 'Matching ingredients' })).toHaveTextContent('Cherry tomatoes')
-    expect(screen.getByRole('list', { name: 'Matching ingredients' })).not.toHaveTextContent('Canned')
-    await user.click(screen.getByRole('button', { name: 'Remove Tomatoes Canned from exclusions' }))
+    expect(screen.getByRole('list', { name: 'Matching ingredients' })).not.toHaveTextContent('canned')
+    await user.click(screen.getByRole('button', { name: 'Remove Tomatoes canned from exclusions' }))
     expect(screen.queryByRole('list', { name: 'Excluded ingredients' })).not.toBeInTheDocument()
-    expect(await screen.findByRole('button', { name: 'Add Tomatoes (Canned) to exclusions' })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'Add Tomatoes (canned) to exclusions' })).toBeInTheDocument()
+
+    await user.clear(search)
+    await user.type(search, 'salt')
+    await user.click(screen.getByRole('button', { name: 'Add Salt to exclusions' }))
+    expect(screen.getByRole('button', { name: 'Remove Salt from exclusions' })).toBeInTheDocument()
   })
 
   it('allows clearing the search when there are no matching ingredients', async () => {

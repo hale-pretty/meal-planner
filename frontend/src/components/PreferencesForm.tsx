@@ -50,7 +50,7 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
   const matchingIngredients = search
     ? options.ingredients.filter((ingredient) =>
       !excludedCodes.includes(ingredient.code)
-      && `${ingredient.name} ${ingredient.form}`.toLocaleLowerCase().includes(search))
+      && `${ingredient.name} ${ingredient.form ?? ''}`.toLocaleLowerCase().includes(search))
     : []
 
   function removeIngredient(code: string) {
@@ -170,10 +170,10 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
                 {matchingIngredients.map((ingredient) => (
                   <li key={ingredient.code}>
                     <button type="button" onClick={() => addIngredient(ingredient.code)}
-                      aria-label={`Add ${ingredient.name} (${ingredient.form}) to exclusions`}
+                      aria-label={ingredient.form ? `Add ${ingredient.name} (${ingredient.form}) to exclusions` : `Add ${ingredient.name} to exclusions`}
                       className="w-full rounded-md px-3 py-2 text-left text-ink hover:bg-orange-wash focus-visible:outline-2 focus-visible:outline-primary">
                       <span className="font-medium">{ingredient.name}</span>
-                      <span className="ml-2 text-sm text-muted">{ingredient.form}</span>
+                      {ingredient.form && <span className="ml-2 text-sm text-muted">{ingredient.form}</span>}
                     </button>
                   </li>
                 ))}
@@ -186,9 +186,9 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
               {selectedIngredients.map((ingredient) => (
                 <li key={ingredient.code}>
                   <span className="inline-flex items-center gap-2 rounded-full bg-orange-wash py-1 pl-3 pr-1 text-sm text-primary-hover">
-                    {ingredient.name} <span className="text-primary">{ingredient.form}</span>
+                    {ingredient.name}{ingredient.form && <> <span className="text-primary">{ingredient.form}</span></>}
                     <button type="button" onClick={() => removeIngredient(ingredient.code)}
-                      aria-label={`Remove ${ingredient.name} ${ingredient.form} from exclusions`}
+                      aria-label={ingredient.form ? `Remove ${ingredient.name} ${ingredient.form} from exclusions` : `Remove ${ingredient.name} from exclusions`}
                       className="rounded-full p-1 font-bold hover:bg-peach focus-visible:outline-2 focus-visible:outline-primary">×</button>
                   </span>
                 </li>

@@ -2,7 +2,7 @@ import { isMealRecipe, type MealPreferences, type MealRecipe } from './api/mealS
 import type { GroceryItem, GroceryStatus } from './groceries'
 
 export const VISITOR_PLAN_STORAGE_KEY = 'meal-planner.visitor-plan'
-export const VISITOR_PLAN_VERSION = 5
+export const VISITOR_PLAN_VERSION = 6
 
 export type VisitorPlan = {
   preferences: MealPreferences | null
@@ -38,7 +38,7 @@ function isStatus(value: unknown): value is GroceryStatus {
 
 function isGroceries(value: unknown): value is GroceryItem[] {
   return Array.isArray(value) && value.every((item) => isRecord(item)
-    && typeof item.code === 'string' && typeof item.name === 'string' && typeof item.form === 'string'
+    && typeof item.code === 'string' && typeof item.name === 'string' && (item.form === null || typeof item.form === 'string')
     && typeof item.quantity === 'number' && Number.isFinite(item.quantity) && item.quantity > 0
     && typeof item.unit === 'string' && VALID_GROCERY_UNITS.has(item.unit.toLowerCase())
     && typeof item.key === 'string' && isStatus(item.status)

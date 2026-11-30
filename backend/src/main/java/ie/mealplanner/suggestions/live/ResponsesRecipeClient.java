@@ -4,10 +4,12 @@ import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import ie.mealplanner.catalog.Ingredient;
 import ie.mealplanner.preferences.PreferenceRequest;
 import ie.mealplanner.suggestions.MealSuggestionsResponse;
 import java.net.SocketTimeoutException;
 import java.net.http.HttpTimeoutException;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeoutException;
@@ -30,7 +32,7 @@ public class ResponsesRecipeClient {
         this.model = model;
     }
 
-    public MealSuggestionsResponse generate(PreferenceRequest request, List<LiveSuggestionProvider.CatalogIngredient> catalog) {
+    public MealSuggestionsResponse generate(PreferenceRequest request, List<Ingredient> catalog) {
         if (catalog.isEmpty()) {
             throw new GenerationFailure(INVALID_OUTPUT);
         }
@@ -47,8 +49,14 @@ public class ResponsesRecipeClient {
                             "excludedIngredientCodes", request.excludedIngredientCodes(),
                             "dishName", request.dishName() == null ? "" : request.dishName()),
                     "ingredients", catalog.stream()
-                            .map(i -> Map.of("code", i.code(), "name", i.name(), "form", i.form(),
-                                    "units", IngredientPolicy.forCode(i.code()).units().stream().sorted().toList()))
+                            .map(i -> {
+                                var entry = new LinkedHashMap<String, Object>();
+                                entry.put("code", i.code());
+                                entry.put("name", i.name());
+                                entry.put("form", i.form());
+                                entry.put("unit", i.unit().name());
+                                return entry;
+                            })
                             .toList()));
         } catch (Exception exception) {
             throw new GenerationFailure(INVALID_OUTPUT);

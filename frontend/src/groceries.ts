@@ -25,7 +25,7 @@ export function buildGroceryItems(
 
   for (const ingredient of ingredients) {
     const info = normalizeUnit(ingredient.unit)
-    const key = `${ingredient.code}\u0000${ingredient.form}\u0000${info.dimension}`
+    const key = `${ingredient.code}\u0000${ingredient.form ?? ''}\u0000${info.dimension}`
     const scaled = Number((ingredient.quantity * servings / originalServings).toFixed(3))
     const index = indexes.get(key)
     if (index === undefined) {

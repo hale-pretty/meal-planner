@@ -2,9 +2,10 @@ package ie.mealplanner.suggestions;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import ie.mealplanner.catalog.CatalogLibrary;
+import ie.mealplanner.catalog.Ingredient;
 import ie.mealplanner.preferences.Cuisine;
 import ie.mealplanner.preferences.MealType;
-import ie.mealplanner.suggestions.live.IngredientPolicy;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -15,6 +16,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
@@ -50,6 +52,11 @@ public class SampleRecipeLibrary {
     private final Map<String, CuratedRecipe> byCode;
 
     public SampleRecipeLibrary(ObjectMapper mapper) {
+        this(mapper, new CatalogLibrary(mapper));
+    }
+
+    @Autowired
+    public SampleRecipeLibrary(ObjectMapper mapper, CatalogLibrary catalog) {
         var loaded = new LinkedHashMap<String, CuratedRecipe>();
         try (var stream = new ClassPathResource("recipes/recipes.json").getInputStream()) {
             for (JsonNode node : mapper.readTree(stream).required("recipes")) {
@@ -85,20 +92,20 @@ public class SampleRecipeLibrary {
                 boolean vegan = true;
                 for (JsonNode item : node.required("ingredients")) {
                     String ingCode = item.required("code").asText().strip();
-                    IngredientPolicy policy = IngredientPolicy.forCode(ingCode);
-                    if (policy == null || !seenCodes.add(ingCode)) {
+                    Ingredient canonical = catalog.ingredient(ingCode);
+                    if (canonical == null || !seenCodes.add(ingCode)) {
                         throw new IOException("Unknown or duplicate ingredient " + ingCode + " on " + code);
                     }
                     String unit = item.required("unit").asText().strip();
                     BigDecimal quantity = item.required("quantity").decimalValue();
-                    if (quantity.compareTo(BigDecimal.ZERO) <= 0 || !policy.units().contains(unit)
+                    if (quantity.compareTo(BigDecimal.ZERO) <= 0 || !canonical.unit().name().equals(unit)
                             || ("EACH".equals(unit) && quantity.stripTrailingZeros().scale() > 0)) {
                         throw new IOException("Invalid quantity or unit for " + ingCode + " on " + code);
                     }
-                    vegetarian &= policy.vegetarian();
-                    vegan &= policy.vegan();
+                    vegetarian &= canonical.vegetarian();
+                    vegan &= canonical.vegan();
                     ingredients.add(new MealSuggestionsResponse.Ingredient(
-                            ingCode, policy.name(), policy.form(), quantity, unit, nullableText(item.path("note"))));
+                            ingCode, canonical.name(), canonical.form(), quantity, unit, nullableText(item.path("note"))));
                 }
                 if (ingredients.isEmpty()) {
                     throw new IOException("Recipe has no ingredients: " + code);

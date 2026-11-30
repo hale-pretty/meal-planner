@@ -1,7 +1,6 @@
 package ie.mealplanner.suggestions.live;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import ie.mealplanner.PostgresIntegrationTest;
 import ie.mealplanner.suggestions.MealSuggestionsResponse;
 import java.util.*;
 import org.junit.jupiter.api.Test;
@@ -18,7 +17,7 @@ import static org.mockito.Mockito.*;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ExtendWith(OutputCaptureExtension.class)
-class LiveGenerationEndpointTest extends PostgresIntegrationTest {
+class LiveGenerationEndpointTest {
     @Autowired TestRestTemplate http;
     @MockitoBean LiveSuggestionProvider live;
 

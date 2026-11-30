@@ -9,7 +9,6 @@ import jakarta.validation.ValidatorFactory;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -19,15 +18,13 @@ import static org.mockito.Mockito.*;
 
 class PreferenceValidatorTest {
     private static ValidatorFactory factory;
-    private final IngredientRepository ingredients = mock(IngredientRepository.class);
-    private final RetailerRepository retailers = mock(RetailerRepository.class);
+    private final CatalogLibrary catalog = mock(CatalogLibrary.class);
     private PreferenceValidator validator;
 
     @BeforeAll static void factory() { factory = Validation.buildDefaultValidatorFactory(); }
     @AfterAll static void close() { factory.close(); }
     @BeforeEach void setup() {
-        validator = new PreferenceValidator(factory.getValidator(), ingredients, retailers);
-        when(ingredients.findAllByCodeIn(any())).thenReturn(List.of());
+        validator = new PreferenceValidator(factory.getValidator(), catalog);
     }
 
     private PreferenceRequest request(Integer servings, Integer time, List<String> exclusions, String retailer) {
@@ -62,7 +59,7 @@ class PreferenceValidatorTest {
                 e -> assertThat(e.fieldErrors()).extracting(v -> v.field()).containsExactly(
                         "cuisine", "diet", "excludedIngredientCodes", "maxCookingTimeMinutes", "mealType", "servings"));
         assertThatThrownBy(() -> validator.validate(null)).isInstanceOf(InvalidPreferencesException.class);
-        verifyNoInteractions(ingredients, retailers);
+        verifyNoInteractions(catalog);
     }
 
     @Test void rejectsUnsupportedTimeUnknownCatalogCodesAndBlankSelections() {
@@ -76,10 +73,12 @@ class PreferenceValidatorTest {
     }
 
     @Test void deduplicatesKnownIngredientsAndAcceptsRetailer() {
-        when(ingredients.findAllByCodeIn(List.of("fish-sauce")))
-                .thenReturn(List.of(new Ingredient("fish-sauce", "Fish sauce", "liquid")));
-        when(retailers.findByCode("tesco")).thenReturn(Optional.of(new Retailer("tesco", "Tesco", "https://example.invalid")));
-        var valid = validator.validate(request(2, 30, List.of("fish-sauce", "fish-sauce"), "tesco"));
+        var realCatalog = new CatalogLibrary(
+                List.of(new Ingredient("fish-sauce", "Fish sauce", null, PackUnit.ML, false, false)),
+                List.of(new Retailer("tesco", "Tesco", "https://www.tesco.ie")),
+                List.of());
+        var realValidator = new PreferenceValidator(factory.getValidator(), realCatalog);
+        var valid = realValidator.validate(request(2, 30, List.of("fish-sauce", "fish-sauce"), "tesco"));
         assertThat(valid.excludedIngredientCodes()).containsExactly("fish-sauce");
         assertThatThrownBy(() -> valid.excludedIngredientCodes().add("another")).isInstanceOf(UnsupportedOperationException.class);
     }
@@ -92,7 +91,7 @@ class PreferenceValidatorTest {
                         .isInstanceOf(com.fasterxml.jackson.core.JsonProcessingException.class);
             }
         }
-        assertThat(Cuisine.ANY.code()).isEqualTo("any"); // Preference sentinel only; T06 must choose concrete recipes.
+        assertThat(Cuisine.ANY.code()).isEqualTo("any");
     }
 
     record NestedIngredient(@Valid RecipeIngredient ingredient) { }
