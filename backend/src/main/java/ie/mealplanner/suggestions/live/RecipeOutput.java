@@ -27,7 +27,7 @@ final class RecipeOutput {
                 "servings", integer(1, 8), "cookingTimeMinutes", integer(1, 720),
                 "ingredients", array(object(Map.of("code", choice(catalog.stream().map(i -> i.code()).toList()),
                         "quantity", Map.of("type", "number", "exclusiveMinimum", 0, "maximum", 100000),
-                        "unit", choice(List.of("G", "KG", "ML", "L", "EACH")))), 1, 20),
+                        "unit", choice(List.of("G", "ML", "EACH")))), 1, 20),
                 "steps", array(object(Map.of("number", integer(1, 20), "instruction", text(2000))), 1, 20)
         )), 3, 3)));
     }

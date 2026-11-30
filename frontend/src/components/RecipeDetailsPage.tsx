@@ -1,7 +1,7 @@
-import { isSampleShoppingRecipe } from '../shoppingRecipe'
 import { Link, useNavigate, useParams } from 'react-router'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useMealPlan } from '../useMealPlan'
+import { fetchRecipe, type MealRecipe } from '../api/mealSuggestions'
 import { formatQuantity, scaleIngredients } from '../recipeQuantities'
 import { buildGroceryItems } from '../groceries'
 import { Badge, Icon, KitchenPhoto } from './Design'
@@ -11,10 +11,28 @@ export default function RecipeDetailsPage() {
   const { recipeCode } = useParams()
   const { suggestions, selectedRecipe, setSelectedRecipe, servings, setServings, groceries, setGroceries } = useMealPlan()
   const navigate = useNavigate()
-  const recipe = suggestions?.recipes.find((item) => item.code === recipeCode)
-    ?? (selectedRecipe?.code === recipeCode && !isSampleShoppingRecipe(selectedRecipe) ? selectedRecipe : undefined)
+  const inMemoryRecipe = suggestions?.recipes.find((item) => item.code === recipeCode)
+    ?? (selectedRecipe?.code === recipeCode ? selectedRecipe : undefined)
+  const canFetchDirect = Boolean(!inMemoryRecipe && recipeCode && !recipeCode.startsWith('live-') && typeof globalThis.fetch === 'function')
+  const [fetched, setFetched] = useState<{ code: string; recipe: MealRecipe | null } | null>(null)
   const [servingsByRecipe, setServingsByRecipe] = useState<Record<string, string>>({})
   const [showReplaceDialog, setShowReplaceDialog] = useState(false)
+
+  useEffect(() => {
+    if (!canFetchDirect || !recipeCode) return
+    const controller = new AbortController()
+    fetchRecipe(recipeCode, controller.signal)
+      .then((loaded) => { if (!controller.signal.aborted) setFetched({ code: recipeCode, recipe: loaded }) })
+      .catch(() => { if (!controller.signal.aborted) setFetched({ code: recipeCode, recipe: null }) })
+    return () => controller.abort()
+  }, [canFetchDirect, recipeCode])
+
+  const recipe = inMemoryRecipe ?? (fetched !== null && fetched.code === recipeCode ? fetched.recipe ?? undefined : undefined)
+  const loadingDirect = canFetchDirect && fetched?.code !== recipeCode
+
+  if (loadingDirect) {
+    return <section className="panel"><p role="status" className="text-muted">Loading recipe…</p></section>
+  }
 
   if (!recipe) return <section className="panel empty-state"><span className="empty-icon"><Icon name="ideas" /></span>
     <h2 className="text-2xl font-semibold">Recipe unavailable</h2>
@@ -27,6 +45,7 @@ export default function RecipeDetailsPage() {
   const currentServings = Number.isInteger(parsedServings) && parsedServings >= 1 && parsedServings <= 8
     ? parsedServings : recipe.servings
   const ingredients = scaleIngredients(recipe.ingredients, recipe.servings, currentServings)
+
   const createChecklist = (replace = false) => {
     const replacing = selectedRecipe?.code !== recipe.code
     const hasProgress = groceries.some((item) => item.status !== 'needed' || item.selectedProduct)
@@ -41,12 +60,15 @@ export default function RecipeDetailsPage() {
     setGroceries(buildGroceryItems(recipe.ingredients, currentServings, recipe.servings, previous, currentServings !== servings))
     navigate('/groceries')
   }
+
   return <article className="recipe-detail">
     <Link to="/" className="back-link">← Back to meal ideas</Link>
     <div className="recipe-detail-header panel"><div className="recipe-intro"><Badge>{recipe.cuisine}</Badge>
     <h1 className="recipe-title">{recipe.name}</h1>
+    {recipe.nativeName && <p className="mt-1 text-lg text-muted">{recipe.nativeName}</p>}
     <p className="mt-3 leading-relaxed text-muted">{recipe.description}</p>
     <div className="detail-metadata"><span><Icon name="clock" />{recipe.cookingTimeMinutes} minutes</span><span><Icon name="ideas" />{recipe.mealType}</span>{recipe.dietLabels.map((label) => <Badge key={label} sage>{label}</Badge>)}</div>
+    {recipe.sourceUrl && <p className="mt-3 text-sm text-muted">Adapted from {recipe.sourceAuthor ? `${recipe.sourceAuthor} · ` : ''}<a href={recipe.sourceUrl} target="_blank" rel="noreferrer" className="font-semibold text-primary underline">view original recipe</a></p>}
     <label className="mt-6 inline-flex items-center gap-3 font-medium text-ink">Servings
       <input aria-label="Servings" type="number" min="1" max="8" step="1" value={currentServings}
         onChange={(event) => {
@@ -72,7 +94,7 @@ export default function RecipeDetailsPage() {
     <div className="recipe-content-grid"><section className="panel ingredient-panel" aria-labelledby="ingredients-heading">
       <p className="eyebrow">WHAT YOU’LL NEED</p>
       <h2 id="ingredients-heading" className="text-xl font-semibold">Ingredients</h2>
-      <ul className="ingredient-list">{ingredients.map((item) => <li key={item.code}>{formatQuantity(item.quantity)} {item.unit} {item.name}{item.form ? `, ${item.form}` : ''}</li>)}</ul>
+      <ul className="ingredient-list">{ingredients.map((item) => <li key={item.code}>{formatQuantity(item.quantity)} {item.unit.toLowerCase()} {item.name}{item.form && item.form !== 'As sold' ? `, ${item.form}` : ''}{item.note ? ` (${item.note})` : ''}</li>)}</ul>
     </section>
     <section className="panel instructions-panel" aria-labelledby="steps-heading">
       <p className="eyebrow">LET’S GET COOKING</p>

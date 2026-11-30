@@ -1,5 +1,5 @@
 export type ProductMatchRequest = {
-  items: { key: string; ingredientCode: string; quantity: number | null; unit: string | null }[]
+  items: { key: string; ingredientCode: string; quantity: number; unit: string }[]
   retailerCode: string | null
 }
 

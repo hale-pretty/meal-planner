@@ -26,9 +26,9 @@ class LiveAdapterIsolationTest extends PostgresIntegrationTest {
         JsonNode result = http.postForObject("/api/v1/meal-suggestions", Map.of("cuisine", "any", "mealType", "dinner",
                 "generationMode", "sample", "servings", 2, "maxCookingTimeMinutes", 45, "diet", "none", "excludedIngredientCodes", List.of()), JsonNode.class);
         assertThat(result.get("generationMode").asText()).isEqualTo("sample");
-        assertThat(result.get("sampleRecipes")).isNotEmpty();
-        result.get("sampleRecipes").forEach(recipe ->
-                assertThat(recipe.get("totalTimeMinutes").asInt()).isLessThanOrEqualTo(45));
+        assertThat(result.get("recipes")).isNotEmpty();
+        result.get("recipes").forEach(recipe ->
+                assertThat(recipe.get("cookingTimeMinutes").asInt()).isLessThanOrEqualTo(45));
         assertThat(options.toString() + result).doesNotContain("test-only", "test-model", "api.openai.com", "api-key");
         verify(live, never()).suggest(any());
     }

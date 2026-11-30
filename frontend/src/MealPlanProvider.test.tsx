@@ -8,7 +8,7 @@ import RecipeDetailsPage from './components/RecipeDetailsPage'
 
 const recipe = {
   code: 'soup', name: 'Soup', description: 'Warm soup.', cuisine: 'irish', mealType: 'dinner', servings: 2,
-  cookingTimeMinutes: 20, dietLabels: [], ingredients: [{ code: 'potato', name: 'Potato', form: 'Fresh', quantity: 1, unit: 'kg' }], steps: [],
+  cookingTimeMinutes: 20, dietLabels: [], ingredients: [{ code: 'potato', name: 'Potato', form: 'Fresh', quantity: 1000, unit: 'G' }], steps: [],
 }
 const preferences = { cuisine: 'irish', mealType: 'dinner', servings: 4, maxCookingTimeMinutes: 30, diet: 'none', excludedIngredientCodes: [] }
 

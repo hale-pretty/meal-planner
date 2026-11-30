@@ -1,15 +1,13 @@
-import type { SelectedRecipe } from './shoppingRecipe'
 import { createContext } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
-import type { MealSuggestionsResponse } from './api/mealSuggestions'
+import type { MealPreferences, MealRecipe, MealSuggestionsResponse } from './api/mealSuggestions'
 import type { GroceryItem, SelectedProduct } from './groceries'
-import type { MealPreferences } from './api/mealSuggestions'
 
 export type MealPlanContextValue = {
   suggestions: MealSuggestionsResponse | null
   setSuggestions: Dispatch<SetStateAction<MealSuggestionsResponse | null>>
-  selectedRecipe: SelectedRecipe | null
-  setSelectedRecipe: Dispatch<SetStateAction<SelectedRecipe | null>>
+  selectedRecipe: MealRecipe | null
+  setSelectedRecipe: Dispatch<SetStateAction<MealRecipe | null>>
   servings: number | null
   setServings: Dispatch<SetStateAction<number | null>>
   groceries: GroceryItem[]
@@ -25,4 +23,3 @@ export type MealPlanContextValue = {
 }
 
 export const MealPlanContext = createContext<MealPlanContextValue | null>(null)
-

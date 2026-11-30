@@ -2,15 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { OptionsResponse } from '../api/options'
 import { fetchMealSuggestions, SuggestionsError, type GenerationMode, type MealPreferences } from '../api/mealSuggestions'
-import { Link, useLocation } from 'react-router'
+import { Link } from 'react-router'
 import { useMealPlan } from '../useMealPlan'
 import { Badge, Icon } from './Design'
-import SampleRecipeBrowser from './SampleRecipeBrowser'
 
 type PreferencesFormProps = { options: OptionsResponse }
 
 export default function PreferencesForm({ options }: PreferencesFormProps) {
-  const isHome = useLocation().pathname === '/'
   const { suggestions, setSuggestions, preferences, setPreferences, beginRequest, isCurrentRequest } = useMealPlan()
   const reconciledPreferences = useMemo<MealPreferences>(() => {
     const validCodes = (choices: { code: string }[], value: string, fallback: string) => choices.some((choice) => choice.code === value) ? value : fallback
@@ -154,7 +152,6 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
               {options.diets.map((choice) => <option key={choice.code} value={choice.code}>{choice.label}</option>)}
             </select>
           </label>
-
         </div>
 
         <div>
@@ -199,7 +196,7 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
             </ul>
           )}
         </div>
-        <p className="text-sm text-muted">Samples use reviewed ingredient mappings and verified store products. Open a dish to choose portions and create your shopping list.</p>
+        <p className="text-sm text-muted">Recipes use standardized metric and count units mapped to verified store products. Open a dish to adjust servings and create your shopping list.</p>
         <button type="submit" disabled={loading}
           className="button-primary generate-button">
           <Icon name="spark" />{loading ? 'Finding meal ideas…' : options.generationMode === 'live' ? 'Create AI meal ideas' : 'Browse sample recipes'}
@@ -218,7 +215,7 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
       </form>
     </section>
     <div className="discovery-results" aria-busy={loading}>
-        {suggestions?.sampleRecipes ? (isHome ? <SampleRecipeBrowser key={JSON.stringify(suggestions)} recipes={suggestions.sampleRecipes} message={suggestions.message} stale={suggestionsPreferences !== null && JSON.stringify(reconciledPreferences) !== JSON.stringify(suggestionsPreferences)} /> : null) : suggestions ? <section aria-labelledby="suggestions-heading">
+        {suggestions ? <section aria-labelledby="suggestions-heading">
           <div className="results-heading"><p className="eyebrow">PICK WHAT YOU’LL COOK</p><Badge sage>{suggestions.recipes.length} to choose from</Badge></div>
           <h2 id="suggestions-heading" className="section-heading">{suggestions.generationMode === 'live' ? 'Your meal ideas' : 'Sample meal ideas'}</h2>
           {suggestionsPreferences && JSON.stringify(reconciledPreferences) !== JSON.stringify(suggestionsPreferences)
@@ -230,13 +227,14 @@ export default function PreferencesForm({ options }: PreferencesFormProps) {
               <div className="recipe-card-body">
               <span className="text-xs font-semibold uppercase tracking-wide text-primary">{suggestions.generationMode === 'live' ? 'AI-generated recipe' : 'Sample recipe'}</span>
               <h3 className="mt-2 text-lg font-semibold text-ink">{recipe.name}</h3>
+              {recipe.nativeName && <p className="mt-1 text-sm text-muted">{recipe.nativeName}</p>}
               <p className="mt-2 text-sm text-muted">{recipe.description}</p>
               <div className="recipe-meta"><span><Icon name="clock" />{recipe.cookingTimeMinutes} min</span><span><Icon name="people" />{recipe.servings} {recipe.servings === 1 ? 'serving' : 'servings'}</span></div>
               <p className="recipe-category">{recipe.cuisine} · {recipe.mealType}</p>
               {recipe.dietLabels.length > 0 && <p className="mt-1 text-sm text-muted">{recipe.dietLabels.join(', ')}</p>}
               <Link to={`/recipes/${encodeURIComponent(recipe.code)}`} className="recipe-link" aria-label={`View recipe: ${recipe.name}`}>View recipe <Icon name="arrow" /></Link></div>
             </li>)}</ul>}
-        </section> : loading ? <div className="pending-results" aria-hidden="true"><p className="eyebrow">MATCHING YOUR PREFERENCES</p><h2 className="section-heading">Finding your next meal…</h2><div className="recipe-grid">{[0, 1].map((index) => <div className="panel recipe-skeleton" key={index}><div /><span /><span /><span /></div>)}</div></div> : <section className="ideas-empty" aria-labelledby="ideas-empty-heading">
+        </section> : loading ? <div className="pending-results" aria-hidden="true"><p className="eyebrow">MATCHING YOUR PREFERENCES</p><h2 id="section-loading" className="section-heading">Finding your next meal…</h2><div className="recipe-grid">{[0, 1].map((index) => <div className="panel recipe-skeleton" key={index}><div /><span /><span /><span /></div>)}</div></div> : <section className="ideas-empty" aria-labelledby="ideas-empty-heading">
           <span className="empty-icon"><Icon name="ideas" /></span><p className="eyebrow uppercase">Pick a dish.</p><h2 id="ideas-empty-heading">We’ll help you shop.</h2><p>Choose your cuisine, cooking time, and diet to see recipes that fit.</p>
           <div className="how-it-works"><span><b>01</b> Set preferences</span><span><b>02</b> Pick a recipe</span><span><b>03</b> Make your list</span></div>
         </section>}

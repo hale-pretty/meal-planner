@@ -2,76 +2,168 @@ package ie.mealplanner.suggestions;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import ie.mealplanner.preferences.Cuisine;
+import ie.mealplanner.preferences.MealType;
+import ie.mealplanner.suggestions.live.IngredientPolicy;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
-/** Loads active reviewed sample recipes and their shopping projections from classpath JSON. */
+/** Loads and validates unified curated recipes (using G, ML, EACH base units) from recipes/recipes.json. */
 @Service
 public class SampleRecipeLibrary {
-    private final Map<String, JsonNode> records;
-    private final List<SampleRecipeSummary> summaries;
-    private final Map<String, ShoppingRecipe> shopping;
+    public record CuratedRecipe(
+            String code,
+            String name,
+            String nativeName,
+            String description,
+            String cuisine,
+            List<String> mealTypes,
+            int servings,
+            int cookingTimeMinutes,
+            List<String> dietLabels,
+            String sourceAuthor,
+            String sourceUrl,
+            List<MealSuggestionsResponse.Ingredient> ingredients,
+            List<MealSuggestionsResponse.Step> steps) {
+        public MealSuggestionsResponse.Recipe toRecipe(String mealType) {
+            return new MealSuggestionsResponse.Recipe(
+                    code, name, nativeName, description, cuisine, mealType,
+                    servings, cookingTimeMinutes, dietLabels, sourceAuthor, sourceUrl, ingredients, steps);
+        }
+
+        public MealSuggestionsResponse.Recipe toDefaultRecipe() {
+            return toRecipe(mealTypes.getFirst());
+        }
+    }
+
+    private final List<CuratedRecipe> curated;
+    private final Map<String, CuratedRecipe> byCode;
 
     public SampleRecipeLibrary(ObjectMapper mapper) {
-        var loaded = new LinkedHashMap<String, JsonNode>();
-        var purchases = new LinkedHashMap<String, ShoppingRecipe>();
-        var cards = new ArrayList<SampleRecipeSummary>();
-        try (var stream = new ClassPathResource("shopping/recipes.json").getInputStream()) {
-            for (var item : mapper.readTree(stream).required("recipes")) {
-                var projection = mapper.treeToValue(item, ShoppingRecipe.class);
-                String code = projection.code();
-                if (!code.matches("[a-z0-9-]+") || projection.ingredients().isEmpty()
-                        || purchases.put(code, projection) != null) {
-                    throw new IOException("Invalid shopping projection: " + code);
+        var loaded = new LinkedHashMap<String, CuratedRecipe>();
+        try (var stream = new ClassPathResource("recipes/recipes.json").getInputStream()) {
+            for (JsonNode node : mapper.readTree(stream).required("recipes")) {
+                String code = node.required("code").asText().strip();
+                if (!code.matches("[a-z0-9-]+") || loaded.containsKey(code)) {
+                    throw new IOException("Invalid or duplicate recipe code: " + code);
                 }
-                JsonNode record;
-                try (var recordStream = new ClassPathResource("recipes/records/" + code + ".json").getInputStream()) {
-                    record = mapper.readTree(recordStream);
+                String cuisine = node.required("cuisine").asText().strip().toLowerCase(Locale.ROOT);
+                Cuisine parsedCuisine = Cuisine.fromCode(cuisine);
+                if (parsedCuisine == null || parsedCuisine == Cuisine.ANY) {
+                    throw new IOException("Unsupported cuisine on " + code + ": " + cuisine);
                 }
-                if (!code.equals(record.required("id").asText())) {
-                    throw new IOException("Sample identity mismatch: " + code);
+                var mealTypes = new ArrayList<String>();
+                for (JsonNode meal : node.required("mealTypes")) {
+                    String mealCode = meal.asText().strip().toLowerCase(Locale.ROOT);
+                    if (MealType.fromCode(mealCode) == null) {
+                        throw new IOException("Unsupported mealType on " + code + ": " + mealCode);
+                    }
+                    mealTypes.add(mealCode);
                 }
-                loaded.put(code, record);
-                JsonNode yield = record.path("original_yield").path("source_value");
-                String yieldText = yield.isArray() ? yield.get(yield.size() - 1).asText()
-                        : yield.isNull() || yield.isMissingNode() ? "Yield not stated" : yield.asText();
-                JsonNode time = record.path("times").path("total").path("minutes");
-                var meals = new ArrayList<String>();
-                record.required("meal_types").forEach(meal -> meals.add(meal.asText()));
-                cards.add(new SampleRecipeSummary(code, record.required("name").asText(),
-                        nullableText(record.path("native_name")), record.required("cuisine").asText(),
-                        record.required("country_code").asText(), record.required("collection").asText(),
-                        nullableText(record.path("region")), List.copyOf(meals),
-                        time.isNumber() ? time.intValue() : null, yieldText,
-                        record.path("source").required("author").asText(),
-                        record.path("source").required("url").asText()));
+                if (mealTypes.isEmpty()) {
+                    throw new IOException("Empty mealTypes on " + code);
+                }
+                int servings = node.required("servings").intValue();
+                int time = node.required("cookingTimeMinutes").intValue();
+                if (servings < 1 || servings > 8 || time < 1) {
+                    throw new IOException("Invalid servings or cookingTimeMinutes on " + code);
+                }
+
+                var ingredients = new ArrayList<MealSuggestionsResponse.Ingredient>();
+                Set<String> seenCodes = new HashSet<>();
+                boolean vegetarian = true;
+                boolean vegan = true;
+                for (JsonNode item : node.required("ingredients")) {
+                    String ingCode = item.required("code").asText().strip();
+                    IngredientPolicy policy = IngredientPolicy.forCode(ingCode);
+                    if (policy == null || !seenCodes.add(ingCode)) {
+                        throw new IOException("Unknown or duplicate ingredient " + ingCode + " on " + code);
+                    }
+                    String unit = item.required("unit").asText().strip();
+                    BigDecimal quantity = item.required("quantity").decimalValue();
+                    if (quantity.compareTo(BigDecimal.ZERO) <= 0 || !policy.units().contains(unit)
+                            || ("EACH".equals(unit) && quantity.stripTrailingZeros().scale() > 0)) {
+                        throw new IOException("Invalid quantity or unit for " + ingCode + " on " + code);
+                    }
+                    vegetarian &= policy.vegetarian();
+                    vegan &= policy.vegan();
+                    ingredients.add(new MealSuggestionsResponse.Ingredient(
+                            ingCode, policy.name(), policy.form(), quantity, unit, nullableText(item.path("note"))));
+                }
+                if (ingredients.isEmpty()) {
+                    throw new IOException("Recipe has no ingredients: " + code);
+                }
+
+                var steps = new ArrayList<MealSuggestionsResponse.Step>();
+                for (JsonNode step : node.required("steps")) {
+                    int number = step.required("number").intValue();
+                    String instruction = step.required("instruction").asText().strip();
+                    if (number != steps.size() + 1 || instruction.isEmpty()) {
+                        throw new IOException("Invalid step numbering on " + code);
+                    }
+                    steps.add(new MealSuggestionsResponse.Step(number, instruction));
+                }
+                if (steps.isEmpty()) {
+                    throw new IOException("Recipe has no steps: " + code);
+                }
+
+                var dietLabels = new ArrayList<String>();
+                if (vegetarian) dietLabels.add("vegetarian");
+                if (vegan) dietLabels.add("vegan");
+
+                String sourceUrl = nullableText(node.path("sourceUrl"));
+                if (sourceUrl != null && !sourceUrl.startsWith("https://")) {
+                    throw new IOException("Unsafe sourceUrl on " + code);
+                }
+
+                loaded.put(code, new CuratedRecipe(
+                        code,
+                        node.required("name").asText().strip(),
+                        nullableText(node.path("nativeName")),
+                        node.required("description").asText().strip(),
+                        cuisine,
+                        List.copyOf(mealTypes),
+                        servings,
+                        time,
+                        List.copyOf(dietLabels),
+                        nullableText(node.path("sourceAuthor")),
+                        sourceUrl,
+                        List.copyOf(ingredients),
+                        List.copyOf(steps)));
             }
         } catch (IOException | IllegalArgumentException exception) {
-            throw new IllegalStateException("Could not load packaged sample recipes", exception);
+            throw new IllegalStateException("Could not load unified recipes/recipes.json", exception);
         }
-        shopping = Map.copyOf(purchases);
-        records = Map.copyOf(loaded);
-        summaries = cards.stream()
-                .sorted(Comparator.comparing(SampleRecipeSummary::name, String.CASE_INSENSITIVE_ORDER))
+        curated = loaded.values().stream()
+                .sorted(Comparator.comparing(CuratedRecipe::name, String.CASE_INSENSITIVE_ORDER))
                 .toList();
+        var index = new LinkedHashMap<String, CuratedRecipe>();
+        curated.forEach(r -> index.put(r.code(), r));
+        byCode = Map.copyOf(index);
     }
 
     private static String nullableText(JsonNode value) {
-        return value.isTextual() ? value.textValue() : null;
+        return value.isTextual() && !value.textValue().isBlank() ? value.textValue().strip() : null;
     }
 
-    public List<SampleRecipeSummary> summaries() { return summaries; }
+    public List<CuratedRecipe> curated() { return curated; }
 
-    public ShoppingRecipe shopping(String code) { return shopping.get(code); }
+    public List<MealSuggestionsResponse.Recipe> all() {
+        return curated.stream().map(CuratedRecipe::toDefaultRecipe).toList();
+    }
 
-    public JsonNode find(String code) {
-        JsonNode recipe = records.get(code);
-        return recipe == null ? null : recipe.deepCopy();
+    public MealSuggestionsResponse.Recipe find(String code) {
+        CuratedRecipe recipe = byCode.get(code);
+        return recipe == null ? null : recipe.toDefaultRecipe();
     }
 }

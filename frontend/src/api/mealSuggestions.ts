@@ -1,17 +1,45 @@
-import { isSampleRecipeSummary, type SampleRecipeSummary } from './sampleRecipes'
+export type BaseUnit = 'G' | 'ML' | 'EACH'
 
-export type MealIngredient = { code: string; name: string; form: string; quantity: number; unit: string }
-export type MealRecipe = {
-  code: string; name: string; description: string; cuisine: string; mealType: string
-  servings: number; cookingTimeMinutes: number; dietLabels: string[]
-  ingredients: MealIngredient[]; steps: { number: number; instruction: string }[]
+export type MealIngredient = {
+  code: string
+  name: string
+  form: string
+  quantity: number
+  unit: string
+  note?: string | null
 }
+
+export type MealRecipe = {
+  code: string
+  name: string
+  nativeName?: string | null
+  description: string
+  cuisine: string
+  mealType: string
+  servings: number
+  cookingTimeMinutes: number
+  dietLabels: string[]
+  sourceAuthor?: string | null
+  sourceUrl?: string | null
+  ingredients: MealIngredient[]
+  steps: { number: number; instruction: string }[]
+}
+
 export type GenerationMode = 'sample' | 'live'
-export type MealSuggestionsResponse = { generationMode: GenerationMode; message: string; recipes: MealRecipe[]; sampleRecipes?: SampleRecipeSummary[] }
+export type MealSuggestionsResponse = {
+  generationMode: GenerationMode
+  message: string
+  recipes: MealRecipe[]
+}
+
 export type MealPreferences = {
   dishName?: string
-  cuisine: string; mealType: string; servings: number; maxCookingTimeMinutes: number
-  diet: string; excludedIngredientCodes: string[]
+  cuisine: string
+  mealType: string
+  servings: number
+  maxCookingTimeMinutes: number
+  diet: string
+  excludedIngredientCodes: string[]
 }
 
 export class SuggestionsError extends Error {
@@ -25,20 +53,38 @@ export class SuggestionsError extends Error {
   }
 }
 
+const VALID_UNITS = new Set(['G', 'ML', 'EACH'])
+const nullableString = (value: unknown) => value === undefined || value === null || typeof value === 'string'
+
 export function isMealRecipe(value: unknown): value is MealRecipe {
   if (typeof value !== 'object' || value === null) return false
   const recipe = value as Record<string, unknown>
-  return typeof recipe.code === 'string' && typeof recipe.name === 'string' && typeof recipe.description === 'string'
+  return typeof recipe.code === 'string' && typeof recipe.name === 'string'
+    && nullableString(recipe.nativeName) && typeof recipe.description === 'string'
     && typeof recipe.cuisine === 'string' && typeof recipe.mealType === 'string'
     && Number.isInteger(recipe.servings) && Number.isInteger(recipe.cookingTimeMinutes)
     && Array.isArray(recipe.dietLabels) && recipe.dietLabels.every((label) => typeof label === 'string')
+    && nullableString(recipe.sourceAuthor)
+    && (recipe.sourceUrl === undefined || recipe.sourceUrl === null || (typeof recipe.sourceUrl === 'string' && recipe.sourceUrl.startsWith('https://')))
     && Array.isArray(recipe.ingredients) && recipe.ingredients.every((ingredient) =>
       typeof ingredient === 'object' && ingredient !== null && typeof ingredient.code === 'string'
       && typeof ingredient.name === 'string' && typeof ingredient.form === 'string'
       && typeof ingredient.quantity === 'number' && Number.isFinite(ingredient.quantity) && ingredient.quantity > 0
-      && typeof ingredient.unit === 'string')
+      && typeof ingredient.unit === 'string' && VALID_UNITS.has(ingredient.unit.toUpperCase())
+      && nullableString(ingredient.note))
     && Array.isArray(recipe.steps) && recipe.steps.every((step) =>
       typeof step === 'object' && step !== null && Number.isInteger(step.number) && typeof step.instruction === 'string')
+}
+
+export async function fetchRecipe(code: string, signal: AbortSignal): Promise<MealRecipe | null> {
+  const response = await fetch(`/api/v1/recipes/${encodeURIComponent(code)}`, {
+    signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
+  })
+  if (response.status === 404) return null
+  if (!response.ok) throw new Error('Could not load recipe')
+  const data: unknown = await response.json()
+  if (!isMealRecipe(data) || data.code !== code) throw new Error('Unexpected recipe response')
+  return data
 }
 
 export async function fetchMealSuggestions(preferences: MealPreferences, mode: GenerationMode, signal: AbortSignal): Promise<MealSuggestionsResponse> {
@@ -62,8 +108,7 @@ export async function fetchMealSuggestions(preferences: MealPreferences, mode: G
     const data: unknown = await response.json()
     if (typeof data !== 'object' || data === null || !('generationMode' in data)
       || data.generationMode !== mode || !('message' in data) || typeof data.message !== 'string'
-      || !('recipes' in data) || !Array.isArray(data.recipes) || !data.recipes.every(isMealRecipe)
-      || ('sampleRecipes' in data && (mode !== 'sample' || !Array.isArray(data.sampleRecipes) || !data.sampleRecipes.every(isSampleRecipeSummary)))) {
+      || !('recipes' in data) || !Array.isArray(data.recipes) || !data.recipes.every(isMealRecipe)) {
       throw new SuggestionsError('We couldn’t read these recipes. Please try again.')
     }
     return data as MealSuggestionsResponse

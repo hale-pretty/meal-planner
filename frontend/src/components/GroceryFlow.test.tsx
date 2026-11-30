@@ -15,11 +15,11 @@ const suggestions: MealSuggestionsResponse = {
   generationMode: 'sample', message: 'Sample ideas.', recipes: [{
     code: 'soup', name: 'Potato soup', description: 'A warming soup.', cuisine: 'irish', mealType: 'dinner',
     servings: 2, cookingTimeMinutes: 30, dietLabels: [],
-    ingredients: [{ code: 'potato', name: 'Potato', form: 'Fresh', quantity: 1, unit: 'kg' }], steps: [],
+    ingredients: [{ code: 'potato', name: 'Potato', form: 'Fresh', quantity: 1000, unit: 'G' }], steps: [],
   }, {
     code: 'stew', name: 'Bean stew', description: 'A hearty stew.', cuisine: 'irish', mealType: 'dinner',
     servings: 2, cookingTimeMinutes: 25, dietLabels: [],
-    ingredients: [{ code: 'bean', name: 'Beans', form: 'Dried', quantity: 200, unit: 'g' }], steps: [],
+    ingredients: [{ code: 'bean', name: 'Beans', form: 'Dried', quantity: 200, unit: 'G' }], steps: [],
   }],
 }
 

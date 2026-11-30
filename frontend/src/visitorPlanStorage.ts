@@ -1,13 +1,12 @@
-import { isSampleShoppingRecipe, type SelectedRecipe } from './shoppingRecipe'
-import { isMealRecipe, type MealPreferences } from './api/mealSuggestions'
+import { isMealRecipe, type MealPreferences, type MealRecipe } from './api/mealSuggestions'
 import type { GroceryItem, GroceryStatus } from './groceries'
 
 export const VISITOR_PLAN_STORAGE_KEY = 'meal-planner.visitor-plan'
-export const VISITOR_PLAN_VERSION = 4
+export const VISITOR_PLAN_VERSION = 5
 
 export type VisitorPlan = {
   preferences: MealPreferences | null
-  selectedRecipe: SelectedRecipe | null
+  selectedRecipe: MealRecipe | null
   servings: number | null
   groceries: GroceryItem[]
 }
@@ -17,6 +16,8 @@ export type StorageReadResult = { plan: VisitorPlan; notice: 'unavailable' | 'in
 export const emptyVisitorPlan: VisitorPlan = {
   preferences: null, selectedRecipe: null, servings: null, groceries: [],
 }
+
+const VALID_GROCERY_UNITS = new Set(['g', 'ml', 'each'])
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -38,8 +39,8 @@ function isStatus(value: unknown): value is GroceryStatus {
 function isGroceries(value: unknown): value is GroceryItem[] {
   return Array.isArray(value) && value.every((item) => isRecord(item)
     && typeof item.code === 'string' && typeof item.name === 'string' && typeof item.form === 'string'
-    && ((item.quantity === null && item.unit === null && typeof item.sourceText === 'string' && typeof item.sourceRef === 'string')
-      || (typeof item.quantity === 'number' && Number.isFinite(item.quantity) && item.quantity >= 0 && typeof item.unit === 'string'))
+    && typeof item.quantity === 'number' && Number.isFinite(item.quantity) && item.quantity > 0
+    && typeof item.unit === 'string' && VALID_GROCERY_UNITS.has(item.unit.toLowerCase())
     && typeof item.key === 'string' && isStatus(item.status)
     && (item.selectedProduct === undefined || (isRecord(item.selectedProduct)
       && typeof item.selectedProduct.retailerCode === 'string'
@@ -49,7 +50,7 @@ function isGroceries(value: unknown): value is GroceryItem[] {
 
 export function isVisitorPlan(value: unknown): value is VisitorPlan {
   return isRecord(value) && (value.preferences === null || isPreferences(value.preferences))
-    && (value.selectedRecipe === null || (isMealRecipe(value.selectedRecipe) || isSampleShoppingRecipe(value.selectedRecipe)))
+    && (value.selectedRecipe === null || isMealRecipe(value.selectedRecipe))
     && (value.servings === null || (Number.isInteger(value.servings) && typeof value.servings === 'number' && value.servings >= 1 && value.servings <= 8))
     && isGroceries(value.groceries)
     && (value.selectedRecipe !== null || (value.servings === null && value.groceries.length === 0))

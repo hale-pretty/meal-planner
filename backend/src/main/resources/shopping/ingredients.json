@@ -5,63 +5,70 @@
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "White rice",
+      "form": "dry"
     },
     {
       "code": "wheat-pasta-dry",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Wheat pasta",
+      "form": "dry"
     },
     {
       "code": "rice-noodles-dry",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Rice noodles",
+      "form": "dry"
     },
     {
       "code": "potato-fresh",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Potatoes",
+      "form": "fresh"
     },
     {
       "code": "onion-fresh",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Onions",
+      "form": "fresh"
     },
     {
       "code": "garlic-fresh",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Garlic",
+      "form": "fresh"
     },
     {
       "code": "carrot-fresh",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Carrots",
+      "form": "fresh"
     },
     {
       "code": "tomato-fresh",
@@ -69,45 +76,50 @@
       "vegan": true,
       "units": [
         "G",
-        "KG",
         "EACH"
-      ]
+      ],
+      "name": "Tomatoes",
+      "form": "fresh"
     },
     {
       "code": "tomato-canned",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Chopped tomatoes in juice",
+      "form": "canned"
     },
     {
       "code": "chickpea-canned",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Chickpeas",
+      "form": "canned"
     },
     {
       "code": "chicken-breast-raw",
       "vegetarian": false,
       "vegan": false,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Chicken breast",
+      "form": "raw"
     },
     {
       "code": "beef-mince-raw",
       "vegetarian": false,
       "vegan": false,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Beef mince",
+      "form": "raw"
     },
     {
       "code": "egg-whole",
@@ -115,97 +127,109 @@
       "vegan": false,
       "units": [
         "EACH"
-      ]
+      ],
+      "name": "Eggs",
+      "form": "whole"
     },
     {
       "code": "tofu-plain",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Tofu",
+      "form": "plain"
     },
     {
       "code": "milk-whole",
       "vegetarian": true,
       "vegan": false,
       "units": [
-        "ML",
-        "L"
-      ]
+        "ML"
+      ],
+      "name": "Milk",
+      "form": "whole"
     },
     {
       "code": "butter",
       "vegetarian": true,
       "vegan": false,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Butter",
+      "form": "solid"
     },
     {
       "code": "olive-oil",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "ML",
-        "L"
-      ]
+        "ML"
+      ],
+      "name": "Olive oil",
+      "form": "liquid"
     },
     {
       "code": "wheat-flour-plain",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Wheat flour",
+      "form": "plain"
     },
     {
       "code": "soy-sauce",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "ML",
-        "L"
-      ]
+        "ML"
+      ],
+      "name": "Soy sauce",
+      "form": "liquid"
     },
     {
       "code": "fish-sauce",
       "vegetarian": false,
       "vegan": false,
       "units": [
-        "ML",
-        "L"
-      ]
+        "ML"
+      ],
+      "name": "Fish sauce",
+      "form": "liquid"
     },
     {
       "code": "rolled-oats",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Rolled oats",
+      "form": "dry"
     },
     {
       "code": "spinach-fresh",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Spinach",
+      "form": "fresh"
     },
     {
       "code": "cheddar-cheese",
       "vegetarian": true,
       "vegan": false,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Cheddar cheese",
+      "form": "block"
     },
     {
       "code": "lemon-fresh",
@@ -213,180 +237,200 @@
       "vegan": true,
       "units": [
         "G",
-        "KG",
         "EACH"
-      ]
+      ],
+      "name": "Lemons",
+      "form": "fresh"
     },
     {
       "code": "ginger-fresh",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Ginger",
+      "form": "fresh"
     },
     {
       "code": "coconut-milk",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "ML",
-        "L"
-      ]
+        "ML"
+      ],
+      "name": "Coconut milk",
+      "form": "canned"
     },
     {
       "code": "lettuce-fresh",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Lettuce",
+      "form": "fresh"
     },
     {
       "code": "salmon-fillet-raw",
       "vegetarian": false,
       "vegan": false,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Salmon fillet",
+      "form": "raw"
     },
     {
       "code": "salt",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Salt",
+      "form": "As sold"
     },
     {
       "code": "chicken-whole-raw",
       "vegetarian": false,
       "vegan": false,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Chicken whole raw",
+      "form": "As sold"
     },
     {
       "code": "granulated-sugar",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Granulated sugar",
+      "form": "As sold"
     },
     {
       "code": "black-pepper-ground",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Black pepper ground",
+      "form": "As sold"
     },
     {
       "code": "white-pepper-ground",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "White pepper ground",
+      "form": "As sold"
     },
     {
       "code": "scallion-fresh",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Scallion fresh",
+      "form": "As sold"
     },
     {
       "code": "shallot-fresh",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Shallot fresh",
+      "form": "As sold"
     },
     {
       "code": "lemongrass-fresh",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Lemongrass fresh",
+      "form": "As sold"
     },
     {
       "code": "vegetable-oil",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "ML",
-        "L"
-      ]
+        "ML"
+      ],
+      "name": "Vegetable oil",
+      "form": "As sold"
     },
     {
       "code": "sesame-oil",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "ML",
-        "L"
-      ]
+        "ML"
+      ],
+      "name": "Sesame oil",
+      "form": "As sold"
     },
     {
       "code": "shaoxing-wine",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "ML",
-        "L"
-      ]
+        "ML"
+      ],
+      "name": "Shaoxing wine",
+      "form": "As sold"
     },
     {
       "code": "mirin",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "ML",
-        "L"
-      ]
+        "ML"
+      ],
+      "name": "Mirin",
+      "form": "As sold"
     },
     {
       "code": "sake",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "ML",
-        "L"
-      ]
+        "ML"
+      ],
+      "name": "Sake",
+      "form": "As sold"
     },
     {
       "code": "msg",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Msg",
+      "form": "As sold"
     },
     {
       "code": "brown-sugar",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Brown sugar",
+      "form": "As sold"
     },
     {
       "code": "cucumber",
@@ -394,9 +438,10 @@
       "vegan": true,
       "units": [
         "G",
-        "KG",
         "EACH"
-      ]
+      ],
+      "name": "Cucumber",
+      "form": "As sold"
     },
     {
       "code": "lime-fresh",
@@ -404,315 +449,350 @@
       "vegan": true,
       "units": [
         "G",
-        "KG",
         "EACH"
-      ]
+      ],
+      "name": "Lime fresh",
+      "form": "As sold"
     },
     {
       "code": "corn-starch",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Corn starch",
+      "form": "As sold"
     },
     {
       "code": "tapioca-starch",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Tapioca starch",
+      "form": "As sold"
     },
     {
       "code": "rice-flour",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Rice flour",
+      "form": "As sold"
     },
     {
       "code": "rice-noodles-pho-dry",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Rice noodles pho dry",
+      "form": "As sold"
     },
     {
       "code": "baking-soda",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Baking soda",
+      "form": "As sold"
     },
     {
       "code": "bay-leaf",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Bay leaf",
+      "form": "As sold"
     },
     {
       "code": "cinnamon-stick",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Cinnamon stick",
+      "form": "As sold"
     },
     {
       "code": "cumin-ground",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Cumin ground",
+      "form": "As sold"
     },
     {
       "code": "cumin-seeds",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Cumin seeds",
+      "form": "As sold"
     },
     {
       "code": "coriander-ground",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Coriander ground",
+      "form": "As sold"
     },
     {
       "code": "garam-masala",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Garam masala",
+      "form": "As sold"
     },
     {
       "code": "kashmiri-red-chili-powder",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Kashmiri red chili powder",
+      "form": "As sold"
     },
     {
       "code": "lentil-green-dry",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Lentil green dry",
+      "form": "As sold"
     },
     {
       "code": "lentil-red-split-dry",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Lentil red split dry",
+      "form": "As sold"
     },
     {
       "code": "tomato-paste",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Tomato paste",
+      "form": "As sold"
     },
     {
       "code": "coriander-leaf-fresh",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Coriander leaf fresh",
+      "form": "As sold"
     },
     {
       "code": "parsley-fresh",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Parsley fresh",
+      "form": "As sold"
     },
     {
       "code": "mint-fresh",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Mint fresh",
+      "form": "As sold"
     },
     {
       "code": "basil-fresh",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Basil fresh",
+      "form": "As sold"
     },
     {
       "code": "olive-oil-extra-virgin",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "ML",
-        "L"
-      ]
+        "ML"
+      ],
+      "name": "Olive oil extra virgin",
+      "form": "As sold"
     },
     {
       "code": "baking-powder",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Baking powder",
+      "form": "As sold"
     },
     {
       "code": "vanilla-extract",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "ML",
-        "L"
-      ]
+        "ML"
+      ],
+      "name": "Vanilla extract",
+      "form": "As sold"
     },
     {
       "code": "cream",
       "vegetarian": true,
       "vegan": false,
       "units": [
-        "ML",
-        "L"
-      ]
+        "ML"
+      ],
+      "name": "Cream",
+      "form": "As sold"
     },
     {
       "code": "chicken-stock",
       "vegetarian": false,
       "vegan": false,
       "units": [
-        "ML",
-        "L"
-      ]
+        "ML"
+      ],
+      "name": "Chicken stock",
+      "form": "As sold"
     },
     {
       "code": "buttermilk",
       "vegetarian": true,
       "vegan": false,
       "units": [
-        "ML",
-        "L"
-      ]
+        "ML"
+      ],
+      "name": "Buttermilk",
+      "form": "As sold"
     },
     {
       "code": "cinnamon",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Cinnamon",
+      "form": "As sold"
     },
     {
       "code": "thick-sliced-bread",
       "vegetarian": true,
       "vegan": false,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Thick sliced bread",
+      "form": "As sold"
     },
     {
       "code": "star-anise",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Star anise",
+      "form": "As sold"
     },
     {
       "code": "fennel-seeds",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Fennel seeds",
+      "form": "As sold"
     },
     {
       "code": "whole-cloves",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Whole cloves",
+      "form": "As sold"
     },
     {
       "code": "coriander-seeds",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Coriander seeds",
+      "form": "As sold"
     },
     {
       "code": "cardamom",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Cardamom",
+      "form": "As sold"
     },
     {
       "code": "tofu-firm",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Tofu firm",
+      "form": "As sold"
     },
     {
       "code": "tomato-plum-fresh",
       "vegetarian": true,
       "vegan": true,
       "units": [
-        "G",
-        "KG"
-      ]
+        "G"
+      ],
+      "name": "Tomato plum fresh",
+      "form": "As sold"
     }
   ]
 }

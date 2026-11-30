@@ -1,13 +1,14 @@
 package ie.mealplanner.productmatches;
 
 import ie.mealplanner.api.FieldError;
+import ie.mealplanner.catalog.IngredientRepository;
 import ie.mealplanner.catalog.Product;
 import ie.mealplanner.catalog.ProductRepository;
-import ie.mealplanner.catalog.IngredientRepository;
 import ie.mealplanner.catalog.RetailerRepository;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
+import java.util.Locale;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,7 +21,12 @@ public class ProductMatchesService {
     public ProductMatchesService(ProductRepository products, IngredientRepository ingredients, RetailerRepository retailers) {
         this.products = products;
         this.ingredients = ingredients;
+        retailersRepoCheck(retailers);
         this.retailers = retailers;
+    }
+
+    private static void retailersRepoCheck(RetailerRepository retailers) {
+        if (retailers == null) throw new IllegalArgumentException("retailers required");
     }
 
     @Transactional(readOnly = true)
@@ -39,30 +45,13 @@ public class ProductMatchesService {
     }
 
     private ProductMatchesResponse.ProductMatch match(ProductMatchesRequest.Item item, Product product) {
-        BigDecimal required = item.quantity() == null ? null : toCanonical(item.quantity(), item.unit());
+        String normalizedUnit = item.unit().trim().toUpperCase(Locale.ROOT);
         BigDecimal pack = product.getPackQuantity();
-        boolean compatible = required != null && pack != null && product.getPackUnit() != null
-                && dimension(item.unit()).equals(dimension(product.getPackUnit().name()));
-        Long packs = compatible ? required.divide(pack, 0, RoundingMode.CEILING).longValueExact() : null;
+        boolean compatible = pack != null && product.getPackUnit() != null
+                && product.getPackUnit().name().equals(normalizedUnit);
+        Long packs = compatible ? item.quantity().divide(pack, 0, RoundingMode.CEILING).longValueExact() : null;
         return new ProductMatchesResponse.ProductMatch(product.getRetailer().getCode(), product.getRetailer().getName(),
                 product.getName(), product.getProductUrl(), product.getPackLabel(), packs, !compatible, product.getVerifiedOn());
-    }
-
-    private static BigDecimal toCanonical(BigDecimal quantity, String unit) {
-        return quantity.multiply(switch (unit.trim().toUpperCase()) {
-            case "KG" -> BigDecimal.valueOf(1000);
-            case "L" -> BigDecimal.valueOf(1000);
-            default -> BigDecimal.ONE;
-        });
-    }
-
-    private static String dimension(String unit) {
-        return switch (unit.trim().toUpperCase()) {
-            case "G", "KG" -> "mass";
-            case "ML", "L" -> "volume";
-            case "EACH", "EA", "COUNT" -> "count";
-            default -> "unknown";
-        };
     }
 
     private static InvalidProductMatchesException invalid(String field) {

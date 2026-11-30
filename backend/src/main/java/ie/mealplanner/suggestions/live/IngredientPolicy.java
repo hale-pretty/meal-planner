@@ -9,8 +9,8 @@ import java.util.Map;
 import java.util.Set;
 import org.springframework.core.io.ClassPathResource;
 
-/** Single-source diet and allowed-unit policy loaded from shopping/ingredients.json. */
-public record IngredientPolicy(boolean vegetarian, boolean vegan, Set<String> units) {
+/** Single-source ingredient metadata, diet flags, and allowed base units (G, ML, EACH). */
+public record IngredientPolicy(String name, String form, boolean vegetarian, boolean vegan, Set<String> units) {
     private static final Map<String, IngredientPolicy> POLICIES = loadPolicies();
 
     public boolean permits(Diet diet) {
@@ -29,6 +29,8 @@ public record IngredientPolicy(boolean vegetarian, boolean vegan, Set<String> un
                 var units = new HashSet<String>();
                 item.required("units").forEach(unit -> units.add(unit.asText()));
                 result.put(item.required("code").asText(), new IngredientPolicy(
+                        item.required("name").asText(),
+                        item.required("form").asText(),
                         item.path("vegetarian").asBoolean(false),
                         item.path("vegan").asBoolean(false),
                         Set.copyOf(units)));

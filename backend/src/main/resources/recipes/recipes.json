@@ -1,0 +1,561 @@
+{
+  "recipes": [
+    {
+      "code": "cn-tomato-and-egg-stir-fry",
+      "name": "Tomato and egg stir-fry",
+      "nativeName": "西红柿炒鸡蛋",
+      "description": "Silky scrambled eggs tossed with juicy tomatoes, scallions, and a savoury Shaoxing glaze.",
+      "cuisine": "chinese",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "servings": 2,
+      "cookingTimeMinutes": 10,
+      "sourceAuthor": "Sarah",
+      "sourceUrl": "https://thewoksoflife.com/stir-fried-tomato-and-egg/",
+      "ingredients": [
+        {
+          "code": "tomato-fresh",
+          "quantity": 4,
+          "unit": "EACH",
+          "note": "small to medium, cut into wedges"
+        },
+        {
+          "code": "scallion-fresh",
+          "quantity": 15,
+          "unit": "G",
+          "note": "1 scallion, chopped"
+        },
+        {
+          "code": "egg-whole",
+          "quantity": 4,
+          "unit": "EACH",
+          "note": null
+        },
+        {
+          "code": "salt",
+          "quantity": 4,
+          "unit": "G",
+          "note": "about 3/4 tsp"
+        },
+        {
+          "code": "white-pepper-ground",
+          "quantity": 0.5,
+          "unit": "G",
+          "note": "about 1/4 tsp"
+        },
+        {
+          "code": "sesame-oil",
+          "quantity": 2.5,
+          "unit": "ML",
+          "note": "about 1/2 tsp"
+        },
+        {
+          "code": "shaoxing-wine",
+          "quantity": 5,
+          "unit": "ML",
+          "note": "about 1 tsp"
+        },
+        {
+          "code": "vegetable-oil",
+          "quantity": 45,
+          "unit": "ML",
+          "note": "about 3 tbsp"
+        },
+        {
+          "code": "granulated-sugar",
+          "quantity": 8,
+          "unit": "G",
+          "note": "about 2 tsp"
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "instruction": "Cut tomatoes into wedges and chop scallion. Beat eggs with ¼ tsp salt, white pepper, sesame oil and Shaoxing wine."
+        },
+        {
+          "number": 2,
+          "instruction": "Heat wok over medium, add 2 tbsp oil and scramble eggs briefly; remove. Add remaining oil and stir-fry tomatoes and scallion over high heat 1 minute."
+        },
+        {
+          "number": 3,
+          "instruction": "Add sugar, remaining salt and ¼ cup water, with more if needed. Return eggs, cover 1–2 minutes until tomatoes soften, then uncover and reduce sauce as desired."
+        }
+      ]
+    },
+    {
+      "code": "ie-creamy-irish-potato-soup",
+      "name": "Creamy Irish potato soup",
+      "nativeName": null,
+      "description": "Velvety potato and onion soup simmered in chicken stock and finished with fresh cream and parsley.",
+      "cuisine": "irish",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "servings": 6,
+      "cookingTimeMinutes": 50,
+      "sourceAuthor": "Irish American Mom",
+      "sourceUrl": "https://www.irishamericanmom.com/traditional-irish-potato-soup/",
+      "ingredients": [
+        {
+          "code": "onion-fresh",
+          "quantity": 200,
+          "unit": "G",
+          "note": "1 large onion, chopped"
+        },
+        {
+          "code": "potato-fresh",
+          "quantity": 600,
+          "unit": "G",
+          "note": "about 3 medium potatoes, peeled and diced"
+        },
+        {
+          "code": "butter",
+          "quantity": 57,
+          "unit": "G",
+          "note": "about 4 tbsp"
+        },
+        {
+          "code": "chicken-stock",
+          "quantity": 950,
+          "unit": "ML",
+          "note": "about 4 cups"
+        },
+        {
+          "code": "cream",
+          "quantity": 120,
+          "unit": "ML",
+          "note": "about 1/2 cup"
+        },
+        {
+          "code": "salt",
+          "quantity": 4,
+          "unit": "G",
+          "note": "to taste"
+        },
+        {
+          "code": "black-pepper-ground",
+          "quantity": 1,
+          "unit": "G",
+          "note": "to taste"
+        },
+        {
+          "code": "parsley-fresh",
+          "quantity": 10,
+          "unit": "G",
+          "note": "chopped, to serve"
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "instruction": "Dice peeled onion and potatoes. Melt butter, coat onion for 1 minute and stir in potato. Cover and sweat 10 minutes, shaking the pan occasionally."
+        },
+        {
+          "number": 2,
+          "instruction": "Add stock and simmer 20 minutes until tender. Cool enough to blend safely, then purée."
+        },
+        {
+          "number": 3,
+          "instruction": "Mix in cream and season. Reheat and serve with parsley."
+        }
+      ]
+    },
+    {
+      "code": "ie-potato-pancakes",
+      "name": "Potato pancakes",
+      "nativeName": "Boxty",
+      "description": "Traditional Irish boxty pancakes made from mashed and grated potatoes, flour, and buttermilk, fried in butter.",
+      "cuisine": "irish",
+      "mealTypes": [
+        "breakfast"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 55,
+      "sourceAuthor": "Irish American Mom",
+      "sourceUrl": "https://www.irishamericanmom.com/boxty-irish-potato-pancakes/",
+      "ingredients": [
+        {
+          "code": "potato-fresh",
+          "quantity": 450,
+          "unit": "G",
+          "note": "half boiled & mashed, half finely grated raw"
+        },
+        {
+          "code": "wheat-flour-plain",
+          "quantity": 190,
+          "unit": "G",
+          "note": "about 1 1/2 cups"
+        },
+        {
+          "code": "baking-soda",
+          "quantity": 2.5,
+          "unit": "G",
+          "note": "about 1/2 tsp"
+        },
+        {
+          "code": "salt",
+          "quantity": 1,
+          "unit": "G",
+          "note": "pinch"
+        },
+        {
+          "code": "buttermilk",
+          "quantity": 360,
+          "unit": "ML",
+          "note": "about 1 1/2 cups"
+        },
+        {
+          "code": "butter",
+          "quantity": 57,
+          "unit": "G",
+          "note": "for frying"
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "instruction": "Boil potatoes for mash 15–20 minutes until tender and mash. Grate the raw potatoes and squeeze very dry in a cloth."
+        },
+        {
+          "number": 2,
+          "instruction": "Combine both potatoes with sifted flour, baking soda and salt. Add 1 cup buttermilk, then up to another ½ cup only as needed for thick batter."
+        },
+        {
+          "number": 3,
+          "instruction": "Melt butter in an 8-inch pan. Cook half the mixture, about 1 inch deep, over low heat for 12–15 minutes each side until crisp and cooked. Repeat; the source also permits smaller pancakes."
+        }
+      ]
+    },
+    {
+      "code": "us-cinnamon-french-toast",
+      "name": "Cinnamon French toast",
+      "nativeName": null,
+      "description": "Thick-sliced bread soaked in vanilla-cinnamon custard and griddled in butter until golden.",
+      "cuisine": "american",
+      "mealTypes": [
+        "breakfast"
+      ],
+      "servings": 8,
+      "cookingTimeMinutes": 30,
+      "sourceAuthor": "Holly Nilsson",
+      "sourceUrl": "https://www.spendwithpennies.com/french-toast/",
+      "ingredients": [
+        {
+          "code": "thick-sliced-bread",
+          "quantity": 400,
+          "unit": "G",
+          "note": "8 thick slices"
+        },
+        {
+          "code": "egg-whole",
+          "quantity": 4,
+          "unit": "EACH",
+          "note": "large"
+        },
+        {
+          "code": "milk-whole",
+          "quantity": 240,
+          "unit": "ML",
+          "note": "about 1 cup"
+        },
+        {
+          "code": "granulated-sugar",
+          "quantity": 12,
+          "unit": "G",
+          "note": "about 1 tbsp"
+        },
+        {
+          "code": "vanilla-extract",
+          "quantity": 5,
+          "unit": "ML",
+          "note": "about 1 tsp"
+        },
+        {
+          "code": "cinnamon",
+          "quantity": 1.5,
+          "unit": "G",
+          "note": "about 1/2 tsp"
+        },
+        {
+          "code": "salt",
+          "quantity": 0.5,
+          "unit": "G",
+          "note": "pinch"
+        },
+        {
+          "code": "butter",
+          "quantity": 28,
+          "unit": "G",
+          "note": "about 2 tbsp, for cooking"
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "instruction": "Whisk eggs, milk, sugar, vanilla, cinnamon and salt in a shallow bowl. Melt 1 tbsp butter in a skillet over medium-low heat."
+        },
+        {
+          "number": 2,
+          "instruction": "Dip each bread slice on both sides until it has absorbed some custard. Cook about 4 minutes each side until cooked through, adding the remaining butter as needed."
+        }
+      ]
+    },
+    {
+      "code": "us-fluffy-american-pancakes",
+      "name": "Fluffy American pancakes",
+      "nativeName": null,
+      "description": "Tall, tender breakfast pancakes leavened with baking powder and buttermilk-style soured milk.",
+      "cuisine": "american",
+      "mealTypes": [
+        "breakfast"
+      ],
+      "servings": 4,
+      "cookingTimeMinutes": 30,
+      "sourceAuthor": "Holly Nilsson",
+      "sourceUrl": "https://www.spendwithpennies.com/fluffy-pancakes/",
+      "ingredients": [
+        {
+          "code": "wheat-flour-plain",
+          "quantity": 250,
+          "unit": "G",
+          "note": "about 2 cups"
+        },
+        {
+          "code": "granulated-sugar",
+          "quantity": 25,
+          "unit": "G",
+          "note": "about 2 tbsp"
+        },
+        {
+          "code": "baking-powder",
+          "quantity": 16,
+          "unit": "G",
+          "note": "about 4 tsp"
+        },
+        {
+          "code": "baking-soda",
+          "quantity": 2.5,
+          "unit": "G",
+          "note": "about 1/2 tsp"
+        },
+        {
+          "code": "salt",
+          "quantity": 1.5,
+          "unit": "G",
+          "note": "about 1/4 tsp"
+        },
+        {
+          "code": "milk-whole",
+          "quantity": 420,
+          "unit": "ML",
+          "note": "about 1 3/4 cups"
+        },
+        {
+          "code": "egg-whole",
+          "quantity": 2,
+          "unit": "EACH",
+          "note": "large"
+        },
+        {
+          "code": "butter",
+          "quantity": 42,
+          "unit": "G",
+          "note": "28 g melted in batter + 14 g for griddle"
+        },
+        {
+          "code": "vanilla-extract",
+          "quantity": 5,
+          "unit": "ML",
+          "note": "about 1 tsp"
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "instruction": "Heat a greased griddle over medium heat or to 350°F. Whisk wet ingredients together and combine dry ingredients separately."
+        },
+        {
+          "number": 2,
+          "instruction": "Stir the wet mixture into the dry just until combined, keeping small lumps."
+        },
+        {
+          "number": 3,
+          "instruction": "Cook ¼-cup portions until bubbles appear and burst, about 2 minutes. Turn and cook 1–2 minutes more until golden; repeat with remaining batter."
+        }
+      ]
+    },
+    {
+      "code": "us-scrambled-eggs",
+      "name": "Scrambled eggs",
+      "nativeName": null,
+      "description": "Soft, fluffy scrambled eggs whisked with whole milk and cooked gently in butter.",
+      "cuisine": "american",
+      "mealTypes": [
+        "breakfast"
+      ],
+      "servings": 2,
+      "cookingTimeMinutes": 6,
+      "sourceAuthor": "Holly Nilsson",
+      "sourceUrl": "https://www.spendwithpennies.com/fluffy-scrambled-eggs/",
+      "ingredients": [
+        {
+          "code": "egg-whole",
+          "quantity": 4,
+          "unit": "EACH",
+          "note": null
+        },
+        {
+          "code": "milk-whole",
+          "quantity": 30,
+          "unit": "ML",
+          "note": "about 2 tbsp"
+        },
+        {
+          "code": "butter",
+          "quantity": 14,
+          "unit": "G",
+          "note": "about 1 tbsp"
+        },
+        {
+          "code": "salt",
+          "quantity": 1,
+          "unit": "G",
+          "note": "about 1/8 tsp"
+        },
+        {
+          "code": "black-pepper-ground",
+          "quantity": 0.5,
+          "unit": "G",
+          "note": "about 1/8 tsp"
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "instruction": "Beat eggs with milk or cream until uniformly mixed. Melt butter in a 10-inch nonstick pan over medium heat."
+        },
+        {
+          "number": 2,
+          "instruction": "Add eggs and leave about 1 minute until the base sets. Gently draw cooked egg aside so uncooked egg reaches the pan; continue about 2 minutes until set but still glossy."
+        },
+        {
+          "number": 3,
+          "instruction": "Transfer immediately to plates and season with salt and pepper."
+        }
+      ]
+    },
+    {
+      "code": "vn-chicken-pho",
+      "name": "Chicken pho",
+      "nativeName": "Phở gà",
+      "description": "Aromatic Vietnamese chicken noodle soup simmered with charred onion, ginger, and toasted warm spices.",
+      "cuisine": "vietnamese",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "servings": 6,
+      "cookingTimeMinutes": 75,
+      "sourceAuthor": "Huy Vu",
+      "sourceUrl": "https://www.hungryhuy.com/chicken-pho-recipe/",
+      "ingredients": [
+        {
+          "code": "onion-fresh",
+          "quantity": 300,
+          "unit": "G",
+          "note": "2 medium onions, halved"
+        },
+        {
+          "code": "ginger-fresh",
+          "quantity": 20,
+          "unit": "G",
+          "note": "sliced lengthwise"
+        },
+        {
+          "code": "star-anise",
+          "quantity": 2,
+          "unit": "G",
+          "note": "2 whole pods"
+        },
+        {
+          "code": "coriander-seeds",
+          "quantity": 10,
+          "unit": "G",
+          "note": "about 2 tbsp"
+        },
+        {
+          "code": "cardamom",
+          "quantity": 1,
+          "unit": "G",
+          "note": "2 pods"
+        },
+        {
+          "code": "fennel-seeds",
+          "quantity": 6,
+          "unit": "G",
+          "note": "about 1 tbsp"
+        },
+        {
+          "code": "cinnamon-stick",
+          "quantity": 8,
+          "unit": "G",
+          "note": "2 sticks"
+        },
+        {
+          "code": "whole-cloves",
+          "quantity": 2,
+          "unit": "G",
+          "note": "about 1 tsp"
+        },
+        {
+          "code": "chicken-whole-raw",
+          "quantity": 1800,
+          "unit": "G",
+          "note": "1 whole chicken"
+        },
+        {
+          "code": "salt",
+          "quantity": 45,
+          "unit": "G",
+          "note": "about 2 1/2 tbsp, for broth"
+        },
+        {
+          "code": "granulated-sugar",
+          "quantity": 25,
+          "unit": "G",
+          "note": "about 2 tbsp"
+        },
+        {
+          "code": "msg",
+          "quantity": 8,
+          "unit": "G",
+          "note": "about 2 tsp"
+        },
+        {
+          "code": "rice-noodles-pho-dry",
+          "quantity": 454,
+          "unit": "G",
+          "note": "16 oz dried pho noodles"
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "instruction": "Roast halved onions and split ginger at 400°F for 15–30 minutes until deeply browned. Warm foil-wrapped spices at 350°F about 5 minutes, or toast in a pan."
+        },
+        {
+          "number": 2,
+          "instruction": "Bring aromatics, spices and all soup ingredients to a boil; reduce to a gentle boil until chicken reaches 165°F at its thickest part. Remove chicken; the source cools it under running water for 1 minute. Shred when cool."
+        },
+        {
+          "number": 3,
+          "instruction": "Cook noodles following their packet just before serving. Divide among bowls, add broth and chicken; offer all optional accompaniments alongside."
+        }
+      ]
+    }
+  ]
+}

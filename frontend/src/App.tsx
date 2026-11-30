@@ -1,9 +1,8 @@
-import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router'
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router'
 import { MealPlanProvider } from './MealPlanProvider'
 import PreferencesPage from './components/PreferencesPage'
 import RecipeDetailsPage from './components/RecipeDetailsPage'
 import GroceriesPage from './components/GroceriesPage'
-import SampleRecipeDetailsPage from './components/SampleRecipeDetailsPage'
 import { useMealPlan } from './useMealPlan'
 import { Icon, KitchenPhoto } from './components/Design'
 
@@ -27,7 +26,7 @@ function AppLayout() {
       <Link to="/" className="brand" aria-label="Meal Planner home"><span className="brand-mark"><Icon name="leaf" /></span><span>meal<span className="brand-light">planner</span><small>Make mealtimes yours.</small></span></Link>
       <p className="nav-label">YOUR KITCHEN</p>
       <nav aria-label="Main navigation" className="main-nav">
-        <Link to="/" aria-current={isHome || location.pathname.startsWith('/recipes/') || location.pathname.startsWith('/sample-recipes/') ? 'page' : undefined}><Icon name="ideas" /> Meal ideas <span className="nav-arrow" aria-hidden="true">↗</span></Link>
+        <Link to="/" aria-current={isHome || location.pathname.startsWith('/recipes/') ? 'page' : undefined}><Icon name="ideas" /> Meal ideas <span className="nav-arrow" aria-hidden="true">↗</span></Link>
         <Link to="/groceries" aria-current={location.pathname === '/groceries' ? 'page' : undefined}><Icon name="bag" /> Groceries</Link>
       </nav>
       <div className="sidebar-footer"><button type="button" onClick={clearData}>Clear my data</button></div>
@@ -47,8 +46,6 @@ function AppLayout() {
         <Routes>
           <Route path="/" element={null} />
           <Route path="/recipes/:recipeCode" element={<RecipeDetailsPage />} />
-          <Route path="/sample-recipes" element={<Navigate to="/" replace />} />
-          <Route path="/sample-recipes/:recipeCode" element={<SampleRecipeDetailsPage />} />
           <Route path="/groceries" element={<GroceriesPage />} />
           <Route path="*" element={<section className="panel empty-state"><Icon name="ideas" /><h1>Page not found</h1><p>This page isn’t here. Head to meal ideas to choose what to cook.</p><Link className="button-primary" to="/">Return to meal ideas</Link></section>} />
         </Routes>

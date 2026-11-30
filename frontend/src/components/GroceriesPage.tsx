@@ -1,4 +1,3 @@
-import { isSampleShoppingRecipe } from '../shoppingRecipe'
 import { Link } from 'react-router'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -94,10 +93,11 @@ export default function GroceriesPage() {
     }
   }
   const updateStatus = (key: string, status: GroceryStatus) => setGroceries((items) => items.map((item) => item.key === key ? { ...item, status: item.status === status ? 'needed' : status } : item))
+  const displayServings = selectedRecipe ? (servings ?? selectedRecipe.servings) : null
   return <section className="grocery-page">
-    <Link to={selectedRecipe ? `${isSampleShoppingRecipe(selectedRecipe) ? '/sample-recipes' : '/recipes'}/${selectedRecipe.code}` : '/'} className="back-link">← {selectedRecipe ? 'Back to recipe' : 'Back to meal ideas'}</Link>
+    <Link to={selectedRecipe ? `/recipes/${selectedRecipe.code}` : '/'} className="back-link">← {selectedRecipe ? 'Back to recipe' : 'Back to meal ideas'}</Link>
     <div className="grocery-heading"><div><p className="eyebrow">BUY WHAT YOU NEED</p><h1 className="page-title">Shopping list</h1>
-    {selectedRecipe ? <p className="mt-2 text-muted">{selectedRecipe.name} · {isSampleShoppingRecipe(selectedRecipe) && selectedRecipe.servings === null ? `Original batch: ${selectedRecipe.originalYield}` : `${servings ?? selectedRecipe.servings} ${(servings ?? selectedRecipe.servings) === 1 ? 'serving' : 'servings'}`}</p> : <p className="mt-3 text-muted">Ingredients from your chosen recipe will appear here.</p>}
+    {selectedRecipe ? <p className="mt-2 text-muted">{selectedRecipe.name} · {displayServings} {displayServings === 1 ? 'serving' : 'servings'}</p> : <p className="mt-3 text-muted">Ingredients from your chosen recipe will appear here.</p>}
     </div><span className="grocery-heading-icon"><Icon name="bag" /></span></div>
     {groceries.length === 0 && <div className="panel empty-state"><span className="empty-icon"><Icon name="bag" /></span><h2>Your list starts with a recipe.</h2><p>Pick something you’d like to cook. Open the recipe and choose “Create shopping list”.</p><Link to="/" className="button-primary">Explore meal ideas <Icon name="arrow" /></Link></div>}
     {groceries.length > 0 && <>
@@ -121,7 +121,7 @@ export default function GroceriesPage() {
             <button type="button" onClick={() => selectAllEligible(code)} disabled={eligible.length === 0 || cartBusy} className="rounded-lg border border-primary px-3 py-2 text-sm font-semibold text-primary-hover disabled:cursor-not-allowed disabled:opacity-50">Choose products for me ({eligible.length})</button>
             <button type="button" onClick={() => void sendToStore(code)} disabled={!canTransfer(code) || cartBusy} className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{cartBusy ? 'Adding products…' : `Add ${payload.length} ${payload.length === 1 ? 'product' : 'products'} to ${name} cart`}</button>
           </div>
-          <p className="mt-3 text-sm">Add your selected {name} products now; the rest of your list can be shopped separately. Where we can’t calculate an amount, we use 1 pack by default. Adjust it below if needed.</p>
+          <p className="mt-3 text-sm">Add your selected {name} products now; the rest of your list can be shopped separately. Items sold loose without a fixed pack size default to 1 pack; adjust below if needed.</p>
           {!canTransfer(code) && purchases.some(p => p.grocery.selectedProduct?.retailerCode === code) && !matches.isFetching && <p className="mt-2 text-sm text-amber-900">Check your selected {name} products and quantities. The helper accepts up to 50 products and 1–50 packs per product.</p>}
         </section>
       })}
@@ -138,7 +138,7 @@ export default function GroceriesPage() {
       {matches.isError && <div className="mt-4" role="alert"><p className="text-amber-900">We couldn’t load store products. Your shopping list is unchanged.</p><button type="button" onClick={() => void matches.refetch()} disabled={matches.isFetching} className="mt-2 font-semibold text-primary underline">{matches.isFetching ? 'Retrying…' : 'Retry products'}</button></div>}
       <ul aria-label="Grocery items" className="grocery-items">{groceries.map((item) => <li key={item.key} className={`grocery-item${item.status !== 'needed' ? ' is-handled' : ''}`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className={item.status !== 'needed' ? 'text-muted line-through' : 'text-ink'}>{item.quantity === null ? `${item.name} — ${item.sourceText ?? 'Check recipe amount'}` : `${formatQuantity(item.quantity)} ${item.unit} ${item.name}`}{item.form && item.form !== 'As sold' ? `, ${item.form}` : ''}</span>
+          <span className={item.status !== 'needed' ? 'text-muted line-through' : 'text-ink'}>{formatQuantity(item.quantity)} {item.unit} {item.name}{item.form && item.form !== 'As sold' ? `, ${item.form}` : ''}</span>
           <button type="button" aria-pressed={item.status === 'have-it'} onClick={() => updateStatus(item.key, 'have-it')} className="have-it-button">{item.status === 'have-it' ? 'Have it ✓' : 'Have it'}</button>
         </div>
         {item.status === 'needed' && matches.data && <div className="mt-3 space-y-3">
@@ -154,13 +154,13 @@ export default function GroceriesPage() {
                 <p className="font-semibold text-ink">{product.retailerName}: {product.name}</p>
                 <p className="mt-1 text-sm text-muted">{product.packLabel}{product.packsNeeded !== null ? ` · ${product.packsNeeded} pack${product.packsNeeded === 1 ? '' : 's'} needed` : selected && effectivePacks === null ? ' · Check pack count' : ` · ${selected ? effectivePacks : 1} ${selected && effectivePacks !== 1 ? 'packs' : 'pack'}${!selected || item.selectedProduct?.confirmedPacks === undefined ? ' by default' : ''}`}</p>
                 <p className="mt-1 text-xs text-muted">Product link checked {product.verifiedOn}</p>
-                {product.manualCheckRequired && <p className="mt-2 text-sm text-amber-900">We can’t calculate the exact amount from this recipe measure. We start with 1 pack; adjust it if needed.</p>}
+                {product.manualCheckRequired && <p className="mt-2 text-sm text-amber-900">This item is sold loose without a fixed pack weight. We start with 1 pack; adjust it if needed.</p>}
                 {selected && (product.manualCheckRequired || product.packsNeeded === null) && <label className="mt-3 block font-medium">How many packs?
                   <input aria-label={`How many packs of ${product.name}?`} type="number" min="1" max="50" step="1" aria-invalid={invalidDraft || undefined} value={draft ?? String(item.selectedProduct?.confirmedPacks ?? 1)}
                     onChange={e => { const value = e.target.value; const n = Number(value); setPackDrafts(drafts => ({ ...drafts, [draftKey]: value })); setSelectedProduct(item.key, { retailerCode: product.retailerCode, productUrl: product.productUrl, ...(value.trim() !== '' && validPacks(n) ? { confirmedPacks: n } : {}) }); setCartStatus(null) }}
                     onBlur={() => { if (draft?.trim() === '') setPackDrafts(drafts => ({ ...drafts, [draftKey]: '1' })) }}
                     className="ml-3 w-24 rounded-lg border border-line-strong px-3 py-2" />
-                  <span className="mt-1 block text-sm font-normal text-muted">Recipe amount: {item.sourceText ?? `${item.quantity} ${item.unit}`}. Product pack: {product.packLabel}. Defaults to 1 pack if you leave it blank. You can choose 1–50 packs.</span>
+                  <span className="mt-1 block text-sm font-normal text-muted">Recipe amount: {formatQuantity(item.quantity)} {item.unit}. Product pack: {product.packLabel}. Defaults to 1 pack if you leave it blank. You can choose 1–50 packs.</span>
                   {invalidDraft && <span className="mt-1 block text-sm font-normal text-amber-900">Enter a whole number from 1 to 50, or leave blank to use 1 pack.</span>}
                 </label>}
                 <div className="mt-3 flex flex-wrap items-center gap-4">

@@ -43,13 +43,16 @@ class ProductMatchesEndpointTest extends PostgresIntegrationTest {
     }
 
     @Test
-    void rejectsInvalidQuantitiesWithProductMatchErrorCode() {
+    void rejectsInvalidQuantitiesAndNonBaseUnitsWithProductMatchErrorCode() {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
-        HttpEntity<String> request = new HttpEntity<>(
-                "{\"items\":[{\"key\":\"rice\",\"ingredientCode\":\"white-rice-dry\",\"quantity\":0,\"unit\":\"g\"}],\"retailerCode\":null}", headers);
-        ResponseEntity<String> response = restTemplate.postForEntity("/api/v1/product-matches", request, String.class);
-        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
-        assertThat(response.getBody()).contains("INVALID_PRODUCT_MATCH_REQUEST").doesNotContain("quantity\":0");
+        for (String payload : java.util.List.of(
+                "{\"items\":[{\"key\":\"rice\",\"ingredientCode\":\"white-rice-dry\",\"quantity\":0,\"unit\":\"G\"}],\"retailerCode\":null}",
+                "{\"items\":[{\"key\":\"rice\",\"ingredientCode\":\"white-rice-dry\",\"quantity\":1,\"unit\":\"KG\"}],\"retailerCode\":null}")) {
+            HttpEntity<String> request = new HttpEntity<>(payload, headers);
+            ResponseEntity<String> response = restTemplate.postForEntity("/api/v1/product-matches", request, String.class);
+            assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
+            assertThat(response.getBody()).contains("INVALID_PRODUCT_MATCH_REQUEST").doesNotContain("quantity\":0");
+        }
     }
 }

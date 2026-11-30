@@ -2,7 +2,9 @@ package ie.mealplanner.suggestions;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import ie.mealplanner.PostgresIntegrationTest;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -15,7 +17,7 @@ class MealSuggestionsEndpointTest extends PostgresIntegrationTest {
     @Autowired TestRestTemplate http;
 
     @Test void explicitLiveRequestFailsWhenDisabled() {
-        var response = http.postForEntity("/api/v1/meal-suggestions", java.util.Map.of(
+        var response = http.postForEntity("/api/v1/meal-suggestions", Map.of(
                 "cuisine", "any", "mealType", "dinner", "servings", 2, "maxCookingTimeMinutes", 30,
                 "diet", "none", "excludedIngredientCodes", List.of(), "generationMode", "live"), JsonNode.class);
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.SERVICE_UNAVAILABLE);
@@ -23,45 +25,49 @@ class MealSuggestionsEndpointTest extends PostgresIntegrationTest {
     }
 
     private JsonNode request(String cuisine, String meal, int servings, int time, String diet, List<String> excluded) {
-        var body = new java.util.LinkedHashMap<String,Object>();
-        body.put("cuisine", cuisine); body.put("mealType", meal); body.put("servings", servings);
-        body.put("maxCookingTimeMinutes", time); body.put("diet", diet); body.put("excludedIngredientCodes", excluded);
+        var body = new LinkedHashMap<String, Object>();
+        body.put("cuisine", cuisine);
+        body.put("mealType", meal);
+        body.put("servings", servings);
+        body.put("maxCookingTimeMinutes", time);
+        body.put("diet", diet);
+        body.put("excludedIngredientCodes", excluded);
         return http.postForObject("/api/v1/meal-suggestions", body, JsonNode.class);
     }
 
-    @Test void samplesUseTheMainPreferencesWithoutInventingScaledMeals() {
+    @Test void samplesReturnUnifiedRecipesWithCanonicalBaseUnits() {
         JsonNode body = request("vietnamese", "dinner", 4, 120, "none", List.of());
         assertThat(body.get("generationMode").asText()).isEqualTo("sample");
-        assertThat(body.get("recipes")).isEmpty();
-        assertThat(body.get("sampleRecipes")).isNotEmpty();
-        JsonNode pho = null;
-        for (JsonNode candidate : body.get("sampleRecipes")) {
-            assertThat(candidate.get("cuisine").asText()).isEqualTo("Vietnamese");
-            assertThat(candidate.get("mealTypes").toString()).contains("dinner");
-            assertThat(candidate.get("totalTimeMinutes").asInt()).isLessThanOrEqualTo(120);
-            if (candidate.get("code").asText().equals("vn-chicken-pho")) pho = candidate;
-        }
-        assertThat(pho).isNotNull();
-        assertThat(pho.get("originalYield").asText()).isEqualTo("6 Bowls");
-        assertThat(pho.has("servings")).isFalse();
-        assertThat(pho.has("dietLabels")).isFalse();
-        var named = http.postForObject("/api/v1/meal-suggestions", java.util.Map.of(
+        assertThat(body.has("sampleRecipes")).isFalse();
+        assertThat(body.get("recipes")).isNotEmpty();
+
+        JsonNode pho = body.get("recipes").get(0);
+        assertThat(pho.get("code").asText()).isEqualTo("vn-chicken-pho");
+        assertThat(pho.get("cuisine").asText()).isEqualTo("vietnamese");
+        assertThat(pho.get("mealType").asText()).isEqualTo("dinner");
+        assertThat(pho.get("servings").asInt()).isEqualTo(6);
+        assertThat(pho.get("cookingTimeMinutes").asInt()).isLessThanOrEqualTo(120);
+        assertThat(pho.get("ingredients")).isNotEmpty();
+        pho.get("ingredients").forEach(ing -> assertThat(ing.get("unit").asText()).isIn("G", "ML", "EACH"));
+
+        var named = http.postForObject("/api/v1/meal-suggestions", Map.of(
                 "cuisine", "vietnamese", "mealType", "dinner", "servings", 2, "maxCookingTimeMinutes", 120,
                 "diet", "none", "excludedIngredientCodes", List.of(), "generationMode", "sample", "dishName", "pho ga"), JsonNode.class);
-        assertThat(named.get("sampleRecipes").findValuesAsText("code")).containsExactly("vn-chicken-pho");
+        assertThat(named.get("recipes")).hasSize(1);
+        assertThat(named.get("recipes").get(0).get("code").asText()).isEqualTo("vn-chicken-pho");
     }
 
-    @Test void rejectsUnknownExclusionsAndDoesNotPretendToVerifyDietaryCompatibility() {
-        var invalid=request("any","dinner",2,30,"none",List.of("not-a-catalog-code"));
+    @Test void rejectsUnknownExclusionsAndFiltersDietAndExcludedIngredients() {
+        var invalid = request("any", "dinner", 2, 30, "none", List.of("not-a-catalog-code"));
         assertThat(invalid.get("code").asText()).isEqualTo("INVALID_PREFERENCES");
-        JsonNode empty=request("irish","breakfast",2,15,"vegan",List.of());
-        assertThat(empty.get("sampleRecipes")).isEmpty();
+        JsonNode empty = request("irish", "breakfast", 2, 15, "vegan", List.of());
+        assertThat(empty.get("recipes")).isEmpty();
         assertThat(empty.get("message").asText()).contains("No sample recipes match");
-        assertThat(request("vietnamese", "dinner", 2, 120, "none", List.of("chicken-whole-raw")).get("sampleRecipes")).isEmpty();
+        assertThat(request("vietnamese", "dinner", 2, 120, "none", List.of("chicken-whole-raw")).get("recipes")).isEmpty();
     }
 
     @Test void rejectsOverlongDishNames() {
-        var response = http.postForEntity("/api/v1/meal-suggestions", java.util.Map.of(
+        var response = http.postForEntity("/api/v1/meal-suggestions", Map.of(
                 "cuisine", "japanese", "mealType", "dinner", "servings", 2, "maxCookingTimeMinutes", 30,
                 "diet", "none", "excludedIngredientCodes", List.of(), "dishName", "a".repeat(121)), JsonNode.class);
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);

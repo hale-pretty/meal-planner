@@ -1,8 +1,7 @@
-import type { SelectedRecipe } from './shoppingRecipe'
 import { useRef, useState } from 'react'
 import type { Dispatch, ReactNode, SetStateAction } from 'react'
 import { MealPlanContext } from './MealPlanContext'
-import type { MealSuggestionsResponse, MealPreferences } from './api/mealSuggestions'
+import type { MealPreferences, MealRecipe, MealSuggestionsResponse } from './api/mealSuggestions'
 import type { GroceryItem, SelectedProduct } from './groceries'
 import { clearStoredVisitorPlan, emptyVisitorPlan, readVisitorPlan, writeVisitorPlan } from './visitorPlanStorage'
 import type { VisitorPlan } from './visitorPlanStorage'
@@ -27,7 +26,7 @@ export function MealPlanProvider({ children }: { children: ReactNode }) {
     if (!writeVisitorPlan(next)) setStorageNotice('unavailable')
     else setStorageNotice((current) => current === 'unavailable' ? null : current)
   }
-  const setSelectedRecipe: Dispatch<SetStateAction<SelectedRecipe | null>> = (value) => updatePlan('selectedRecipe', value)
+  const setSelectedRecipe: Dispatch<SetStateAction<MealRecipe | null>> = (value) => updatePlan('selectedRecipe', value)
   const setServings: Dispatch<SetStateAction<number | null>> = (value) => updatePlan('servings', value)
   const setGroceries: Dispatch<SetStateAction<GroceryItem[]>> = (value) => updatePlan('groceries', value)
   const setSelectedProduct = (key: string, product: SelectedProduct | null) => setGroceries((items) => items.map((item) => {

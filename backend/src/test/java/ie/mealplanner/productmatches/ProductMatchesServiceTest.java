@@ -34,7 +34,7 @@ class ProductMatchesServiceTest {
     }
 
     @Test
-    void convertsMassAndVolumeAndRoundsPackCountsUp() {
+    void calculatesPackCountsUpwardForMatchingBaseUnitAndFlagsIncompatibleUnits() {
         Retailer tesco = new Retailer("tesco", "Tesco", "https://tesco.ie");
         Ingredient riceIngredient = new Ingredient("rice", "Rice", "dry");
         Product rice = new Product(riceIngredient, tesco, "Rice", "https://tesco.ie/rice", "1 kg", new BigDecimal("1000"), PackUnit.G, LocalDate.of(2026, 10, 22), LocalDate.of(2026, 10, 22));
@@ -42,7 +42,7 @@ class ProductMatchesServiceTest {
         when(products.findMatches("rice", "tesco")).thenReturn(List.of(rice, milk));
 
         var result = service.matches(new ProductMatchesRequest(List.of(
-                new ProductMatchesRequest.Item("rice-key", "rice", new BigDecimal("1.01"), "kg")), "tesco"));
+                new ProductMatchesRequest.Item("rice-key", "rice", new BigDecimal("1010"), "G")), "tesco"));
 
         assertThat(result.items()).singleElement().satisfies(item -> {
             assertThat(item.products()).extracting(ProductMatchesResponse.ProductMatch::packsNeeded)
@@ -53,7 +53,7 @@ class ProductMatchesServiceTest {
     }
 
     @Test
-    void unknownPackAndCountDimensionRemainVisibleForManualChecking() {
+    void loosePackAndMismatchedUnitRemainVisibleForManualChecking() {
         Retailer tesco = new Retailer("tesco", "Tesco", "https://tesco.ie");
         Ingredient riceIngredient = new Ingredient("rice", "Rice", "dry");
         Product looseOnion = new Product(riceIngredient, tesco, "Loose onion", "https://tesco.ie/onion", "Loose", null, null, LocalDate.of(2026, 10, 22), LocalDate.of(2026, 10, 22));
@@ -61,7 +61,7 @@ class ProductMatchesServiceTest {
         when(products.findMatches("rice", "tesco")).thenReturn(List.of(looseOnion, eachProduct));
 
         var result = service.matches(new ProductMatchesRequest(List.of(
-                new ProductMatchesRequest.Item("rice-key", "rice", BigDecimal.ONE, "kg")), "tesco"));
+                new ProductMatchesRequest.Item("rice-key", "rice", new BigDecimal("500"), "G")), "tesco"));
 
         assertThat(result.items().getFirst().products()).allSatisfy(product -> {
             assertThat(product.packsNeeded()).isNull();
