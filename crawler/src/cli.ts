@@ -1,15 +1,32 @@
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { crawlGousto, readCachedGoustoEntries } from './gousto.js';
 import { loadAliases, loadCatalogIngredients, normalizeGoustoBatch } from './normalize.js';
+import { loadProductQueryRules } from './product-matcher.js';
 import { promoteCoveredRecipes } from './promote.js';
+import {
+  buildManualCatalogProduct,
+  crawlAsiaMarketProducts,
+  ingredientRetailerKey,
+  matchCopiedCandidates,
+  parseCopiedPayload,
+  retailerUrlKey,
+} from './retailers.js';
+import {
+  CatalogIngredientSchema,
+  type CatalogIngredient,
+  type CatalogProduct,
+} from './schema.js';
 
 const MODULE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO_ROOT = resolve(MODULE_ROOT, '..');
 const CACHE_DIR = resolve(MODULE_ROOT, '.cache');
 const OUTPUT_DIR = resolve(MODULE_ROOT, 'output');
 const ALIASES_PATH = resolve(MODULE_ROOT, 'config/ingredient-aliases.json');
+const PRODUCT_QUERIES_PATH = resolve(MODULE_ROOT, 'config/product-queries.json');
 const CATALOG_INGREDIENTS_PATH = resolve(REPO_ROOT, 'backend/src/main/resources/catalog/ingredients.json');
 const CATALOG_PRODUCTS_PATH = resolve(REPO_ROOT, 'backend/src/main/resources/catalog/products.json');
 const BACKEND_RECIPES_PATH = resolve(REPO_ROOT, 'backend/src/main/resources/recipes/recipes.json');
@@ -43,6 +60,236 @@ async function runNormalize(): Promise<void> {
   );
 }
 
+function loadAllKnownIngredients(): Map<string, CatalogIngredient> {
+  const all = new Map<string, CatalogIngredient>(loadCatalogIngredients(CATALOG_INGREDIENTS_PATH));
+  const unmappedPath = resolve(OUTPUT_DIR, 'unmapped-ingredients.json');
+  if (existsSync(unmappedPath)) {
+    const rawUnmapped = (
+      JSON.parse(readFileSync(unmappedPath, 'utf8')) as { ingredients: Record<string, unknown>[] }
+    ).ingredients;
+    for (const entry of rawUnmapped) {
+      const clean = CatalogIngredientSchema.parse({
+        code: entry.code,
+        name: entry.name,
+        form: entry.form ?? null,
+        unit: entry.unit,
+        vegetarian: entry.vegetarian,
+        vegan: entry.vegan,
+      });
+      if (!all.has(clean.code)) {
+        all.set(clean.code, clean);
+      }
+    }
+  }
+  return all;
+}
+
+function loadStagedProducts(): CatalogProduct[] {
+  const outputProductsPath = resolve(OUTPUT_DIR, 'products.json');
+  return existsSync(outputProductsPath)
+    ? (JSON.parse(readFileSync(outputProductsPath, 'utf8')) as { products: CatalogProduct[] }).products
+    : [];
+}
+
+async function saveStagedProducts(products: CatalogProduct[]): Promise<string> {
+  const sorted = [...products].sort(
+    (a, b) =>
+      a.ingredientCode.localeCompare(b.ingredientCode) ||
+      a.retailerCode.localeCompare(b.retailerCode) ||
+      a.productUrl.localeCompare(b.productUrl),
+  );
+  const outputProductsPath = resolve(OUTPUT_DIR, 'products.json');
+  await mkdir(OUTPUT_DIR, { recursive: true });
+  await writeFile(outputProductsPath, JSON.stringify({ products: sorted }, null, 2) + '\n', 'utf8');
+  return outputProductsPath;
+}
+
+async function runCrawlProducts(args: string[]): Promise<void> {
+  const refresh = args.includes('--refresh');
+  const allIngredients = args.includes('--all-ingredients');
+
+  const allKnown = loadAllKnownIngredients();
+  const backendProducts = (
+    JSON.parse(readFileSync(CATALOG_PRODUCTS_PATH, 'utf8')) as { products: CatalogProduct[] }
+  ).products;
+  const coveredInBackend = new Set(backendProducts.map((p) => p.ingredientCode));
+
+  const ingredients = [...allKnown.values()]
+    .filter((ing) => allIngredients || !coveredInBackend.has(ing.code))
+    .sort((a, b) => a.code.localeCompare(b.code));
+
+  const rules = loadProductQueryRules(PRODUCT_QUERIES_PATH);
+  const existingOutputProducts = loadStagedProducts();
+  const retainedOutputProducts = existingOutputProducts.filter((p) => p.retailerCode !== 'asia-market');
+
+  const usedProductUrls = new Set<string>([
+    ...backendProducts.map((p) => retailerUrlKey(p.retailerCode, p.productUrl)),
+    ...retainedOutputProducts.map((p) => retailerUrlKey(p.retailerCode, p.productUrl)),
+  ]);
+
+  const matches = await crawlAsiaMarketProducts({
+    cacheDir: CACHE_DIR,
+    ingredients,
+    rules,
+    usedProductUrls,
+    refresh,
+  });
+  console.log(`[asia-market] Matched ${matches.length}/${ingredients.length} target ingredients.`);
+
+  const mergedByUrl = new Map<string, CatalogProduct>();
+  for (const p of [...retainedOutputProducts, ...matches]) {
+    const key = retailerUrlKey(p.retailerCode, p.productUrl);
+    if (!mergedByUrl.has(key)) {
+      mergedByUrl.set(key, p);
+    }
+  }
+
+  const outputPath = await saveStagedProducts([...mergedByUrl.values()]);
+  console.log(`Saved ${mergedByUrl.size} staged store products to ${outputPath}.`);
+}
+
+function runListMissing(): void {
+  const allKnown = loadAllKnownIngredients();
+  const backendProducts = (
+    JSON.parse(readFileSync(CATALOG_PRODUCTS_PATH, 'utf8')) as { products: CatalogProduct[] }
+  ).products;
+  const stagedProducts = loadStagedProducts();
+  const covered = new Set<string>([
+    ...backendProducts.map((p) => p.ingredientCode),
+    ...stagedProducts.map((p) => p.ingredientCode),
+  ]);
+
+  const missing = [...allKnown.values()]
+    .filter((ing) => !covered.has(ing.code))
+    .sort((a, b) => a.code.localeCompare(b.code));
+
+  console.log(`Ingredients still missing a retail product (${missing.length}):`);
+  for (const ing of missing) {
+    console.log(`  - ${ing.code.padEnd(32)} [${ing.unit.padEnd(4)}] ${ing.name}${ing.form ? ` (${ing.form})` : ''}`);
+  }
+}
+
+async function runAddProduct(args: string[]): Promise<void> {
+  const [ingredientCode, rawUrl, ...titleParts] = args;
+  const rawTitle = titleParts.join(' ').trim();
+  if (!ingredientCode || !rawUrl || !rawTitle) {
+    throw new Error(`Usage: npm --prefix crawler run add-product -- <ingredientCode> "<productUrl>" "<productTitle>"`);
+  }
+
+  const allKnown = loadAllKnownIngredients();
+  const ingredient = allKnown.get(ingredientCode);
+  if (!ingredient) {
+    throw new Error(`Unknown ingredientCode "${ingredientCode}". Run list-missing to see valid codes.`);
+  }
+
+  const product = buildManualCatalogProduct({ ingredient, rawUrl, rawTitle });
+  const backendProducts = (
+    JSON.parse(readFileSync(CATALOG_PRODUCTS_PATH, 'utf8')) as { products: CatalogProduct[] }
+  ).products;
+  const urlKey = retailerUrlKey(product.retailerCode, product.productUrl);
+
+  if (backendProducts.some((p) => retailerUrlKey(p.retailerCode, p.productUrl) === urlKey)) {
+    throw new Error(`Product URL is already registered in catalog/products.json: ${product.productUrl}`);
+  }
+
+  const staged = loadStagedProducts().filter(
+    (p) => retailerUrlKey(p.retailerCode, p.productUrl) !== urlKey,
+  );
+  staged.push(product);
+  const outputPath = await saveStagedProducts(staged);
+  console.log(
+    `Added [${product.retailerCode}] ${product.ingredientCode} -> "${product.name}" (${product.packLabel}) in ${outputPath}`,
+  );
+}
+
+function readCopiedInputText(filePath?: string): string {
+  if (filePath) {
+    return readFileSync(filePath, 'utf8');
+  }
+  if (!process.stdin.isTTY) {
+    const piped = readFileSync(0, 'utf8').trim();
+    if (piped) return piped;
+  }
+  if (process.platform === 'darwin') {
+    return execFileSync('pbpaste', { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  }
+  throw new Error('Pipe JSON via stdin or pass --file <path>.');
+}
+
+async function runMatchCopied(args: string[]): Promise<void> {
+  const fileArg = argValue(args, '--file');
+  const allIngredients = args.includes('--all-ingredients');
+  const positional = args.filter(
+    (a, idx) => a !== '--file' && a !== '--all-ingredients' && (idx === 0 || args[idx - 1] !== '--file'),
+  );
+  const targetCode = positional[0];
+
+  const rawText = readCopiedInputText(fileArg);
+  const candidates = parseCopiedPayload(rawText);
+  const allKnown = loadAllKnownIngredients();
+  const backendProducts = (
+    JSON.parse(readFileSync(CATALOG_PRODUCTS_PATH, 'utf8')) as { products: CatalogProduct[] }
+  ).products;
+  const staged = loadStagedProducts();
+
+  let targetIngredients: CatalogIngredient[];
+  if (targetCode) {
+    const ing = allKnown.get(targetCode);
+    if (!ing) {
+      throw new Error(`Unknown ingredientCode "${targetCode}". Run list-missing to see valid codes.`);
+    }
+    targetIngredients = [ing];
+  } else {
+    // Allow each store (tesco, dunnes, asia-market) to contribute 1 best match for all target ingredients,
+    // even if another store already staged a match (e.g. honey on asia-market + honey on dunnes/tesco).
+    const coveredInBackend = new Set<string>(backendProducts.map((p) => p.ingredientCode));
+    targetIngredients = [...allKnown.values()]
+      .filter((ing) => allIngredients || !coveredInBackend.has(ing.code))
+      .sort((a, b) => a.code.localeCompare(b.code));
+  }
+
+  const usedProductUrls = new Set<string>([
+    ...backendProducts.map((p) => retailerUrlKey(p.retailerCode, p.productUrl)),
+    ...staged.map((p) => retailerUrlKey(p.retailerCode, p.productUrl)),
+  ]);
+  const coveredIngredientRetailers = new Set<string>([
+    ...backendProducts.map((p) => ingredientRetailerKey(p.ingredientCode, p.retailerCode)),
+    ...staged.map((p) => ingredientRetailerKey(p.ingredientCode, p.retailerCode)),
+  ]);
+
+  const rules = loadProductQueryRules(PRODUCT_QUERIES_PATH);
+  const { matched } = matchCopiedCandidates({
+    candidates,
+    ingredients: targetIngredients,
+    rules,
+    usedProductUrls,
+    coveredIngredientRetailers,
+  });
+
+  const merged = [...staged, ...matched];
+  const coveredAnyStore = new Set<string>([
+    ...backendProducts.map((p) => p.ingredientCode),
+    ...merged.map((p) => p.ingredientCode),
+  ]);
+  const stillUncoveredCount = [...allKnown.values()].filter((i) => !coveredAnyStore.has(i.code)).length;
+
+  if (matched.length === 0) {
+    console.log(
+      `Scanned ${candidates.length} copied item(s): 0 new store matches found (${stillUncoveredCount} ingredient(s) still have 0 products).`,
+    );
+    return;
+  }
+
+  const outputPath = await saveStagedProducts(merged);
+  for (const p of matched) {
+    console.log(`  + [${p.retailerCode}] ${p.ingredientCode} -> "${p.name}" (${p.packLabel})`);
+  }
+  console.log(
+    `Matched ${matched.length} new store product(s) from ${candidates.length} copied item(s) into ${outputPath} ` +
+      `(${stillUncoveredCount} ingredient(s) still have 0 products).`,
+  );
+}
+
 async function main(): Promise<void> {
   const [command, ...rest] = process.argv.slice(2);
   if (command === 'crawl') {
@@ -58,18 +305,32 @@ async function main(): Promise<void> {
     await runNormalize();
   } else if (command === 'normalize') {
     await runNormalize();
+  } else if (command === 'crawl-products') {
+    await runCrawlProducts(rest);
+  } else if (command === 'list-missing') {
+    runListMissing();
+  } else if (command === 'add-product') {
+    await runAddProduct(rest);
+  } else if (command === 'match-copied') {
+    await runMatchCopied(rest);
   } else if (command === 'promote') {
     const report = promoteCoveredRecipes({
       crawledRecipesPath: resolve(OUTPUT_DIR, 'recipes.json'),
+      crawledProductsPath: resolve(OUTPUT_DIR, 'products.json'),
+      unmappedIngredientsPath: resolve(OUTPUT_DIR, 'unmapped-ingredients.json'),
+      backendIngredientsPath: CATALOG_INGREDIENTS_PATH,
       backendRecipesPath: BACKEND_RECIPES_PATH,
       backendProductsPath: CATALOG_PRODUCTS_PATH,
     });
     console.log(
-      `Promoted ${report.promotedRecipes.length} fully product-covered recipes; ` +
-        `${report.skippedUncoveredRecipes.length} remain staged awaiting store product links.`,
+      `Promoted ${report.promotedIngredients.length} new ingredients, ${report.promotedProducts} store products, ` +
+        `and ${report.promotedRecipes.length} fully product-covered recipes; ` +
+        `${report.skippedUncoveredRecipes.length} recipes remain staged awaiting store product links.`,
     );
   } else {
-    throw new Error(`Usage: tsx src/cli.ts <crawl|normalize|promote> [--limit N] [--category slug] [--refresh]`);
+    throw new Error(
+      `Usage: tsx src/cli.ts <crawl|normalize|crawl-products|list-missing|add-product|match-copied|promote>`,
+    );
   }
 }
 

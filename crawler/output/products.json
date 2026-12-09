@@ -1,0 +1,1144 @@
+{
+  "products": [
+    {
+      "ingredientCode": "almonds-ground",
+      "retailerCode": "dunnes",
+      "name": "Super Nature Almond Clusters 34g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/super-nature-almond-clusters-34g-id-100274069",
+      "packQuantity": 34,
+      "packUnit": "G",
+      "packLabel": "34 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "apple",
+      "retailerCode": "asia-market",
+      "name": "Fresh Fuji Apple 1pc",
+      "productUrl": "https://www.asiamarket.ie/products/fresh-fuji-apple-1pc",
+      "packQuantity": 1,
+      "packUnit": "EACH",
+      "packLabel": "1 each",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "aubergine",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Loose Aubergine",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-loose-aubergine-id-100676119",
+      "packQuantity": null,
+      "packUnit": null,
+      "packLabel": "Loose, sold by weight",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "aubergine",
+      "retailerCode": "tesco",
+      "name": "Tesco Aubergine Each",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/266344796",
+      "packQuantity": 1,
+      "packUnit": "EACH",
+      "packLabel": "1 each",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "baby-leaf-salad",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Tender Baby Spinach Leaves 150g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-tender-baby-spinach-leaves-150g-id-100834535",
+      "packQuantity": 150,
+      "packUnit": "G",
+      "packLabel": "150 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "balsamic-vinegar",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Simply Better Balsamic Vinegar of Modena 250ml",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-simply-better-balsamic-vinegar-of-modena-250ml-id-100220968",
+      "packQuantity": 250,
+      "packUnit": "ML",
+      "packLabel": "250 ml",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "basa-fillets",
+      "retailerCode": "tesco",
+      "name": "Tesco 2 Skinless & Boneless Basa Fillets 250g",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/321762839",
+      "packQuantity": null,
+      "packUnit": null,
+      "packLabel": "250 g pack (check piece count)",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "basil-dried",
+      "retailerCode": "asia-market",
+      "name": "GREENFIELDS Basil 50g 羅勒香料",
+      "productUrl": "https://www.asiamarket.ie/products/greenfields-basil-50g",
+      "packQuantity": 50,
+      "packUnit": "G",
+      "packLabel": "50 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "beef-mince-raw",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Lean Irish Beef Mince Typically 5% Fat 500g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-lean-irish-beef-mince-typically-5-fat-500g-id-100222356",
+      "packQuantity": 500,
+      "packUnit": "G",
+      "packLabel": "500 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "beef-mince-raw",
+      "retailerCode": "tesco",
+      "name": "Tesco Irish Lean Beef Steak Mince 5% Fat 750g",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/322749601",
+      "packQuantity": 750,
+      "packUnit": "G",
+      "packLabel": "750 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "beef-stock-cube",
+      "retailerCode": "dunnes",
+      "name": "Kallo 6 Organic Beef Stock Cubes 66g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/kallo-6-organic-beef-stock-cubes-66g-id-100312775",
+      "packQuantity": 66,
+      "packUnit": "G",
+      "packLabel": "66 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "black-olives",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Italian Olives with Black Pepper & Rosemary 120g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-italian-olives-with-black-pepper-rosemary-120g-id-100302216",
+      "packQuantity": 120,
+      "packUnit": "G",
+      "packLabel": "120 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "black-rice",
+      "retailerCode": "asia-market",
+      "name": "Little Angel Black Glutinous Rice 1kg 小天使黑糯米",
+      "productUrl": "https://www.asiamarket.ie/products/little-angel-black-glutinous-rice-1kg",
+      "packQuantity": 1000,
+      "packUnit": "G",
+      "packLabel": "1 kg",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "black-sesame-seeds",
+      "retailerCode": "asia-market",
+      "name": "COCKBRAND Black Sesame Seed 227g 黑芝麻",
+      "productUrl": "https://www.asiamarket.ie/products/cock-brand-black-sesame-seed-227g",
+      "packQuantity": 227,
+      "packUnit": "G",
+      "packLabel": "227 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "brioche-buns",
+      "retailerCode": "dunnes",
+      "name": "Bundys Brioche Buns 320g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/bundys-brioche-buns-320g-id-100855034",
+      "packQuantity": null,
+      "packUnit": null,
+      "packLabel": "320 g pack (check piece count)",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "broccoli",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Fresh Broccoli",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-fresh-broccoli-id-100807377",
+      "packQuantity": 1,
+      "packUnit": "EACH",
+      "packLabel": "1 each",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "brown-basmati-rice",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Simply Better Organic Brown Basmati Rice 500g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-simply-better-organic-brown-basmati-rice-500g-id-100264128",
+      "packQuantity": 500,
+      "packUnit": "G",
+      "packLabel": "500 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "bulgur-wheat",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Wholefoods Bulgur Wheat 500g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-wholefoods-bulgur-wheat-500g-id-100873666",
+      "packQuantity": 500,
+      "packUnit": "G",
+      "packLabel": "500 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "cashew-nuts",
+      "retailerCode": "dunnes",
+      "name": "Sun Exotics Fruit & Nut Co. Raw Cashew Nuts 80g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/sun-exotics-fruit-nut-co-raw-cashew-nuts-80g-id-100334642",
+      "packQuantity": 80,
+      "packUnit": "G",
+      "packLabel": "80 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "cauliflower",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Cauliflower",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-cauliflower-id-100843274",
+      "packQuantity": 1,
+      "packUnit": "EACH",
+      "packLabel": "1 each",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "cheddar-cheese",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Cracked Black Pepper Cheddar 180g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-cracked-black-pepper-cheddar-180g-id-100871854",
+      "packQuantity": 180,
+      "packUnit": "G",
+      "packLabel": "180 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "cheddar-cheese",
+      "retailerCode": "tesco",
+      "name": "Tesco Mature Irish Red Cheddar 400G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/300742705",
+      "packQuantity": 400,
+      "packUnit": "G",
+      "packLabel": "400 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "cherry-tomatoes",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Organic Cherry Tomatoes 250g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-organic-cherry-tomatoes-250g-id-100827116",
+      "packQuantity": 250,
+      "packUnit": "G",
+      "packLabel": "250 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "cherry-tomatoes",
+      "retailerCode": "tesco",
+      "name": "Tesco Cherry Tomatoes On The Vine 300G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/305963758",
+      "packQuantity": 300,
+      "packUnit": "G",
+      "packLabel": "300 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "chestnut-mushrooms",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Irish Chestnut Mushrooms 250g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-irish-chestnut-mushrooms-250g-id-100831981",
+      "packQuantity": 250,
+      "packUnit": "G",
+      "packLabel": "250 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "chickpea-canned",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Simply Better Organic Chickpeas in Water 390g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-simply-better-organic-chickpeas-in-water-390g-id-100263253",
+      "packQuantity": 390,
+      "packUnit": "G",
+      "packLabel": "390 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "chickpea-canned",
+      "retailerCode": "tesco",
+      "name": "Tesco Chickpeas In Water 400G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/262490576",
+      "packQuantity": 400,
+      "packUnit": "G",
+      "packLabel": "400 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "chilli-flakes-dried",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Chilli Flakes 23g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-chilli-flakes-23g-id-100326731",
+      "packQuantity": 23,
+      "packUnit": "G",
+      "packLabel": "23 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "chopped-dates",
+      "retailerCode": "asia-market",
+      "name": "GOLDEN LILY Dried Kai Sum Dates (Seedless) 200g 去核雞心棗",
+      "productUrl": "https://www.asiamarket.ie/products/golden-lily-dried-kai-sum-dates-seedless-200g",
+      "packQuantity": 200,
+      "packUnit": "G",
+      "packLabel": "200 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "chorizo",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Spanish Chorizo 60g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-spanish-chorizo-60g-id-100812061",
+      "packQuantity": 60,
+      "packUnit": "G",
+      "packLabel": "60 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "ciabatta",
+      "retailerCode": "dunnes",
+      "name": "Panelto Cheese Ciabatta Roll 4 Pack",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/panelto-cheese-ciabatta-roll-4-pack-id-100226498",
+      "packQuantity": 4,
+      "packUnit": "EACH",
+      "packLabel": "4 pack",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "cider-vinegar",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Simply Better Organic Irish Apple Cider Vinegar 500ml",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-simply-better-organic-irish-apple-cider-vinegar-500ml-id-100199796",
+      "packQuantity": 500,
+      "packUnit": "ML",
+      "packLabel": "500 ml",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "courgette",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Loose Courgette",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-loose-courgette-id-100262329",
+      "packQuantity": null,
+      "packUnit": null,
+      "packLabel": "Loose, sold by weight",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "crispy-onions",
+      "retailerCode": "asia-market",
+      "name": "FARMFIELD Crispy Fried Onions 500g 炸干蔥",
+      "productUrl": "https://www.asiamarket.ie/products/farmfield-crispy-fried-onions-500g",
+      "packQuantity": 500,
+      "packUnit": "G",
+      "packLabel": "500 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "curry-powder",
+      "retailerCode": "asia-market",
+      "name": "S&B Oriental Curry Powder 85g 小罐咖喱粉",
+      "productUrl": "https://www.asiamarket.ie/products/s-b-oriental-curry-powder-85g",
+      "packQuantity": 85,
+      "packUnit": "G",
+      "packLabel": "85 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "dijon-mustard",
+      "retailerCode": "dunnes",
+      "name": "Lakeshore Dijon Mustard 200g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/lakeshore-dijon-mustard-200g-id-100173824",
+      "packQuantity": 200,
+      "packUnit": "G",
+      "packLabel": "200 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "feta",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Greek Olives with Feta 120g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-greek-olives-with-feta-120g-id-100302194",
+      "packQuantity": 120,
+      "packUnit": "G",
+      "packLabel": "120 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "fine-green-beans",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Crunchy Fine Green Beans 210g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-crunchy-fine-green-beans-210g-id-100284841",
+      "packQuantity": 210,
+      "packUnit": "G",
+      "packLabel": "210 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "fine-green-beans",
+      "retailerCode": "tesco",
+      "name": "Tesco Very Fine Whole Green Beans 900G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/282489813",
+      "packQuantity": 900,
+      "packUnit": "G",
+      "packLabel": "900 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "flat-white-mushrooms",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Irish Large Flat Mushrooms 250g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-irish-large-flat-mushrooms-250g-id-100304205",
+      "packQuantity": 250,
+      "packUnit": "G",
+      "packLabel": "250 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "gluten-free-soy-sauce",
+      "retailerCode": "asia-market",
+      "name": "KIKKOMAN Tamari Soy Sauce (Gluten Free) 250ml 無麩質純天然醬油",
+      "productUrl": "https://www.asiamarket.ie/products/kikkoman-tamari-soy-sauce-gluten-free-250ml",
+      "packQuantity": 250,
+      "packUnit": "ML",
+      "packLabel": "250 ml",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "green-curry-paste",
+      "retailerCode": "asia-market",
+      "name": "MAESRI Curry Paste - Green 100g 青咖哩醬",
+      "productUrl": "https://www.asiamarket.ie/products/maesri-curry-paste-green-100g",
+      "packQuantity": 100,
+      "packUnit": "G",
+      "packLabel": "100 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "green-pepper",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Green Pepper",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-green-pepper-id-100855003",
+      "packQuantity": 1,
+      "packUnit": "EACH",
+      "packLabel": "1 each",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "halloumi",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Mild & Firm Halloumi 250g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-mild-firm-halloumi-250g-id-100856546",
+      "packQuantity": 250,
+      "packUnit": "G",
+      "packLabel": "250 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "halloumi",
+      "retailerCode": "tesco",
+      "name": "Tesco Halloumi 225G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/295580293",
+      "packQuantity": 225,
+      "packUnit": "G",
+      "packLabel": "225 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "hoisin-sauce",
+      "retailerCode": "asia-market",
+      "name": "LEE KUM KEE Hoisin Sauce Jar 397g 李錦記海鮮醬",
+      "productUrl": "https://www.asiamarket.ie/products/lee-kum-kee-hoi-sin-sauce-jar-397g",
+      "packQuantity": 397,
+      "packUnit": "G",
+      "packLabel": "397 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "honey",
+      "retailerCode": "dunnes",
+      "name": "Stafford's Spelt & Honey 395g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/stafford-s-spelt-honey-395g-id-100774532",
+      "packQuantity": 395,
+      "packUnit": "G",
+      "packLabel": "395 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "leek",
+      "retailerCode": "dunnes",
+      "name": "Baxter & Greene Ham & Leek Quiche",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/baxter-greene-ham-leek-quiche-id-100230222",
+      "packQuantity": 1,
+      "packUnit": "EACH",
+      "packLabel": "1 each",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "lemongrass-and-lime-leaf-paste",
+      "retailerCode": "tesco",
+      "name": "Tesco Lemongrass Paste 95G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/304396716",
+      "packQuantity": 95,
+      "packUnit": "G",
+      "packLabel": "95 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "lettuce-fresh",
+      "retailerCode": "dunnes",
+      "name": "McCormack Family Farms Lambs Lettuce 75g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/mccormack-family-farms-lambs-lettuce-75g-id-100287460",
+      "packQuantity": 75,
+      "packUnit": "G",
+      "packLabel": "75 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "mackerel-fillet-smoked",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Oak Smoked Irish Mackerel Fillets 160g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-oak-smoked-irish-mackerel-fillets-160g-id-100820062",
+      "packQuantity": 160,
+      "packUnit": "G",
+      "packLabel": "160 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "mangetout",
+      "retailerCode": "asia-market",
+      "name": "FRESH Mangetout 250g",
+      "productUrl": "https://www.asiamarket.ie/products/fresh-mangetout-250g",
+      "packQuantity": 250,
+      "packUnit": "G",
+      "packLabel": "250 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "mango-chutney",
+      "retailerCode": "asia-market",
+      "name": "PATAKS Sweet Mango Chutney 340g 芒果甜酸醬 (微辣)",
+      "productUrl": "https://www.asiamarket.ie/products/patak-s-sweet-mango-chutney-340g",
+      "packQuantity": 340,
+      "packUnit": "G",
+      "packLabel": "340 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "mayonnaise",
+      "retailerCode": "asia-market",
+      "name": "BLENDERS Real Mayonnaise 920ml 沙拉醬",
+      "productUrl": "https://www.asiamarket.ie/products/blenders-real-mayonnaise-920ml",
+      "packQuantity": 920,
+      "packUnit": "ML",
+      "packLabel": "920 ml",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "mini-garlic-coriander-naans",
+      "retailerCode": "dunnes",
+      "name": "Fitzgeralds Family Bakery 6 Mini Garlic & Coriander Naan 210g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/fitzgeralds-family-bakery-6-mini-garlic-coriander-naan-210g-id-100161036",
+      "packQuantity": null,
+      "packUnit": null,
+      "packLabel": "210 g pack (check piece count)",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "mozzarella",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Grated Mix Mozzarella & Mature Red Cheddar 200g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-grated-mix-mozzarella-mature-red-cheddar-200g-id-100865393",
+      "packQuantity": 200,
+      "packUnit": "G",
+      "packLabel": "200 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "nectarines",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Nectarines 4pk",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-nectarines-4pk-id-100330694",
+      "packQuantity": 4,
+      "packUnit": "EACH",
+      "packLabel": "4 pack",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "orange",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Orange Pepper",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-orange-pepper-id-100868168",
+      "packQuantity": 1,
+      "packUnit": "EACH",
+      "packLabel": "1 each",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "pak-choi",
+      "retailerCode": "asia-market",
+      "name": "Fresh Green Pak Choi 500g",
+      "productUrl": "https://www.asiamarket.ie/products/fresh-green-pak-choi-500g",
+      "packQuantity": 500,
+      "packUnit": "G",
+      "packLabel": "500 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "paneer",
+      "retailerCode": "dunnes",
+      "name": "Param Paneer 200g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/param-paneer-200g-id-100336456",
+      "packQuantity": 200,
+      "packUnit": "G",
+      "packLabel": "200 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "panko-breadcrumbs",
+      "retailerCode": "asia-market",
+      "name": "ASIAN FOOD SERVICE Japanese Style Panko Breadcrumb 200g 韓國麵包糠",
+      "productUrl": "https://www.asiamarket.ie/products/asian-food-service-japanese-style-panko-200g",
+      "packQuantity": 200,
+      "packUnit": "G",
+      "packLabel": "200 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "paprika-ground",
+      "retailerCode": "asia-market",
+      "name": "HEERA Smoked Paprika 100g 煙燻紅甜椒粉",
+      "productUrl": "https://www.asiamarket.ie/products/heera-smoked-paprika-100g",
+      "packQuantity": 100,
+      "packUnit": "G",
+      "packLabel": "100 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "peanut-butter",
+      "retailerCode": "asia-market",
+      "name": "PANDA Crunchy Peanut Butter 510g 紅 花生酱",
+      "productUrl": "https://www.asiamarket.ie/products/panda-crunchy-peanut-butter-510g",
+      "packQuantity": 510,
+      "packUnit": "G",
+      "packLabel": "510 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "peanuts-roasted",
+      "retailerCode": "dunnes",
+      "name": "Meridian Organic Smooth Peanut Butter 280g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/meridian-organic-smooth-peanut-butter-280g-id-100861120",
+      "packQuantity": 280,
+      "packUnit": "G",
+      "packLabel": "280 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "pistachios",
+      "retailerCode": "dunnes",
+      "name": "Bettr Pistachio Butter Cups 39g (3 x 13g)",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/bettr-pistachio-butter-cups-39g-3-x-13g-id-100329636",
+      "packQuantity": 39,
+      "packUnit": "G",
+      "packLabel": "3 x 13 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "pizza-bases",
+      "retailerCode": "dunnes",
+      "name": "Fitzgeralds Family Bakery 4 Skinny Italian Pizza Bases 360g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/fitzgeralds-family-bakery-4-skinny-italian-pizza-bases-360g-id-100852339",
+      "packQuantity": null,
+      "packUnit": null,
+      "packLabel": "360 g pack (check piece count)",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "plain-naan",
+      "retailerCode": "dunnes",
+      "name": "Fitzgeralds Family Bakery 2 Large Authentic Naan 260g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/fitzgeralds-family-bakery-2-large-authentic-naan-260g-id-100161046",
+      "packQuantity": null,
+      "packUnit": null,
+      "packLabel": "260 g pack (check piece count)",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "plain-tortillas",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Small Bites Spanish Chorizo & Onion Tortilla 250g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-small-bites-spanish-chorizo-onion-tortilla-250g-id-100335897",
+      "packQuantity": null,
+      "packUnit": null,
+      "packLabel": "250 g pack (check piece count)",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "plum",
+      "retailerCode": "dunnes",
+      "name": "Orris Plum & Suede Scented Candle Blue",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/orris-plum-suede-scented-candle-blue-id-5099011191130",
+      "packQuantity": 1,
+      "packUnit": "EACH",
+      "packLabel": "1 each",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "pork-belly",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Fresh Irish Pork Belly Slices 500g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-fresh-irish-pork-belly-slices-500g-id-100302999",
+      "packQuantity": 500,
+      "packUnit": "G",
+      "packLabel": "500 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "pork-mince",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Irish Pork Mince 715g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-irish-pork-mince-715g-id-100275224",
+      "packQuantity": 715,
+      "packUnit": "G",
+      "packLabel": "715 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "pumpkin-seeds",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Wholefoods Pumpkin Seeds 250g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-wholefoods-pumpkin-seeds-250g-id-100226688",
+      "packQuantity": 250,
+      "packUnit": "G",
+      "packLabel": "250 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "pumpkin-seeds",
+      "retailerCode": "tesco",
+      "name": "Tesco Pumpkin Seeds 150G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/266387140",
+      "packQuantity": 150,
+      "packUnit": "G",
+      "packLabel": "150 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "raw-peeled-king-prawns",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Organic Cooked & Peeled King Prawns 100g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-organic-cooked-peeled-king-prawns-100g-id-100301494",
+      "packQuantity": 100,
+      "packUnit": "G",
+      "packLabel": "100 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "red-chilli",
+      "retailerCode": "asia-market",
+      "name": "Fresh Red Chilli Pepper 2pcs",
+      "productUrl": "https://www.asiamarket.ie/products/freshredchilli",
+      "packQuantity": 2,
+      "packUnit": "EACH",
+      "packLabel": "2 pack",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "red-curry-paste",
+      "retailerCode": "asia-market",
+      "name": "MAEPLOY Red Curry Paste 400g 泰紅咖喱醬",
+      "productUrl": "https://www.asiamarket.ie/products/maeploy-red-curry-paste-400g",
+      "packQuantity": 400,
+      "packUnit": "G",
+      "packLabel": "400 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "red-pepper",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Red Peppers",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-red-peppers-id-100879280",
+      "packQuantity": 1,
+      "packUnit": "EACH",
+      "packLabel": "1 each",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "red-wine-vinegar",
+      "retailerCode": "dunnes",
+      "name": "Don Carlos Finest Spanish Red Wine Vinegar 500ml",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/don-carlos-finest-spanish-red-wine-vinegar-500ml-id-100111594",
+      "packQuantity": 500,
+      "packUnit": "ML",
+      "packLabel": "500 ml",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "rice-vinegar",
+      "retailerCode": "asia-market",
+      "name": "AMOY White Rice Vinegar 150ml 淘大白米醋 小瓶",
+      "productUrl": "https://www.asiamarket.ie/products/amoy-white-rice-vinegar-150ml",
+      "packQuantity": 150,
+      "packUnit": "ML",
+      "packLabel": "150 ml",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "rocket",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Peppery Wild Rocket Leaves 100g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-peppery-wild-rocket-leaves-100g-id-100834534",
+      "packQuantity": 100,
+      "packUnit": "G",
+      "packLabel": "100 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "rolled-oats",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Irish Porridge Oats 500g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-irish-porridge-oats-500g-id-100835921",
+      "packQuantity": 500,
+      "packUnit": "G",
+      "packLabel": "500 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "rosemary",
+      "retailerCode": "asia-market",
+      "name": "GREENFIELDS Dried Rosemary 75g 迷迭香",
+      "productUrl": "https://www.asiamarket.ie/products/greenfields-dried-rosemary-75g",
+      "packQuantity": 75,
+      "packUnit": "G",
+      "packLabel": "75 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "sage",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Gluten Free Handmade Sage & Onion Stuffing 200g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-gluten-free-handmade-sage-onion-stuffing-200g-id-100875980",
+      "packQuantity": 200,
+      "packUnit": "G",
+      "packLabel": "200 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "salmon-fillet-raw",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Fishmonger Salmon Fillet 700g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-fishmonger-salmon-fillet-700g-id-100228649",
+      "packQuantity": 700,
+      "packUnit": "G",
+      "packLabel": "700 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "salmon-fillet-raw",
+      "retailerCode": "tesco",
+      "name": "Tesco 4 Salmon Fillets 440G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/314436908",
+      "packQuantity": 440,
+      "packUnit": "G",
+      "packLabel": "440 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "salmon-skinless-fillets",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Dressed Salmon Fillet with Garden Herbs & Orange 600g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-dressed-salmon-fillet-with-garden-herbs-orange-600g-id-100199275",
+      "packQuantity": null,
+      "packUnit": null,
+      "packLabel": "600 g pack (check piece count)",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "seedless-grapes",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Handpicked Seedless Mixed Grapes 500g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-handpicked-seedless-mixed-grapes-500g-id-100831201",
+      "packQuantity": 500,
+      "packUnit": "G",
+      "packLabel": "500 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "sesame-seeds",
+      "retailerCode": "asia-market",
+      "name": "LAIWU White Roasted Sesame Seeds 130g 日式烤白芝麻",
+      "productUrl": "https://www.asiamarket.ie/products/laiyu-white-roasted-sesame-130g",
+      "packQuantity": 130,
+      "packUnit": "G",
+      "packLabel": "130 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "skinless-chicken-thighs",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Free Range Boneless Irish Chicken Thigh Fillets 400g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-free-range-boneless-irish-chicken-thigh-fillets-400g-id-100319671",
+      "packQuantity": 400,
+      "packUnit": "G",
+      "packLabel": "400 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "skinless-chicken-thighs",
+      "retailerCode": "tesco",
+      "name": "Tesco Irish Chicken Thigh Fillets 420G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/285859521",
+      "packQuantity": 420,
+      "packUnit": "G",
+      "packLabel": "420 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "smooth-peanut-butter",
+      "retailerCode": "asia-market",
+      "name": "PANDA Smooth Peanut Butter 510g 藍 花生醬",
+      "productUrl": "https://www.asiamarket.ie/products/panda-smooth-peanut-butter-510g",
+      "packQuantity": 510,
+      "packUnit": "G",
+      "packLabel": "510 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "soft-cheese",
+      "retailerCode": "dunnes",
+      "name": "Philadelphia Original Soft Cream Cheese 165G",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/philadelphia-original-soft-cream-cheese-165g-id-100270059",
+      "packQuantity": 165,
+      "packUnit": "G",
+      "packLabel": "165 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "spinach-fresh",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Organic Spinach Leaves 200g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-organic-spinach-leaves-200g-id-100776799",
+      "packQuantity": 200,
+      "packUnit": "G",
+      "packLabel": "200 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "spinach-fresh",
+      "retailerCode": "tesco",
+      "name": "Tesco Spinach 90G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/292843080",
+      "packQuantity": 90,
+      "packUnit": "G",
+      "packLabel": "90 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "sultanas",
+      "retailerCode": "dunnes",
+      "name": "Shamrock Sultanas 350g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/shamrock-sultanas-350g-id-100809612",
+      "packQuantity": 350,
+      "packUnit": "G",
+      "packLabel": "350 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "sweet-pointed-pepper",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores 2 Fresh Sweet Pointed Ramiro Peppers",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-2-fresh-sweet-pointed-ramiro-peppers-id-100837615",
+      "packQuantity": 1,
+      "packUnit": "EACH",
+      "packLabel": "1 each",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "sweet-potato",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Organic Vegetables Sweet Potatoes 500g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-organic-vegetables-sweet-potatoes-500g-id-100817078",
+      "packQuantity": 500,
+      "packUnit": "G",
+      "packLabel": "500 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "sweetcorn-canned",
+      "retailerCode": "asia-market",
+      "name": "STOKELYS Whole Kernel Sweetcorn In Water 340g 粟米粒",
+      "productUrl": "https://www.asiamarket.ie/products/stokelys-whole-kernel-sweetcorn-in-water-340g",
+      "packQuantity": 340,
+      "packUnit": "G",
+      "packLabel": "340 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "tarragon",
+      "retailerCode": "dunnes",
+      "name": "Schwartz Tarragon 5g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/schwartz-tarragon-5g-id-100111830",
+      "packQuantity": 5,
+      "packUnit": "G",
+      "packLabel": "5 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "tenderstem-broccoli",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Tenderstem Broccoli Tips 140g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-tenderstem-broccoli-tips-140g-id-100284852",
+      "packQuantity": 140,
+      "packUnit": "G",
+      "packLabel": "140 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "thyme",
+      "retailerCode": "dunnes",
+      "name": "Schwartz Thyme 11g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/schwartz-thyme-11g-id-100111831",
+      "packQuantity": 11,
+      "packUnit": "G",
+      "packLabel": "11 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "tofu-plain",
+      "retailerCode": "dunnes",
+      "name": "Cauldron Extra Firm Tofu 200g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/cauldron-extra-firm-tofu-200g-id-100302858",
+      "packQuantity": 200,
+      "packUnit": "G",
+      "packLabel": "200 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "tomato-ketchup",
+      "retailerCode": "asia-market",
+      "name": "HEERA Tomato Ketchup 1L",
+      "productUrl": "https://www.asiamarket.ie/products/heera-tomato-ketchup-1l",
+      "packQuantity": 1000,
+      "packUnit": "ML",
+      "packLabel": "1 litre",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "tortilla-wrap",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores 8 Plain Tortillas Wraps 512g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-8-plain-tortillas-wraps-512g-id-100209041",
+      "packQuantity": null,
+      "packUnit": null,
+      "packLabel": "512 g pack (check piece count)",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "turmeric-ground",
+      "retailerCode": "asia-market",
+      "name": "HEERA Turmeric Powder 100g 黃姜粉",
+      "productUrl": "https://www.asiamarket.ie/products/heera-tumeric-100g",
+      "packQuantity": 100,
+      "packUnit": "G",
+      "packLabel": "100 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "walnuts",
+      "retailerCode": "dunnes",
+      "name": "Shamrock Chopped Walnuts 80g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/shamrock-chopped-walnuts-80g-id-100812440",
+      "packQuantity": 80,
+      "packUnit": "G",
+      "packLabel": "80 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "white-crab-meat",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Simply Better Irish Crab Meat 100g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-simply-better-irish-crab-meat-100g-id-100811011",
+      "packQuantity": 100,
+      "packUnit": "G",
+      "packLabel": "100 g",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "white-cup-mushrooms",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Irish Closed Cup Mushrooms 250g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-irish-closed-cup-mushrooms-250g-id-100807370",
+      "packQuantity": 250,
+      "packUnit": "G",
+      "packLabel": "250 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "white-cup-mushrooms",
+      "retailerCode": "tesco",
+      "name": "Tesco Closed Cup Mushroom 300G",
+      "productUrl": "https://www.tesco.ie/shop/en-IE/products/283439526",
+      "packQuantity": 300,
+      "packUnit": "G",
+      "packLabel": "300 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "white-miso-paste",
+      "retailerCode": "asia-market",
+      "name": "HANAMARUKI Shinshu Shiro Miso Paste 350g 信州白麵豉",
+      "productUrl": "https://www.asiamarket.ie/products/hanamaruki-shinshu-miso-paste-white-350g",
+      "packQuantity": 350,
+      "packUnit": "G",
+      "packLabel": "350 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "white-wine-vinegar",
+      "retailerCode": "dunnes",
+      "name": "Don Carlos Finest Spanish White Wine Vinegar 500ml",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/don-carlos-finest-spanish-white-wine-vinegar-500ml-id-100111585",
+      "packQuantity": 500,
+      "packUnit": "ML",
+      "packLabel": "500 ml",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "wholegrain-mustard",
+      "retailerCode": "dunnes",
+      "name": "Dunnes Stores Simply Better Handmade Wholegrain Mustard 210g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/dunnes-stores-simply-better-handmade-wholegrain-mustard-210g-id-100313387",
+      "packQuantity": 210,
+      "packUnit": "G",
+      "packLabel": "210 g",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "ingredientCode": "wholemeal-pittas",
+      "retailerCode": "dunnes",
+      "name": "Eghoyan's Bakery Ltd 6 Wholemeal Pitta 360g",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/eghoyan-s-bakery-ltd-6-wholemeal-pitta-360g-id-100316536",
+      "packQuantity": null,
+      "packUnit": null,
+      "packLabel": "360 g pack (check piece count)",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "ingredientCode": "yellow-pepper",
+      "retailerCode": "dunnes",
+      "name": "Yellow Pepper",
+      "productUrl": "https://www.dunnesstoresgrocery.com/product/yellow-pepper-id-100855005",
+      "packQuantity": 1,
+      "packUnit": "EACH",
+      "packLabel": "1 each",
+      "verifiedOn": "2026-12-07"
+    }
+  ]
+}

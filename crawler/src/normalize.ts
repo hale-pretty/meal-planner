@@ -10,7 +10,7 @@ import {
   type UnifiedRecipe,
   type UnmappedIngredientCandidate,
 } from './schema.js';
-import { parseIngredientLabel } from './units.js';
+import { alignMeasurementToUnit, inferDefaultUnitForItem, parseIngredientLabel } from './units.js';
 
 const GOUSTO_COOKBOOK_PREFIX = 'https://www.gousto.co.uk/cookbook/';
 
@@ -86,6 +86,7 @@ export function normalizeLookupKey(text: string): string {
   return text
     .toLowerCase()
     .replace(/\([^)]*\)/g, ' ')
+    .replace(/^\d+(?:\.\d+)?\s*(?:kg|g|ml|l)?\b\s*/i, '')
     .replace(ORIGIN_PREFIXES, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
@@ -122,7 +123,12 @@ function deriveUnmappedIdentity(
   recipeIsVeg: boolean,
   recipeIsVegan: boolean,
 ): CatalogIngredient {
-  const cleaned = rawName.replace(/\([^)]*\)/g, ' ').replace(ORIGIN_PREFIXES, '').replace(/\s+/g, ' ').trim();
+  const cleaned = rawName
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/^\d+(?:\.\d+)?\s*(?:kg|g|ml|l)?\b\s*/i, '')
+    .replace(ORIGIN_PREFIXES, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
   let form: string | null = null;
   let base = cleaned;
@@ -175,12 +181,13 @@ function inferMealTypes(entry: GoustoEntry): MealType[] {
 function accumulateIngredient(map: Map<string, RecipeIngredient>, code: string, quantity: number, unit: BaseUnit, note: string | null): void {
   const existing = map.get(code);
   if (existing) {
-    existing.quantity = Number((existing.quantity + quantity).toFixed(3));
+    const sum = existing.quantity + quantity;
+    existing.quantity = unit === 'EACH' ? Math.max(1, Math.round(sum)) : Number(sum.toFixed(3));
     if (note && (!existing.note || !existing.note.includes(note))) {
       existing.note = existing.note ? `${existing.note}; ${note}` : note;
     }
   } else {
-    map.set(code, { code, quantity, unit, note });
+    map.set(code, { code, quantity: unit === 'EACH' ? Math.max(1, Math.round(quantity)) : quantity, unit, note });
   }
 }
 
@@ -268,25 +275,27 @@ export function normalizeGoustoBatch(
 
       if (aliasCode && catalog.has(aliasCode)) {
         const canonical = catalog.get(aliasCode)!;
-        if (canonical.unit !== parsed.unit) {
+        const aligned = alignMeasurementToUnit(parsed, canonical.unit, `${canonical.code} ${canonical.name}`);
+        accumulateIngredient(combinedIngredients, canonical.code, aligned.quantity, aligned.unit, aligned.note);
+      } else {
+        const allergenSlugs = (ing.allergens?.allergen ?? []).map((a) => a.slug?.toLowerCase() ?? '').filter(Boolean);
+        const rawItemText = aliasCode ? aliasCode.replace(/-/g, ' ') : (ing.name || parsed.itemName);
+        const defaultUnit = inferDefaultUnitForItem(parsed, rawItemText);
+        const derived = deriveUnmappedIdentity(rawItemText, defaultUnit, allergenSlugs, recipeIsVeg, recipeIsVegan);
+        if (!derived.code) {
           valid = false;
           break;
         }
-        accumulateIngredient(combinedIngredients, canonical.code, parsed.quantity, parsed.unit, parsed.note);
-      } else {
-        const allergenSlugs = (ing.allergens?.allergen ?? []).map((a) => a.slug?.toLowerCase() ?? '').filter(Boolean);
-        const derived = deriveUnmappedIdentity(ing.name || parsed.itemName, parsed.unit, allergenSlugs, recipeIsVeg, recipeIsVegan);
         if (catalog.has(derived.code)) {
-          if (catalog.get(derived.code)!.unit !== parsed.unit) {
-            valid = false;
-            break;
-          }
-          accumulateIngredient(combinedIngredients, derived.code, parsed.quantity, parsed.unit, parsed.note);
+          const canonical = catalog.get(derived.code)!;
+          const aligned = alignMeasurementToUnit(parsed, canonical.unit, `${canonical.code} ${canonical.name}`);
+          accumulateIngredient(combinedIngredients, canonical.code, aligned.quantity, aligned.unit, aligned.note);
         } else {
           const prev = unmappedMap.get(derived.code) ?? pendingUnmapped.find((p) => p.candidate.code === derived.code)?.candidate;
-          const targetCode = prev && prev.unit !== parsed.unit ? `${derived.code}-${parsed.unit.toLowerCase()}` : derived.code;
-          pendingUnmapped.push({ candidate: { ...derived, code: targetCode }, rawLabel: ing.label ?? parsed.itemName });
-          accumulateIngredient(combinedIngredients, targetCode, parsed.quantity, parsed.unit, parsed.note);
+          const targetCandidate = prev ?? derived;
+          const aligned = alignMeasurementToUnit(parsed, targetCandidate.unit, `${targetCandidate.code} ${targetCandidate.name}`);
+          pendingUnmapped.push({ candidate: targetCandidate, rawLabel: ing.label ?? parsed.itemName });
+          accumulateIngredient(combinedIngredients, targetCandidate.code, aligned.quantity, aligned.unit, aligned.note);
         }
       }
     }

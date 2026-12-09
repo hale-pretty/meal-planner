@@ -7,7 +7,7 @@ A full-stack web application (and optional Chrome extension) for shoppers in Ire
 - `backend/` — Java 21, Spring Boot 3.5, Gradle (stateless in-memory JSON catalog & recipe engine)
 - `frontend/` — React 19, TypeScript, Vite, Tailwind CSS v4, React Router, TanStack Query
 - `extension/` — Optional Manifest V3 Chrome extension (WXT + React) to step through selected items in Dunnes, Tesco, or Asia Market carts
-- `crawler/` — Standalone deterministic TypeScript recipe crawler (`Node 22 + Zod + Vitest`) targeting Gousto Cookbook's metric JSON endpoints
+- `crawler/` — Standalone deterministic TypeScript recipe & product crawler (`Node 22 + Zod + Vitest`) targeting Gousto Cookbook and Asia Market's Shopify JSON API, plus local validation/promotion helpers for Tesco & Dunnes
 - `recipes-archive/` — Archived legacy research recipe records (`legacy-records/*.json`) preserved for converting additional curated dishes
 
 ## Architecture & Unified Data Model
@@ -93,16 +93,20 @@ npm run build
 
 In `chrome://extensions`, enable **Developer mode** and load `extension/.output/chrome-mv3` as an unpacked extension.
 
-## Deterministic Recipe Crawler (`crawler/`)
+## Deterministic Recipe & Retailer Product Crawler (`crawler/`)
 
-Crawls Gousto Cookbook recipes politely (`1.5s` delay between requests), strictly rejects non-metric units, accepts unmapped metric ingredients, captures finished-dish `imageUrl`s, and stages results in `crawler/output/`:
+Crawls Gousto Cookbook recipes and retail grocery products politely (`1.5s` delay + local disk cache in `crawler/.cache/`), strictly enforces `G`/`ML`/`EACH` pack math and canonical store URLs, and stages results in `crawler/output/`:
 
 ```sh
 cd crawler
 npm ci
-npm run crawl -- --limit 36     # Fetch & cache across cuisines, then normalize
-npm run normalize               # Pure offline deterministic pass over .cache/
-npm run promote                 # Promote 100% store-covered recipes to backend
+npm run crawl -- --limit 36                                                  # Fetch & cache Gousto recipes, then normalize
+npm run normalize                                                            # Pure offline deterministic pass over .cache/
+npm run crawl-products                                                       # Headless Shopify JSON product crawl on Asia Market
+npm run list-missing                                                         # List ingredients still missing a store product
+npm run match-copied                                                         # Match DevTools-copied Tesco/Dunnes items from clipboard
+npm run add-product -- halloumi "https://www.tesco.ie/..." "Tesco Halloumi 225G" # Format & stage a single copied product
+npm run promote                                                              # Promote covered ingredients, products & 100%-covered recipes
 ```
 
 ## Running Tests & Builds

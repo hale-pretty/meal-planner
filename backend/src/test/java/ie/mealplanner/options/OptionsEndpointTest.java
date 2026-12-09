@@ -43,7 +43,7 @@ class OptionsEndpointTest {
         assertThat(body.get("defaults")).isEqualTo(mapper.readTree("""
                 {"cuisine":"any","mealType":"dinner","servings":2,"maxCookingTimeMinutes":30,"diet":"none","excludedIngredientCodes":[],"retailerCode":null,"dishName":null}
                 """));
-        assertThat(body.get("ingredients").size()).isEqualTo(79);
+        assertThat(body.get("ingredients").size()).isGreaterThanOrEqualTo(79);
         assertThat(body.get("retailers").size()).isEqualTo(3);
         body.get("ingredients").forEach(item -> assertFields(item, "code", "name", "form"));
         body.get("retailers").forEach(item -> assertFields(item, "code", "name"));

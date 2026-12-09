@@ -87,6 +87,100 @@
       ]
     },
     {
+      "code": "fr-honey-mustard-chicken-with-greens",
+      "name": "Honey Mustard Chicken Thigh With Greens",
+      "nativeName": null,
+      "description": "The best part about preparing chicken en papillote (meaning in a closed parcel) is that after cooking, you'll add those warm honey mustard juices to your dressing for added flavour. Delicious!",
+      "cuisine": "french",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "servings": 2,
+      "cookingTimeMinutes": 30,
+      "sourceAuthor": "Gousto",
+      "sourceUrl": "https://www.gousto.co.uk/cookbook/chicken-recipes/honey-mustard-chicken-with-greens",
+      "imageUrl": "https://production-media.gousto.co.uk/cms/mood-image/5558_Honey-Mustard-Chicken-Breast-with-Greens_002_0-1681807788547-1720018864159.jpg",
+      "ingredients": [
+        {
+          "code": "potato-fresh",
+          "quantity": 350,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "skinless-chicken-thighs",
+          "quantity": 320,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "baby-leaf-salad",
+          "quantity": 50,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "cider-vinegar",
+          "quantity": 15,
+          "unit": "ML",
+          "note": null
+        },
+        {
+          "code": "wholegrain-mustard",
+          "quantity": 21,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "fine-green-beans",
+          "quantity": 160,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "honey",
+          "quantity": 50,
+          "unit": "G",
+          "note": "2 x 25g"
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "instruction": "Preheat the oven to 220°C/ 200°C (fan)/ gas 7 and take your chicken out of the fridge, open the packet and let it air. Cut your waxy potatoes (skins on) into wedges. Trim, then chop your green beans in half. Boil a kettle."
+        },
+        {
+          "number": 2,
+          "instruction": "Combine your honey and wholegrain mustard in a bowl and season generously with salt and pepper – this is your honey mustard mixture. Chop each chicken in thirds. Add the chicken pieces to the honey mustard mixture and give everything a good mix up."
+        },
+        {
+          "number": 3,
+          "instruction": "Heat a large, wide-based pan (preferably non-stick) over a medium-high heat. Once hot, add the coated chicken pieces to the pan, shaking any excess honey mustard mixture back into the bowl. Cook for 3 min on each side or until lightly browned. Tip: Cooking for 3 or more? Use 2 pans!"
+        },
+        {
+          "number": 4,
+          "instruction": "Cut a piece of tin foil approx. the size of a sheet of A3 paper. Lay the browned chicken in the middle of the foil and pour the reserved honey mustard mixture all over the chicken. Scrunch the edges of the foil around the chicken to form a sealed parcel (or two!) and place on a baking tray."
+        },
+        {
+          "number": 5,
+          "instruction": "Place the tray in the oven for 15-20 min or until the chicken is cooked through (no pink meat!) – this is your honey mustard chicken."
+        },
+        {
+          "number": 6,
+          "instruction": "Add the potato wedges to a pot of plenty of boiled water with a pinch of salt and bring to the boil over a high heat. Once boiling, cook for an initial 10 min, then add the green beans to the pot and cook for a further 5 min until everything is tender. Once done, drain everything and add your cider vinegar, a drizzle of olive oil."
+        },
+        {
+          "number": 7,
+          "instruction": "Season the potatoes generously with salt and pepper and give everything a good mix up. Wash and pat your salad dry with kitchen paper. Transfer the honey mustard chicken to serving plates and reserve the warm honey mustard mixture. Mix the salad with half of the warm honey mustard mixture (save the rest for later!) in a bowl."
+        },
+        {
+          "number": 8,
+          "instruction": "Serve the honey mustard chicken with the remaining honey mustard mixture spooned over. Serve the dressed salad and potatoes to the side. Enjoy!"
+        }
+      ]
+    },
+    {
       "code": "ie-creamy-irish-potato-soup",
       "name": "Creamy Irish potato soup",
       "nativeName": null,
@@ -230,6 +324,324 @@
         {
           "number": 3,
           "instruction": "Melt butter in an 8-inch pan. Cook half the mixture, about 1 inch deep, over low heat for 12–15 minutes each side until crisp and cooked. Repeat; the source also permits smaller pancakes."
+        }
+      ]
+    },
+    {
+      "code": "it-mediterranean-halloumi-bulgur",
+      "name": "Mediterranean Halloumi Bulgur",
+      "nativeName": null,
+      "description": "A simple warm bulgur salad comprising of golden halloumi, cherry tomatoes, aubergine and toasted pumpkin seeds with a sweet basil oil dressing.",
+      "cuisine": "italian",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "servings": 2,
+      "cookingTimeMinutes": 25,
+      "sourceAuthor": "Gousto",
+      "sourceUrl": "https://www.gousto.co.uk/cookbook/vegetarian-recipes/mediterranean-halloumi-bulgur",
+      "imageUrl": "https://production-media.gousto.co.uk/cms/mood-image/482---Mediterranean-Halloumi-Bulgur.jpg",
+      "ingredients": [
+        {
+          "code": "pumpkin-seeds",
+          "quantity": 30,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "halloumi",
+          "quantity": 200,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "basil-fresh",
+          "quantity": 10,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "cherry-tomatoes",
+          "quantity": 125,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "aubergine",
+          "quantity": 1,
+          "unit": "EACH",
+          "note": null
+        },
+        {
+          "code": "red-wine-vinegar",
+          "quantity": 15,
+          "unit": "ML",
+          "note": null
+        },
+        {
+          "code": "bulgur-wheat",
+          "quantity": 150,
+          "unit": "G",
+          "note": null
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "instruction": "Boil a kettle. Add the bulgur wheat to a pot and cover with boiled water. Bring to the boil on a high heat with a pinch of salt and boil for 5-7 min or until tender. Once cooked, drain and return to the pot."
+        },
+        {
+          "number": 2,
+          "instruction": "Meanwhile, trim the green stalk(s) off the aubergine(s). Cut the aubergine(s) into bite-size pieces."
+        },
+        {
+          "number": 3,
+          "instruction": "Heat a large, wide-based pan (preferably non-stick) with a matching lid over a medium heat. Once hot, add the pumpkin seeds and cook for 1-2 min or until they start to make a popping sound. Transfer the toasted pumpkin seeds to a plate and keep the pan."
+        },
+        {
+          "number": 4,
+          "instruction": "Return the pan to a medium heat with a drizzle of olive oil. Once hot, add the chopped aubergine with a big pinch of salt. Cover with a lid and cook for 5 min or until golden, turning once until softened. Once softened, remove the lid and add the cherry tomatoes, then reduce the heat to low and cook for a further 10 min (careful, they may spit!)."
+        },
+        {
+          "number": 5,
+          "instruction": "Drain and pat the halloumi dry with kitchen paper and cut into bite-size cubes. Meanwhile, chop the basil very finely, including the stalks."
+        },
+        {
+          "number": 6,
+          "instruction": "Add the chopped basil to a pestle and mortar and grind to a rough paste. Add the red wine vinegar, 1 tsp sugar and 3 tbsp olive oil and mix well - this is your basil dressing."
+        },
+        {
+          "number": 7,
+          "instruction": "Transfer the cooked cherry tomatoes and aubergine to the drained bulgur - this is your vegetable bulgur. Wipe down the vegetable pan and return it to a high heat. Once hot, add the halloumi. Cook for 3 min or until browned on all sides."
+        },
+        {
+          "number": 8,
+          "instruction": "Add the toasted pumpkin seeds and half the basil dressing to the vegetable bulgur and mix well. Serve the vegetable bulgur topped with golden halloumi. Drizzle the remaining basil dressing over and enjoy!"
+        }
+      ]
+    },
+    {
+      "code": "jp-chicken-katsu-curry",
+      "name": "Chicken Katsu Curry",
+      "nativeName": null,
+      "description": "Take a walk on the mild side with our crispy katsu curry. You'll serve this Japanese-style supper with an umami-rich curry sauce, rice and colourful salad to the side. Katsu-perb!",
+      "cuisine": "japanese",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "servings": 2,
+      "cookingTimeMinutes": 40,
+      "sourceAuthor": "Gousto",
+      "sourceUrl": "https://www.gousto.co.uk/cookbook/chicken-recipes/chicken-katsu-curry",
+      "imageUrl": "https://production-media.gousto.co.uk/cms/mood-image/769_Chicken-Katsu-Curry-3099-1623064806360.jpg",
+      "ingredients": [
+        {
+          "code": "carrot-fresh",
+          "quantity": 200,
+          "unit": "G",
+          "note": "2 carrot"
+        },
+        {
+          "code": "white-rice-dry",
+          "quantity": 130,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "mango-chutney",
+          "quantity": 20,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "egg-whole",
+          "quantity": 1,
+          "unit": "EACH",
+          "note": null
+        },
+        {
+          "code": "soy-sauce",
+          "quantity": 8,
+          "unit": "ML",
+          "note": null
+        },
+        {
+          "code": "chicken-breast-raw",
+          "quantity": 320,
+          "unit": "G",
+          "note": "2 chicken breast portions"
+        },
+        {
+          "code": "panko-breadcrumbs",
+          "quantity": 40,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "curry-powder",
+          "quantity": 9,
+          "unit": "G",
+          "note": "1 tbsp"
+        },
+        {
+          "code": "ginger-fresh",
+          "quantity": 15,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "shallot-fresh",
+          "quantity": 50,
+          "unit": "G",
+          "note": "1 shallot"
+        },
+        {
+          "code": "rice-vinegar",
+          "quantity": 15,
+          "unit": "ML",
+          "note": null
+        },
+        {
+          "code": "lettuce-fresh",
+          "quantity": 120,
+          "unit": "G",
+          "note": "1 gem lettuce"
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "instruction": "Before you start cooking, take your chicken out of the fridge, open the packet and let it air. Add your white long grain rice to a pot with a lid with 225ml cold water and bring to the boil over a high heat, once boiling, reduce the heat to very low and cook, covered, for 12-15 min or until all the water has absorbed and the rice is cooked. Once done, remove from the heat and set aside (lid on) to steam until serving."
+        },
+        {
+          "number": 2,
+          "instruction": "Top, tail and peel half your carrot(s) into a pile of ribbons, then grate the remaining carrot. Peel (scrape the skin off with a teaspoon) and finely chop (or grate) your ginger. Peel and chop your shallot(s). Wash your lettuce, pat dry with kitchen paper, then shred roughly."
+        },
+        {
+          "number": 3,
+          "instruction": "Crack your egg(s) into a shallow bowl and beat lightly with a fork. Add 2 tbsp flour to a plate and season with salt and pepper, then add your panko breadcrumbs to another plate."
+        },
+        {
+          "number": 4,
+          "instruction": "Add your chicken to a chopping board and slice through the thickest part of the chicken, being careful not to cut all the way through to the other side, then open it out like a book. Cover with cling film and bash with a rolling pin until you have an even thickness – this is your butterflied chicken. Coat the butterflied chicken in the flour, tap off the excess, then add to the beaten egg and finally press into your panko breadcrumbs firmly to evenly coat all over."
+        },
+        {
+          "number": 5,
+          "instruction": "Heat a large, wide-based pan (preferably non-stick with a matching lid) with 1 tbsp vegetable oil over a medium heat and boil a kettle. Once hot, add the grated carrot, chopped ginger and chopped shallot and cook for 3 min. Add your curry powder and cook for a further 2 min. Add 1 tbsp flour and cook for 1 min, stirring to coat the vegetables evenly."
+        },
+        {
+          "number": 6,
+          "instruction": "Add 300ml boiled water and reduce the heat to low. Add your soy sauce and stir through your mango chutney. Cook for 5-7 min or until the sauce has thickened to a curry-like consistency. Season with a generous pinch of salt, cover with a lid and set aside for later – this is your katsu sauce."
+        },
+        {
+          "number": 7,
+          "instruction": "Heat a separate, large, wide-based pan (preferably non-stick) with a very generous drizzle of vegetable oil over a medium-high heat, once hot, add the breaded chicken and cook for 8 min on each side, pressing down firmly with a spatula until the outside is golden and the chicken is cooked through (no pink meat!). Combine your rice vinegar with a drizzle of olive oil and a pinch of salt in a large bowl – this is your dressing then add the shredded lettuce and carrot ribbons to the bowl with the dressing and give it a good mix up – this is your dressed salad."
+        },
+        {
+          "number": 8,
+          "instruction": "On a clean board, slice the breaded chicken finely into strips. Spoon the katsu sauce onto the plate and serve the sliced breaded chicken over the sauce with the cooked rice and dressed salad to the side. Enjoy!"
+        }
+      ]
+    },
+    {
+      "code": "th-coconut-poached-basa-tom-kha-rice",
+      "name": "Coconut Poached Basa & Tom Kha Rice",
+      "nativeName": null,
+      "description": "This dish evokes memories of Thailand for us. Gentle, soothing and a little bit magical. You'll poach your basa fillets in a coconut and lime leaf broth with fish sauce and cooked rice stirred in last minute. Totally transporting and totally delicious....",
+      "cuisine": "thai",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "servings": 2,
+      "cookingTimeMinutes": 20,
+      "sourceAuthor": "Gousto",
+      "sourceUrl": "https://www.gousto.co.uk/cookbook/fish-recipes/coconut-poached-basa-tom-kha-rice",
+      "imageUrl": "https://production-media.gousto.co.uk/cms/mood-image/555-Coconut-Poached-Basa-Tom-Kha-Rice-1795707319605.jpg",
+      "ingredients": [
+        {
+          "code": "lemongrass-and-lime-leaf-paste",
+          "quantity": 20,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "fish-sauce",
+          "quantity": 8,
+          "unit": "ML",
+          "note": null
+        },
+        {
+          "code": "white-rice-dry",
+          "quantity": 130,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "solid-creamed-coconut",
+          "quantity": 25,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "basa-fillets",
+          "quantity": 1,
+          "unit": "EACH",
+          "note": null
+        },
+        {
+          "code": "ginger-fresh",
+          "quantity": 15,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "coriander-leaf-fresh",
+          "quantity": 5,
+          "unit": "G",
+          "note": null
+        },
+        {
+          "code": "white-cup-mushrooms",
+          "quantity": 160,
+          "unit": "G",
+          "note": null
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "instruction": "Boil a full kettle. Chop your creamed coconut roughly (if required!). Add the chopped creamed coconut, lemongrass & lime leaf paste and a generous pinch of salt in a large pan, then stir in 500ml boiled water and bring to the boil over a high heat - this is your poaching liquid."
+        },
+        {
+          "number": 2,
+          "instruction": "Meanwhile, add your basmati rice and 300ml cold water to a pot with a lid and bring to the boil over a high heat. Once boiling, reduce the heat to very low and cook, covered, for 10-12 min or until all the water has absorbed and the rice is cooked. Once cooked, remove from the heat and keep covered until serving."
+        },
+        {
+          "number": 3,
+          "instruction": "Peel your ginger (scrape the skin off with a teaspoon) and finely chop (or grate). Add the ginger to the poaching liquid."
+        },
+        {
+          "number": 4,
+          "instruction": "Cut each fish fillet(s) into 3 equal portions and season generously with salt and pepper. Pick the leaves off your coriander stalks and set them aside for garnish. Chop the stems finely and add them to the poaching liquid."
+        },
+        {
+          "number": 5,
+          "instruction": "Carefully add each piece of fish to the pan of poaching liquid, trying not to overlap them and reduce the heat to medium-high. Cook for 5-6 min, carefully flipping the fish halfway through for even cooking. Tip: Your fish is cooked once it turns opaque and flakes easily. (Doubled your protein? Use 2 pans!)."
+        },
+        {
+          "number": 6,
+          "instruction": "While the fish is cooking, slice your white cup mushrooms finely. Add the sliced mushrooms and fish sauce to the pan, while the fish poaches."
+        },
+        {
+          "number": 7,
+          "instruction": "Once cooked, transfer the poached fish to a plate. Add the cooked rice to the poaching liquid, stir to combine - this is your tom kha rice."
+        },
+        {
+          "number": 8,
+          "instruction": "Serve the tom kha rice between bowl(s) and top with the poached fish. Garnish with the coriander leaves. Enjoy!"
         }
       ]
     },

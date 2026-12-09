@@ -15,35 +15,35 @@ const ALIASES_PATH = resolve(HERE, '../config/ingredient-aliases.json');
 
 describe('strict metric unit parser', () => {
   it('parses leading and parenthetical metric masses and volumes into G and ML', () => {
-    expect(parseIngredientLabel('250g British beef mince', 'beef mince', 1)).toEqual({
+    expect(parseIngredientLabel('250g British beef mince', 'beef mince', 1)).toMatchObject({
       kind: 'ok',
       quantity: 250,
       unit: 'G',
       itemName: 'beef mince',
       note: null,
     });
-    expect(parseIngredientLabel('1.2 kg potatoes, peeled and diced', undefined, 1)).toEqual({
+    expect(parseIngredientLabel('1.2 kg potatoes, peeled and diced', undefined, 1)).toMatchObject({
       kind: 'ok',
       quantity: 1200,
       unit: 'G',
       itemName: 'potatoes',
       note: 'peeled and diced',
     });
-    expect(parseIngredientLabel('Finely chopped tomatoes (390g)', 'finely chopped tomatoes', 1)).toEqual({
+    expect(parseIngredientLabel('Finely chopped tomatoes (390g)', 'finely chopped tomatoes', 1)).toMatchObject({
       kind: 'ok',
       quantity: 390,
       unit: 'G',
       itemName: 'finely chopped tomatoes',
       note: null,
     });
-    expect(parseIngredientLabel('Tomato paste (16g) x2', 'tomato paste', 2)).toEqual({
+    expect(parseIngredientLabel('Tomato paste (16g) x2', 'tomato paste', 2)).toMatchObject({
       kind: 'ok',
       quantity: 32,
       unit: 'G',
       itemName: 'tomato paste',
       note: '2 x 16g',
     });
-    expect(parseIngredientLabel('1/2 pot of double cream (113ml)', 'double cream', 1)).toEqual({
+    expect(parseIngredientLabel('1/2 pot of double cream (113ml)', 'double cream', 1)).toMatchObject({
       kind: 'ok',
       quantity: 113,
       unit: 'ML',
@@ -52,22 +52,22 @@ describe('strict metric unit parser', () => {
     });
   });
 
-  it('parses whole-item counts as EACH and skips x0 or plain water lines', () => {
-    expect(parseIngredientLabel('2 brioche buns', 'brioche buns', 2)).toEqual({
+  it('parses whole-item counts as EACH and skips x0, skewers, or plain water lines', () => {
+    expect(parseIngredientLabel('2 brioche buns', 'brioche buns', 2)).toMatchObject({
       kind: 'ok',
       quantity: 2,
       unit: 'EACH',
       itemName: 'brioche buns',
       note: null,
     });
-    expect(parseIngredientLabel('Red pepper', 'red pepper', 1)).toEqual({
+    expect(parseIngredientLabel('Red pepper', 'red pepper', 1)).toMatchObject({
       kind: 'ok',
       quantity: 1,
       unit: 'EACH',
       itemName: 'red pepper',
       note: null,
     });
-    expect(parseIngredientLabel('Tomato x2', 'tomato', 2)).toEqual({
+    expect(parseIngredientLabel('Tomato x2', 'tomato', 2)).toMatchObject({
       kind: 'ok',
       quantity: 2,
       unit: 'EACH',
@@ -76,23 +76,54 @@ describe('strict metric unit parser', () => {
     });
     expect(parseIngredientLabel('Basil (5g) x0', 'basil', 0)).toEqual({ kind: 'skip' });
     expect(parseIngredientLabel('300ml boiling water')).toEqual({ kind: 'skip' });
+    expect(parseIngredientLabel('Skewers x4', 'skewers', 4)).toEqual({ kind: 'skip' });
   });
 
-  it('strictly rejects non-metric units, fractional counts, and unquantified lines', () => {
-    for (const bad of [
-      '1 tsp dried oregano',
-      '2 tbsp olive oil',
-      '1/2 cup rice',
-      '2 garlic cloves',
-      '1 sachet chicken stock',
-      '2 handfuls baby spinach',
-      'Cardamom pod x6',
-      'Garam masala (1tbsp)',
-      '1/2 lemon',
-      'to taste Salt',
-    ]) {
-      expect(parseIngredientLabel(bad, undefined, 1)).toEqual({ kind: 'invalid' });
-    }
+  it('deterministically converts spoons, cloves, pods, and fractional counts into G, ML, and EACH', () => {
+    expect(parseIngredientLabel('1 tsp dried oregano', 'dried oregano', 1)).toMatchObject({
+      kind: 'ok',
+      quantity: 3,
+      unit: 'G',
+      itemName: 'dried oregano',
+      note: '1 tsp',
+    });
+    expect(parseIngredientLabel('2 tbsp olive oil', 'olive oil', 1)).toMatchObject({
+      kind: 'ok',
+      quantity: 30,
+      unit: 'ML',
+      itemName: 'olive oil',
+      note: '2 tbsp',
+    });
+    expect(parseIngredientLabel('Garam masala (1tbsp)', 'garam masala', 1)).toMatchObject({
+      kind: 'ok',
+      quantity: 9,
+      unit: 'G',
+      itemName: 'garam masala',
+      note: '1 tbsp',
+    });
+    expect(parseIngredientLabel('2 garlic cloves', 'garlic clove', 1)).toMatchObject({
+      kind: 'ok',
+      quantity: 10,
+      unit: 'G',
+      itemName: 'garlic clove',
+      note: '2 garlic cloves',
+    });
+    expect(parseIngredientLabel('Cardamom pod x6', 'cardamom pod', 6)).toMatchObject({
+      kind: 'ok',
+      quantity: 3,
+      unit: 'G',
+      itemName: 'cardamom pod',
+      note: '6 Cardamom pod',
+    });
+    expect(parseIngredientLabel('1/2 lemon', 'lemon', 1)).toMatchObject({
+      kind: 'ok',
+      quantity: 1,
+      unit: 'EACH',
+      itemName: 'lemon',
+      note: '1/2 lemon',
+    });
+    expect(parseIngredientLabel('to taste Salt', undefined, 1)).toEqual({ kind: 'skip' });
+    expect(parseIngredientLabel('', undefined, 1)).toEqual({ kind: 'invalid' });
   });
 });
 
@@ -185,7 +216,7 @@ describe('deterministic Gousto normalizer', () => {
     ]);
   });
 
-  it('rejects recipes when a mapped catalog ingredient has an incompatible unit (e.g. 1 onion EACH vs onion-fresh G)', () => {
+  it('converts piece-counted catalog produce (e.g. 1 brown onion -> 120 G onion-fresh) instead of rejecting', () => {
     const rawEntry = {
       data: {
         entry: {
@@ -200,8 +231,11 @@ describe('deterministic Gousto normalizer', () => {
       },
     };
     const result = normalizeGoustoBatch([{ slug: 'onion-soup', raw: rawEntry }], catalog, aliases);
-    expect(result.recipes).toEqual([]);
-    expect(result.skipped).toBe(1);
+    expect(result.skipped).toBe(0);
+    expect(result.recipes).toHaveLength(1);
+    expect(result.recipes[0].ingredients).toEqual([
+      { code: 'onion-fresh', quantity: 120, unit: 'G', note: '1 brown onion' },
+    ]);
     expect(
       htmlToPlainInstruction('<p>Boil a kettle</p><p>Add 1 tsp <span class="text-danger">[2 tsp]</span> sugar &amp; onion<span class="text-danger">[s]</span></p>'),
     ).toBe('Boil a kettle. Add 1 tsp sugar & onion(s).');

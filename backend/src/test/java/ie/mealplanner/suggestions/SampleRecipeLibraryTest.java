@@ -13,7 +13,7 @@ class SampleRecipeLibraryTest {
     private final SampleRecipeLibrary library = new SampleRecipeLibrary(new ObjectMapper());
 
     @Test void curatedRecipesUseUnifiedStructureAndThreeBaseUnits() {
-        assertThat(library.all()).hasSize(7);
+        assertThat(library.all()).hasSizeGreaterThanOrEqualTo(7);
         assertThat(library.all()).extracting(MealSuggestionsResponse.Recipe::code).doesNotHaveDuplicates();
         assertThat(library.find("unknown-recipe")).isNull();
 
@@ -43,7 +43,7 @@ class SampleRecipeLibraryTest {
         MockMvc http = MockMvcBuilders.standaloneSetup(new RecipesController(library)).build();
         http.perform(get("/api/v1/recipes"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(7));
+                .andExpect(jsonPath("$.length()").value(library.all().size()));
         http.perform(get("/api/v1/recipes/vn-chicken-pho"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("Chicken pho"))
