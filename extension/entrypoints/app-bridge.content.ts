@@ -10,8 +10,48 @@ export default defineContentScript({
   main() {
     window.addEventListener('message', (event: MessageEvent<unknown>) => {
       if (event.source !== window || event.origin !== window.location.origin) return;
-      const message = event.data as { source?: string; type?: string; requestId?: string; retailerCode?: string; items?: CartItem[] } | null;
-      if (!message || message.source !== APP_SOURCE || message.type !== 'stage-retailer-cart') return;
+      const message = event.data as {
+        source?: string;
+        type?: string;
+        requestId?: string;
+        retailerCode?: string;
+        items?: CartItem[];
+        stores?: ('tesco' | 'dunnes')[];
+        endpoint?: string;
+      } | null;
+      if (!message || message.source !== APP_SOURCE) return;
+
+      if (
+        message.type === 'start-catalog-sync' ||
+        message.type === 'resume-catalog-sync' ||
+        message.type === 'stop-catalog-sync'
+      ) {
+        try {
+          chrome.runtime.sendMessage(
+            { type: message.type, stores: message.stores, endpoint: message.endpoint },
+            (response: { ok?: boolean; reason?: string } | undefined) => {
+              const ok = !chrome.runtime.lastError && response?.ok === true;
+              window.postMessage(
+                {
+                  source: EXTENSION_SOURCE,
+                  type: 'catalog-sync-ack',
+                  ok,
+                  reason: ok ? undefined : response?.reason ?? 'Chrome could not reach the extension worker.',
+                },
+                window.location.origin,
+              );
+            },
+          );
+        } catch {
+          window.postMessage(
+            { source: EXTENSION_SOURCE, type: 'catalog-sync-ack', ok: false, reason: 'Reload extension and page.' },
+            window.location.origin,
+          );
+        }
+        return;
+      }
+
+      if (message.type !== 'stage-retailer-cart') return;
       const respond = (ok: boolean, reason?: string) => window.postMessage({
         source: EXTENSION_SOURCE, retailerCode: message.retailerCode, type: 'stage-result', requestId: message.requestId, ok, reason,
       }, window.location.origin);

@@ -6,6 +6,7 @@
   "scripts": {
     "crawl": "tsx src/cli.ts crawl",
     "normalize": "tsx src/cli.ts normalize",
+    "sync-catalog": "tsx src/cli.ts sync-catalog",
     "crawl-products": "tsx src/cli.ts crawl-products",
     "list-missing": "tsx src/cli.ts list-missing",
     "add-product": "tsx src/cli.ts add-product",

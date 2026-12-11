@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import type { CatalogDb, CatalogDbInput } from './catalog-db.js';
 import { REQUEST_DELAY_MS, USER_AGENT } from './gousto.js';
 import {
   buildDefaultQueryRule,
@@ -439,4 +440,96 @@ export async function crawlAsiaMarketProducts(options: {
   }
 
   return matched;
+}
+
+interface ShopifyCatalogVariant {
+  id?: number;
+  title?: string;
+  available?: boolean;
+}
+
+interface ShopifyCatalogProduct {
+  handle?: string;
+  title?: string;
+  product_type?: string;
+  variants?: ShopifyCatalogVariant[];
+}
+
+/**
+ * Crawls 100% of Asia Market's public Shopify /products.json catalog into CatalogDb.
+ */
+export async function crawlAsiaMarketCatalog(options: {
+  db: CatalogDb;
+  fetchImpl?: typeof fetch;
+  delayMs?: number;
+  maxPages?: number;
+  onPage?: (info: { page: number; fetched: number; upserted: number }) => void;
+}): Promise<{ pagesCrawled: number; totalUpserted: number }> {
+  const fetchFn = options.fetchImpl ?? fetch;
+  const delayMs = options.delayMs ?? REQUEST_DELAY_MS;
+  const maxPages = options.maxPages ?? 200;
+  let pagesCrawled = 0;
+  let totalUpserted = 0;
+
+  for (let page = 1; page <= maxPages; page += 1) {
+    if (page > 1 && delayMs > 0) {
+      await sleep(delayMs);
+    }
+    const url = `https://www.asiamarket.ie/products.json?limit=250&page=${page}`;
+    const res = await fetchFn(url, {
+      headers: { Accept: 'application/json', 'User-Agent': USER_AGENT },
+    });
+    if (res.status === 403 || res.status === 429) {
+      throw new Error(`HTTP ${res.status} on ${url}. Stopping politely.`);
+    }
+    if (!res.ok) {
+      throw new Error(`Unexpected HTTP ${res.status} on ${url}`);
+    }
+    const payload = (await res.json()) as { products?: ShopifyCatalogProduct[] };
+    const products = Array.isArray(payload.products) ? payload.products : [];
+    if (products.length === 0) break;
+
+    const batch: CatalogDbInput[] = [];
+    for (const p of products) {
+      const handle = typeof p.handle === 'string' ? p.handle.trim() : '';
+      const baseTitle = typeof p.title === 'string' ? p.title.replace(/\s+/g, ' ').trim() : '';
+      if (!/^[a-z0-9][a-z0-9-]*$/.test(handle) || !baseTitle) continue;
+      const category = typeof p.product_type === 'string' && p.product_type.trim() ? p.product_type.trim() : null;
+      const variants = Array.isArray(p.variants) ? p.variants : [];
+
+      if (variants.length <= 1) {
+        if (variants[0]?.available === false) continue;
+        batch.push({
+          retailerCode: 'asia-market',
+          url: `https://www.asiamarket.ie/products/${handle}`,
+          title: baseTitle,
+          category,
+        });
+      } else {
+        for (const v of variants) {
+          if (v.available !== true || !Number.isSafeInteger(v.id)) continue;
+          const vTitle = typeof v.title === 'string' ? v.title.trim() : '';
+          const includeVariantLabel =
+            vTitle.length > 0 &&
+            !/^default\s+title$/i.test(vTitle) &&
+            !baseTitle.toLowerCase().includes(vTitle.toLowerCase());
+          batch.push({
+            retailerCode: 'asia-market',
+            url: `https://www.asiamarket.ie/products/${handle}?variant=${v.id}`,
+            title: includeVariantLabel ? `${baseTitle} (${vTitle})` : baseTitle,
+            category,
+          });
+        }
+      }
+    }
+
+    const upserted = options.db.upsertProducts(batch);
+    pagesCrawled += 1;
+    totalUpserted += upserted;
+    options.onPage?.({ page, fetched: products.length, upserted });
+
+    if (products.length < 250) break;
+  }
+
+  return { pagesCrawled, totalUpserted };
 }

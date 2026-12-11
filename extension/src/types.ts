@@ -1,4 +1,5 @@
 import type { RetailerCode } from './retailers';
+import type { CatalogSyncStore, DiscoveredDepartment, ScrapedCatalogProduct } from './catalog-scraper';
 export interface CartItem {
   ingredientName: string;
   productName: string;
@@ -29,4 +30,15 @@ export type ExtensionMessage =
   | { type: 'check-current-item' }
   | { type: 'finish-current-item'; result: 'manual' | 'attempted' }
   | { type: 'continue-after-manual' }
-  | { type: 'clear-queue' };
+  | { type: 'clear-queue' }
+  | { type: 'start-catalog-sync'; stores: CatalogSyncStore[]; endpoint: string }
+  | { type: 'resume-catalog-sync'; stores?: CatalogSyncStore[]; endpoint?: string }
+  | { type: 'stop-catalog-sync' }
+  | { type: 'claim-catalog-sync-page' }
+  | {
+      type: 'report-catalog-sync-page';
+      pageUrl: string;
+      items: ScrapedCatalogProduct[];
+      nextPageUrl: string | null;
+      discoveredDepartments: DiscoveredDepartment[];
+    };

@@ -4,11 +4,13 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { crawlGousto, readCachedGoustoEntries } from './gousto.js';
+import { CatalogDb } from './catalog-db.js';
 import { loadAliases, loadCatalogIngredients, normalizeGoustoBatch } from './normalize.js';
 import { loadProductQueryRules } from './product-matcher.js';
 import { promoteCoveredRecipes } from './promote.js';
 import {
   buildManualCatalogProduct,
+  crawlAsiaMarketCatalog,
   crawlAsiaMarketProducts,
   ingredientRetailerKey,
   matchCopiedCandidates,
@@ -17,13 +19,18 @@ import {
 } from './retailers.js';
 import {
   CatalogIngredientSchema,
+  RetailerCodeSchema,
   type CatalogIngredient,
   type CatalogProduct,
+  type RetailerCode,
 } from './schema.js';
+import { startCatalogSyncServer, type BrowserSyncStore } from './sync-server.js';
 
 const MODULE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO_ROOT = resolve(MODULE_ROOT, '..');
 const CACHE_DIR = resolve(MODULE_ROOT, '.cache');
+const DATA_DIR = resolve(MODULE_ROOT, 'data');
+const CATALOG_DB_PATH = resolve(DATA_DIR, 'retailer-catalog.sqlite');
 const OUTPUT_DIR = resolve(MODULE_ROOT, 'output');
 const ALIASES_PATH = resolve(MODULE_ROOT, 'config/ingredient-aliases.json');
 const PRODUCT_QUERIES_PATH = resolve(MODULE_ROOT, 'config/product-queries.json');
@@ -313,6 +320,8 @@ async function main(): Promise<void> {
     await runAddProduct(rest);
   } else if (command === 'match-copied') {
     await runMatchCopied(rest);
+  } else if (command === 'sync-catalog') {
+    await runSyncCatalog(rest);
   } else if (command === 'promote') {
     const report = promoteCoveredRecipes({
       crawledRecipesPath: resolve(OUTPUT_DIR, 'recipes.json'),
@@ -329,8 +338,61 @@ async function main(): Promise<void> {
     );
   } else {
     throw new Error(
-      `Usage: tsx src/cli.ts <crawl|normalize|crawl-products|list-missing|add-product|match-copied|promote>`,
+      `Usage: tsx src/cli.ts <crawl|normalize|sync-catalog|crawl-products|list-missing|add-product|match-copied|promote>`,
     );
+  }
+}
+
+async function runSyncCatalog(args: string[]): Promise<void> {
+  const storesArg = argValue(args, '--stores') ?? 'asia-market,tesco,dunnes';
+  const port = Number(argValue(args, '--port') ?? '4319');
+  const noOpen = args.includes('--no-open');
+  const requested = storesArg
+    .split(',')
+    .map((s) => RetailerCodeSchema.parse(s.trim()))
+    .filter((v, i, a): v is RetailerCode => a.indexOf(v) === i);
+
+  const db = new CatalogDb(CATALOG_DB_PATH);
+  try {
+    if (requested.includes('asia-market')) {
+      console.log('[asia-market] Crawling Shopify /products.json catalog...');
+      const res = await crawlAsiaMarketCatalog({
+        db,
+        onPage: ({ page, fetched, upserted }) =>
+          console.log(`  [asia-market] page ${page}: ${fetched} products fetched (${upserted} available upserted)`),
+      });
+      console.log(`[asia-market] Done (${res.pagesCrawled} page(s), ${db.countByRetailer()['asia-market']} stored).`);
+    }
+
+    const browserStores = requested.filter((s): s is BrowserSyncStore => s === 'tesco' || s === 'dunnes');
+    if (browserStores.length > 0) {
+      const srv = await startCatalogSyncServer({
+        db,
+        stores: browserStores,
+        port,
+        onIngest: ({ retailerCode, upserted, pageUrl }) => {
+          const total = db.countByRetailer()[retailerCode];
+          console.log(`  [${retailerCode}] +${upserted} items (${total} unique in DB) <- ${pageUrl ?? ''}`);
+        },
+        onPause: (reason) => console.warn(`  [sync paused] ${reason}`),
+      });
+      console.log(`Waiting for Chrome Extension catalog sync at ${srv.syncUrl} ...`);
+      if (!noOpen && process.platform === 'darwin') {
+        try {
+          execFileSync('open', [srv.syncUrl]);
+        } catch {
+          console.log(`Open ${srv.syncUrl} in Chrome to start sync.`);
+        }
+      }
+      await srv.waitForCompletion();
+    }
+
+    const counts = db.countByRetailer();
+    console.log(
+      `Catalog DB (${CATALOG_DB_PATH}): Asia Market=${counts['asia-market']}, Tesco=${counts.tesco}, Dunnes=${counts.dunnes}`,
+    );
+  } finally {
+    db.close();
   }
 }
 

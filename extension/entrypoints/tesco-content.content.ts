@@ -1,10 +1,12 @@
 import { defineContentScript } from 'wxt/utils/define-content-script';
 import { send, showStatus } from '../src/cart-session';
+import { processCatalogSyncPage } from '../src/catalog-sync-content';
 import { findTescoControl, isTescoSignedOut, readTescoBasket, setTescoQuantity } from '../src/tesco-controls';
 const wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
 export default defineContentScript({
   matches: ['https://www.tesco.ie/*'], runAt: 'document_idle',
   async main() {
+    if (await processCatalogSyncPage('tesco')) return;
     const claimed = await send({ type: 'claim-current-item' });
     if (!claimed?.item) return;
     const { item, index = 0, total = 1 } = claimed;

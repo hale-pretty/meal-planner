@@ -1,5 +1,6 @@
 import { retailerForUrl, RETAILER_NAMES } from '../src/retailers';
 import { defineBackground } from 'wxt/utils/define-background';
+import { handleCatalogSyncMessage } from '../src/catalog-sync-worker';
 import { EMPTY_QUEUE, type CartQueue, type ExtensionMessage } from '../src/types';
 import { getItemRejection, isLocalAppUrl, isSameProductPage } from '../src/validation';
 
@@ -156,6 +157,9 @@ export default defineBackground(() => {
     }
     if (message.type === 'clear-queue') {
       void saveQueue(structuredClone(EMPTY_QUEUE)).then(() => sendResponse({ ok: true }));
+      return true;
+    }
+    if (handleCatalogSyncMessage(message, sender, sendResponse)) {
       return true;
     }
   });

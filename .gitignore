@@ -5,6 +5,7 @@
 **/dist/
 **/.playwright-mcp/
 crawler/.cache/
+crawler/data/
 
 # Local configuration and credentials
 .env

@@ -102,6 +102,7 @@ cd crawler
 npm ci
 npm run crawl -- --limit 36                                                  # Fetch & cache Gousto recipes, then normalize
 npm run normalize                                                            # Pure offline deterministic pass over .cache/
+npm run sync-catalog                                                         # Crawl full Asia Market, Tesco & Dunnes catalogs into SQLite
 npm run crawl-products                                                       # Headless Shopify JSON product crawl on Asia Market
 npm run list-missing                                                         # List ingredients still missing a store product
 npm run match-copied                                                         # Match DevTools-copied Tesco/Dunnes items from clipboard
