@@ -141,6 +141,17 @@ export class CatalogDb {
     }));
   }
 
+  categoriesByRetailer(retailerCode: RetailerCode): Record<string, number> {
+    const rows = this.db
+      .prepare(
+        'SELECT category, COUNT(*) AS cnt FROM retailer_products WHERE retailer_code = ? AND category IS NOT NULL GROUP BY category',
+      )
+      .all(retailerCode) as { category: string; cnt: number | bigint }[];
+    const out: Record<string, number> = {};
+    for (const r of rows) out[r.category] = Number(r.cnt);
+    return out;
+  }
+
   close(): void {
     this.db.close();
   }

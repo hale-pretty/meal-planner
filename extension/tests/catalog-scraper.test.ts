@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   extractFoodDepartments,
   extractListingProducts,
+  findCategoryMenuToggleButtons,
+  findNextPageButton,
   findNextPageUrl,
 } from '../src/catalog-scraper';
 
@@ -24,7 +26,7 @@ describe('catalog-scraper DOM helpers', () => {
       </ul>
     `);
 
-    expect(extractListingProducts(doc, 'https://www.tesco.ie/groceries/en-IE/shop/food-cupboard/all')).toEqual([
+    expect(extractListingProducts(doc, 'https://www.tesco.ie/shop/en-IE/browse/food-cupboard/all')).toEqual([
       {
         url: 'https://www.tesco.ie/groceries/en-IE/products/305987654',
         title: "Hellmann's Vegan Mayo 270G",
@@ -63,28 +65,46 @@ describe('catalog-scraper DOM helpers', () => {
     ]);
   });
 
-  it('discovers food departments and filters out non-food categories on Dunnes', () => {
-    const tescoDepts = extractFoodDepartments(parseHtml('<div></div>'), 'https://www.tesco.ie/', 'tesco');
+  it('discovers all edible top-menu departments on Tesco and Dunnes while skipping non-edible items', () => {
+    const tescoMenuDoc = parseHtml(`
+      <nav>
+        <a href="/shop/en-IE/browse/world-foods">World Foods</a>
+        <a href="/shop/en-IE/browse/household">Household</a>
+        <a href="/shop/en-IE/browse/health-and-beauty">Health &amp; Beauty</a>
+        <a href="/shop/en-IE/browse/pets">Pets</a>
+        <a href="/shop/en-IE/browse/baby-and-toddler">Baby &amp; Toddler</a>
+      </nav>
+    `);
+    const tescoDepts = extractFoodDepartments(tescoMenuDoc, 'https://www.tesco.ie/', 'tesco');
     expect(tescoDepts.map((d) => d.category)).toEqual([
       'Fresh Food',
       'Bakery',
-      'Food Cupboard',
       'Frozen Food',
+      'Treats & Snacks',
+      'Food Cupboard',
       'Drinks',
+      'World Foods',
     ]);
 
     const dunnesDoc = parseHtml(`
+      <header>
+        <button aria-expanded="false">Categories</button>
+        <button aria-label="View Cart">Cart</button>
+      </header>
       <nav>
         <a href="/sm/delivery/rsid/258/categories/fresh-food-id-101">Fresh Food</a>
         <a href="/sm/delivery/rsid/258/categories/pantry-id-102?ref=nav">Pantry</a>
+        <a href="/sm/delivery/rsid/258/categories/bathroom-id-108">Bathroom</a>
+        <a href="/sm/delivery/rsid/258/categories/bedroom-id-109">Bedroom</a>
         <a href="/sm/delivery/rsid/258/categories/baby-and-toddler-id-103">Baby &amp; Toddler</a>
         <a href="/sm/delivery/rsid/258/categories/pet-care-id-104">Pet Care</a>
         <a href="/sm/delivery/rsid/258/categories/household-and-cleaning-id-105">Household</a>
-        <a href="/sm/delivery/rsid/258/categories/wine-and-beer-id-106">Wine &amp; Beer</a>
+        <a href="/sm/delivery/rsid/258/categories/candles-and-fragrance-id-106">Candles</a>
         <a href="/sm/delivery/rsid/258/categories/frozen-food-id-107">Frozen Food</a>
       </nav>
     `);
 
+    expect(findCategoryMenuToggleButtons(dunnesDoc)).toHaveLength(1);
     expect(
       extractFoodDepartments(dunnesDoc, 'https://www.dunnesstoresgrocery.com/sm/delivery/rsid/258/', 'dunnes'),
     ).toEqual([
@@ -94,33 +114,41 @@ describe('catalog-scraper DOM helpers', () => {
     ]);
   });
 
-  it('detects active Next pagination links/buttons and returns null on final page', () => {
+  it('detects anchor pagination URLs on Tesco and SPA Next buttons on Dunnes', () => {
     const activeAnchor = parseHtml(`
       <nav aria-label="Pagination">
-        <a data-auto="pagination-next" href="/groceries/en-IE/shop/bakery/all?count=48&amp;page=2">Next</a>
+        <a data-auto="pagination-next" href="/shop/en-IE/browse/bakery/all?count=48&amp;page=2">Next</a>
       </nav>
     `);
     expect(
-      findNextPageUrl(activeAnchor, 'https://www.tesco.ie/groceries/en-IE/shop/bakery/all?count=48&page=1'),
-    ).toBe('https://www.tesco.ie/groceries/en-IE/shop/bakery/all?count=48&page=2');
+      findNextPageUrl(activeAnchor, 'https://www.tesco.ie/shop/en-IE/browse/bakery/all?count=48&page=1'),
+    ).toBe('https://www.tesco.ie/shop/en-IE/browse/bakery/all?count=48&page=2');
 
-    const disabledAnchor = parseHtml(`
+    const disabledParent = parseHtml(`
       <nav aria-label="Pagination">
-        <a data-auto="pagination-next" aria-disabled="true" href="/groceries/en-IE/shop/bakery/all?page=2">Next</a>
+        <ul>
+          <li class="pagination-btn-holder disabled">
+            <a aria-label="Go to next page" href="/shop/en-IE/browse/bakery/all?page=13&amp;count=48#top">Next</a>
+          </li>
+        </ul>
       </nav>
     `);
-    expect(findNextPageUrl(disabledAnchor, 'https://www.tesco.ie/groceries/en-IE/shop/bakery/all?page=2')).toBeNull();
+    expect(
+      findNextPageUrl(disabledParent, 'https://www.tesco.ie/shop/en-IE/browse/bakery/all?page=13&count=48#top'),
+    ).toBeNull();
 
     const activeButton = parseHtml(`
       <nav aria-label="Pagination">
         <button aria-label="Go to next page">Next</button>
       </nav>
     `);
-    expect(
-      findNextPageUrl(
-        activeButton,
-        'https://www.dunnesstoresgrocery.com/sm/delivery/rsid/258/categories/pantry-id-102?page=3',
-      ),
-    ).toBe('https://www.dunnesstoresgrocery.com/sm/delivery/rsid/258/categories/pantry-id-102?page=4');
+    expect(findNextPageButton(activeButton)).not.toBeNull();
+
+    const disabledButton = parseHtml(`
+      <nav aria-label="Pagination">
+        <button aria-label="Go to next page" disabled>Next</button>
+      </nav>
+    `);
+    expect(findNextPageButton(disabledButton)).toBeNull();
   });
 });

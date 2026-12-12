@@ -370,6 +370,7 @@ async function runSyncCatalog(args: string[]): Promise<void> {
         db,
         stores: browserStores,
         port,
+        refresh: args.includes('--refresh'),
         onIngest: ({ retailerCode, upserted, pageUrl }) => {
           const total = db.countByRetailer()[retailerCode];
           console.log(`  [${retailerCode}] +${upserted} items (${total} unique in DB) <- ${pageUrl ?? ''}`);

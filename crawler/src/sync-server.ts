@@ -49,8 +49,9 @@ function readJsonBody(req: IncomingMessage, maxBytes = 2 * 1024 * 1024): Promise
   });
 }
 
-function renderSyncHtml(stores: BrowserSyncStore[]): string {
+function renderSyncHtml(stores: BrowserSyncStore[], skipTescoCategories: string[]): string {
   const storesJson = JSON.stringify(stores);
+  const skipJson = JSON.stringify(skipTescoCategories);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -75,11 +76,13 @@ function renderSyncHtml(stores: BrowserSyncStore[]): string {
     <p>Pages ingested: <strong id="pages">0</strong><br/>Last page: <code id="last-url">—</code></p>
     <div>
       <button type="button" id="resume-btn">Start / Resume Sync</button>
+      <button type="button" class="secondary" id="skip-btn">Skip Current Aisle</button>
       <button type="button" class="secondary" id="done-btn">Finish &amp; Close Server</button>
     </div>
   </div>
   <script>
     const stores = ${storesJson};
+    const skipTescoCategories = ${skipJson};
     const bridgeMsg = document.getElementById('bridge-msg');
     const pauseBox = document.getElementById('pause-box');
     let acked = false;
@@ -95,7 +98,7 @@ function renderSyncHtml(stores: BrowserSyncStore[]): string {
     });
 
     function trigger(type) {
-      window.postMessage({ source: 'meal-planner', type, stores, endpoint: location.origin }, location.origin);
+      window.postMessage({ source: 'meal-planner', type, stores, skipTescoCategories, endpoint: location.origin }, location.origin);
       setTimeout(() => {
         if (!acked) {
           bridgeMsg.textContent = 'Extension did not respond yet. Build & reload extension in chrome://extensions, then click Start / Resume Sync.';
@@ -104,6 +107,7 @@ function renderSyncHtml(stores: BrowserSyncStore[]): string {
     }
 
     document.getElementById('resume-btn').onclick = () => trigger('resume-catalog-sync');
+    document.getElementById('skip-btn').onclick = () => trigger('skip-catalog-sync-aisle');
     document.getElementById('done-btn').onclick = async () => {
       window.postMessage({ source: 'meal-planner', type: 'stop-catalog-sync' }, location.origin);
       await fetch('/api/complete', { method: 'POST' });
@@ -145,6 +149,7 @@ export async function startCatalogSyncServer(options: {
   db: CatalogDb;
   stores: BrowserSyncStore[];
   port?: number;
+  refresh?: boolean;
   onIngest?: (info: { retailerCode: BrowserSyncStore; upserted: number; pageUrl?: string }) => void;
   onPause?: (reason: string) => void;
 }): Promise<SyncServerHandle> {
@@ -184,7 +189,7 @@ export async function startCatalogSyncServer(options: {
 
     if (req.method === 'GET' && url.pathname === '/sync') {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(renderSyncHtml(options.stores));
+      res.end(renderSyncHtml(options.stores, []));
       return;
     }
 

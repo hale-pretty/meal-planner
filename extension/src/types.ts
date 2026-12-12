@@ -31,10 +31,16 @@ export type ExtensionMessage =
   | { type: 'finish-current-item'; result: 'manual' | 'attempted' }
   | { type: 'continue-after-manual' }
   | { type: 'clear-queue' }
-  | { type: 'start-catalog-sync'; stores: CatalogSyncStore[]; endpoint: string }
-  | { type: 'resume-catalog-sync'; stores?: CatalogSyncStore[]; endpoint?: string }
+  | { type: 'start-catalog-sync'; stores: CatalogSyncStore[]; endpoint: string; skipTescoCategories?: string[] }
+  | { type: 'resume-catalog-sync'; stores?: CatalogSyncStore[]; endpoint?: string; skipTescoCategories?: string[] }
+  | { type: 'skip-catalog-sync-aisle' }
   | { type: 'stop-catalog-sync' }
   | { type: 'claim-catalog-sync-page' }
+  | {
+      type: 'ingest-catalog-sync-batch';
+      pageUrl: string;
+      items: ScrapedCatalogProduct[];
+    }
   | {
       type: 'report-catalog-sync-page';
       pageUrl: string;

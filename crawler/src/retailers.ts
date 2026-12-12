@@ -455,8 +455,48 @@ interface ShopifyCatalogProduct {
   variants?: ShopifyCatalogVariant[];
 }
 
+const ASIA_MARKET_NON_EDIBLE_TYPES = new Set([
+  'bamboo mat',
+  'bamboo steamer',
+  'bathroom accessories',
+  'bed décor',
+  'bento box',
+  'board',
+  'bowl',
+  'candle',
+  'case containers',
+  'chopping knives',
+  'chopsticks',
+  'cookbook',
+  'cup',
+  'cutlery',
+  'decor',
+  'diffuser',
+  'gift card',
+  'glass',
+  'incense',
+  'jar',
+  'lamp',
+  'lucky cat',
+  'matcha set',
+  'pans & pots',
+  'physical voucher',
+  'plate',
+  'pots & pans',
+  'rice cooker',
+  'sake cup set',
+  'skewers',
+  'steamer',
+  'sushi plates',
+  'teapot',
+  'tray',
+  'utensils',
+  'vase',
+  'woks',
+]);
+
 /**
- * Crawls 100% of Asia Market's public Shopify /products.json catalog into CatalogDb.
+ * Crawls 100% of Asia Market's public Shopify /products.json edible catalog into CatalogDb.
  */
 export async function crawlAsiaMarketCatalog(options: {
   db: CatalogDb;
@@ -495,6 +535,7 @@ export async function crawlAsiaMarketCatalog(options: {
       const baseTitle = typeof p.title === 'string' ? p.title.replace(/\s+/g, ' ').trim() : '';
       if (!/^[a-z0-9][a-z0-9-]*$/.test(handle) || !baseTitle) continue;
       const category = typeof p.product_type === 'string' && p.product_type.trim() ? p.product_type.trim() : null;
+      if (category && ASIA_MARKET_NON_EDIBLE_TYPES.has(category.toLowerCase())) continue;
       const variants = Array.isArray(p.variants) ? p.variants : [];
 
       if (variants.length <= 1) {

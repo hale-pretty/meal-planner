@@ -18,17 +18,24 @@ export default defineContentScript({
         items?: CartItem[];
         stores?: ('tesco' | 'dunnes')[];
         endpoint?: string;
+        skipTescoCategories?: string[];
       } | null;
       if (!message || message.source !== APP_SOURCE) return;
 
       if (
         message.type === 'start-catalog-sync' ||
         message.type === 'resume-catalog-sync' ||
+        message.type === 'skip-catalog-sync-aisle' ||
         message.type === 'stop-catalog-sync'
       ) {
         try {
           chrome.runtime.sendMessage(
-            { type: message.type, stores: message.stores, endpoint: message.endpoint },
+            {
+              type: message.type,
+              stores: message.stores,
+              endpoint: message.endpoint,
+              skipTescoCategories: message.skipTescoCategories,
+            },
             (response: { ok?: boolean; reason?: string } | undefined) => {
               const ok = !chrome.runtime.lastError && response?.ok === true;
               window.postMessage(
