@@ -3,6 +3,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseIngredientLabel } from '../src/units.js';
 import {
+  deriveUnmappedIdentity,
   htmlToPlainInstruction,
   loadAliases,
   loadCatalogIngredients,
@@ -239,5 +240,18 @@ describe('deterministic Gousto normalizer', () => {
     expect(
       htmlToPlainInstruction('<p>Boil a kettle</p><p>Add 1 tsp <span class="text-danger">[2 tsp]</span> sugar &amp; onion<span class="text-danger">[s]</span></p>'),
     ).toBe('Boil a kettle. Add 1 tsp sugar & onion(s).');
+  });
+
+  it('preserves vegan=true on explicit plant-based or vegan ingredients like mayonnaise or cheese', () => {
+    expect(deriveUnmappedIdentity('Plant-based mayonnaise (25ml)', 'ML', [], false, false)).toMatchObject({
+      code: 'plant-based-mayonnaise',
+      vegetarian: true,
+      vegan: true,
+    });
+    expect(deriveUnmappedIdentity('Mayonnaise (25ml)', 'ML', ['egg'], false, false)).toMatchObject({
+      code: 'mayonnaise',
+      vegetarian: true,
+      vegan: false,
+    });
   });
 });

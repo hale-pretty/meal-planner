@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CatalogDb } from '../src/catalog-db.js';
+import { indexUnembeddedProducts } from '../src/embeddings.js';
 import { crawlAsiaMarketCatalog } from '../src/retailers.js';
 import { startCatalogSyncServer } from '../src/sync-server.js';
 
@@ -51,6 +52,22 @@ describe('CatalogDb SQLite store', () => {
         title: 'Dunnes Stores Plant Based Vegan Mayo 270g',
         category: 'Pantry',
       });
+    } finally {
+      db.close();
+    }
+  });
+
+  it('incrementally embeds only new or renamed rows in SQLite', async () => {
+    const db = new CatalogDb(':memory:');
+    try {
+      db.upsertProducts([
+        { url: 'https://www.tesco.ie/shop/en-IE/products/291234567', title: 'Tesco Halloumi 225G' },
+      ]);
+      const mockEmbedder = {
+        embedBatch: async (texts: string[]) => texts.map(() => new Float32Array([0.6, 0.8])),
+      };
+      expect(await indexUnembeddedProducts({ db, embedder: mockEmbedder })).toBe(1);
+      expect(await indexUnembeddedProducts({ db, embedder: mockEmbedder })).toBe(0);
     } finally {
       db.close();
     }

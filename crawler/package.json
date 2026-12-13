@@ -1,21 +1,19 @@
 {
   "name": "meal-planner-recipe-crawler",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
     "crawl": "tsx src/cli.ts crawl",
     "normalize": "tsx src/cli.ts normalize",
     "sync-catalog": "tsx src/cli.ts sync-catalog",
-    "crawl-products": "tsx src/cli.ts crawl-products",
-    "list-missing": "tsx src/cli.ts list-missing",
-    "add-product": "tsx src/cli.ts add-product",
-    "match-copied": "tsx src/cli.ts match-copied",
+    "index-catalog": "tsx src/cli.ts index-catalog",
     "promote": "tsx src/cli.ts promote",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
     "zod": "^3.25.0"
   },
   "devDependencies": {

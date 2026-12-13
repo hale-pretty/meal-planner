@@ -33,16 +33,37 @@ export class CatalogDb {
     this.db.exec(`
       PRAGMA synchronous = NORMAL;
       CREATE TABLE IF NOT EXISTS retailer_products (
-        retailer_code TEXT NOT NULL,
-        product_url   TEXT NOT NULL,
-        title         TEXT NOT NULL,
-        category      TEXT,
-        updated_at    TEXT NOT NULL,
+        retailer_code  TEXT NOT NULL,
+        product_url    TEXT NOT NULL,
+        title          TEXT NOT NULL,
+        category       TEXT,
+        updated_at     TEXT NOT NULL,
+        embedding      BLOB,
+        embedded_title TEXT,
         PRIMARY KEY (retailer_code, product_url)
       );
       CREATE INDEX IF NOT EXISTS idx_retailer_products_retailer
         ON retailer_products (retailer_code);
+      CREATE TABLE IF NOT EXISTS rag_cache (
+        ingredient_code TEXT NOT NULL,
+        retailer_code   TEXT NOT NULL,
+        candidates_hash TEXT NOT NULL,
+        valid_indices   TEXT NOT NULL,
+        reason          TEXT NOT NULL,
+        updated_at      TEXT NOT NULL,
+        PRIMARY KEY (ingredient_code, retailer_code, candidates_hash)
+      );
     `);
+
+    const cols = new Set(
+      (this.db.prepare('PRAGMA table_info(retailer_products)').all() as { name: string }[]).map((c) => c.name),
+    );
+    if (!cols.has('embedding')) {
+      this.db.exec('ALTER TABLE retailer_products ADD COLUMN embedding BLOB;');
+    }
+    if (!cols.has('embedded_title')) {
+      this.db.exec('ALTER TABLE retailer_products ADD COLUMN embedded_title TEXT;');
+    }
   }
 
   upsertProducts(items: CatalogDbInput[], updatedAt = new Date().toISOString()): number {
@@ -108,6 +129,52 @@ export class CatalogDb {
     return deduped.size;
   }
 
+  listUnembeddedProducts(): CatalogDbRecord[] {
+    const rows = this.db
+      .prepare(
+        `SELECT retailer_code, product_url, title, category, updated_at
+         FROM retailer_products
+         WHERE embedding IS NULL OR embedded_title IS NOT title
+         ORDER BY retailer_code, product_url`,
+      )
+      .all() as {
+      retailer_code: RetailerCode;
+      product_url: string;
+      title: string;
+      category: string | null;
+      updated_at: string;
+    }[];
+    return rows.map((r) => ({
+      retailerCode: r.retailer_code,
+      productUrl: r.product_url,
+      title: r.title,
+      category: r.category,
+      updatedAt: r.updated_at,
+    }));
+  }
+
+  saveEmbeddings(
+    entries: { retailerCode: RetailerCode; productUrl: string; embeddedTitle: string; vector: Float32Array }[],
+  ): void {
+    if (entries.length === 0) return;
+    const stmt = this.db.prepare(
+      `UPDATE retailer_products
+       SET embedding = ?, embedded_title = ?
+       WHERE retailer_code = ? AND product_url = ?`,
+    );
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      for (const e of entries) {
+        const bytes = new Uint8Array(e.vector.buffer, e.vector.byteOffset, e.vector.byteLength);
+        stmt.run(bytes, e.embeddedTitle, e.retailerCode, e.productUrl);
+      }
+      this.db.exec('COMMIT');
+    } catch (err) {
+      this.db.exec('ROLLBACK');
+      throw err;
+    }
+  }
+
   countByRetailer(): Record<RetailerCode, number> {
     const counts: Record<RetailerCode, number> = { 'asia-market': 0, tesco: 0, dunnes: 0 };
     const rows = this.db
@@ -139,17 +206,6 @@ export class CatalogDb {
       category: r.category,
       updatedAt: r.updated_at,
     }));
-  }
-
-  categoriesByRetailer(retailerCode: RetailerCode): Record<string, number> {
-    const rows = this.db
-      .prepare(
-        'SELECT category, COUNT(*) AS cnt FROM retailer_products WHERE retailer_code = ? AND category IS NOT NULL GROUP BY category',
-      )
-      .all(retailerCode) as { category: string; cnt: number | bigint }[];
-    const out: Record<string, number> = {};
-    for (const r of rows) out[r.category] = Number(r.cnt);
-    return out;
   }
 
   close(): void {

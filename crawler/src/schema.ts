@@ -86,55 +86,6 @@ export type UnifiedRecipe = z.infer<typeof UnifiedRecipeSchema>;
 export const RetailerCodeSchema = z.enum(['tesco', 'dunnes', 'asia-market']);
 export type RetailerCode = z.infer<typeof RetailerCodeSchema>;
 
-export function isValidRetailerProductUrl(retailerCode: RetailerCode, value: string): boolean {
-  try {
-    const url = new URL(value);
-    if (url.protocol !== 'https:' || url.username || url.password || url.port || url.hash) return false;
-    if (retailerCode === 'tesco') {
-      return url.hostname === 'www.tesco.ie' && !url.search && /^\/(?:shop|groceries)\/en-IE\/products\/\d+\/?$/.test(url.pathname);
-    }
-    if (retailerCode === 'dunnes') {
-      return url.hostname === 'www.dunnesstoresgrocery.com' && !url.search && /^(?:.*\/)?product\/[^/]+\/?$/.test(url.pathname);
-    }
-    if (retailerCode === 'asia-market') {
-      return (
-        (url.hostname === 'www.asiamarket.ie' || url.hostname === 'asiamarket.ie') &&
-        /^\/(?:[a-z]{2}\/)?products\/[a-z0-9][a-z0-9-]*\/?$/.test(url.pathname) &&
-        (!url.search || /^\?variant=\d+$/.test(url.search))
-      );
-    }
-    return false;
-  } catch {
-    return false;
-  }
-}
-
-export const CatalogProductSchema = z
-  .object({
-    ingredientCode: z.string().regex(/^[a-z0-9-]+$/).max(100),
-    retailerCode: RetailerCodeSchema,
-    name: z.string().min(1).max(200),
-    productUrl: z.string().url().max(1000),
-    packQuantity: z.number().positive().nullable(),
-    packUnit: BaseUnitSchema.nullable(),
-    packLabel: z.string().min(1).max(200),
-    verifiedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  })
-  .refine(
-    (p) => (p.packQuantity === null) === (p.packUnit === null),
-    'packQuantity and packUnit must both be null or both non-null',
-  )
-  .refine(
-    (p) => p.packUnit !== 'EACH' || (p.packQuantity !== null && Number.isInteger(p.packQuantity)),
-    'EACH packQuantity must be an integer',
-  )
-  .refine(
-    (p) => isValidRetailerProductUrl(p.retailerCode, p.productUrl),
-    'productUrl does not match retailer URL rules',
-  );
-
-export type CatalogProduct = z.infer<typeof CatalogProductSchema>;
-
 export interface UnmappedIngredientCandidate extends CatalogIngredient {
   seenInRecipes: string[];
   rawLabels: string[];

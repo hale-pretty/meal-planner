@@ -7,7 +7,7 @@ A full-stack web application (and optional Chrome extension) for shoppers in Ire
 - `backend/` — Java 21, Spring Boot 3.5, Gradle (stateless in-memory JSON catalog & recipe engine)
 - `frontend/` — React 19, TypeScript, Vite, Tailwind CSS v4, React Router, TanStack Query
 - `extension/` — Optional Manifest V3 Chrome extension (WXT + React) to step through selected items in Dunnes, Tesco, or Asia Market carts
-- `crawler/` — Standalone deterministic TypeScript recipe & product crawler (`Node 22 + Zod + Vitest`) targeting Gousto Cookbook and Asia Market's Shopify JSON API, plus local validation/promotion helpers for Tesco & Dunnes
+- `crawler/` — Standalone deterministic TypeScript recipe & store catalog crawler (`Node 22 + Zod + Vitest + local ONNX embeddings`) populating `crawler/data/retailer-catalog.sqlite` for the Java backend's RAG product matcher
 - `recipes-archive/` — Archived legacy research recipe records (`legacy-records/*.json`) preserved for converting additional curated dishes
 
 ## Architecture & Unified Data Model
@@ -100,14 +100,11 @@ Crawls Gousto Cookbook recipes and retail grocery products politely (`1.5s` dela
 ```sh
 cd crawler
 npm ci
-npm run crawl -- --limit 36                                                  # Fetch & cache Gousto recipes, then normalize
-npm run normalize                                                            # Pure offline deterministic pass over .cache/
-npm run sync-catalog                                                         # Crawl full Asia Market, Tesco & Dunnes catalogs into SQLite
-npm run crawl-products                                                       # Headless Shopify JSON product crawl on Asia Market
-npm run list-missing                                                         # List ingredients still missing a store product
-npm run match-copied                                                         # Match DevTools-copied Tesco/Dunnes items from clipboard
-npm run add-product -- halloumi "https://www.tesco.ie/..." "Tesco Halloumi 225G" # Format & stage a single copied product
-npm run promote                                                              # Promote covered ingredients, products & 100%-covered recipes
+npm run crawl -- --limit 36     # Fetch & cache Gousto recipes, then normalize
+npm run normalize               # Pure offline deterministic pass over .cache/
+npm run sync-catalog            # Crawl full Asia Market, Tesco & Dunnes catalogs + embed into SQLite
+npm run index-catalog           # Re-embed any unindexed rows in retailer-catalog.sqlite locally
+npm run promote                 # Promote covered recipes to backend
 ```
 
 ## Running Tests & Builds

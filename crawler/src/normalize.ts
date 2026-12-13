@@ -116,7 +116,7 @@ export function htmlToPlainInstruction(html: string): string {
     .join(' ');
 }
 
-function deriveUnmappedIdentity(
+export function deriveUnmappedIdentity(
   rawName: string,
   unit: BaseUnit,
   allergens: string[],
@@ -153,10 +153,17 @@ function deriveUnmappedIdentity(
   const code = (form ? `${slugBase}-${form}` : slugBase).slice(0, 100);
   const displayName = (base.charAt(0).toUpperCase() + base.slice(1)).slice(0, 120);
 
+  const explicitVegan = /\b(?:vegan|plant[- ]based)\b/i.test(rawName);
+  const explicitMeatFree = explicitVegan || /\b(?:vegetarian|meat[- ]free|meatless)\b/i.test(rawName);
+  const explicitDairyEggFree =
+    explicitVegan || (/\bdairy[- ]free\b/i.test(rawName) && !/\beggs?\b/i.test(rawName));
+
   const hasAnimalFlesh =
-    NON_VEGETARIAN_TOKENS.test(rawName) || allergens.some((a) => ['fish', 'crustaceans', 'molluscs'].includes(a));
+    !explicitMeatFree &&
+    (NON_VEGETARIAN_TOKENS.test(rawName) || allergens.some((a) => ['fish', 'crustaceans', 'molluscs'].includes(a)));
   const hasDairyOrEgg =
-    NON_VEGAN_TOKENS.test(rawName) || allergens.some((a) => ['milk', 'egg', 'eggs'].includes(a));
+    !explicitDairyEggFree &&
+    (NON_VEGAN_TOKENS.test(rawName) || allergens.some((a) => ['milk', 'egg', 'eggs'].includes(a)));
 
   const vegetarian = recipeIsVeg || !hasAnimalFlesh;
   const vegan = vegetarian && (recipeIsVegan || !hasDairyOrEgg);
