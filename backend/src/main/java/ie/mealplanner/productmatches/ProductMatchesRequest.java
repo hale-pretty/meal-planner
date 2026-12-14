@@ -36,7 +36,13 @@ public record ProductMatchesRequest(
             @Size(max = 200) String name,
             @Size(max = 60) String cuisine,
             @Min(1) @Max(8) Integer servings,
-            @Size(max = 40) String diet) { }
+            @Size(max = 40) String diet,
+            @Min(1) @Max(21) Integer mealCount,
+            @Min(1) @Max(7) Integer planDays) {
+        public RecipeContext(String code, String name, String cuisine, Integer servings, String diet) {
+            this(code, name, cuisine, servings, diet, null, null);
+        }
+    }
 
     public record Item(
             @NotBlank @Size(max = 200) String key,

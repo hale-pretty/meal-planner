@@ -17,7 +17,7 @@ function purchasePacks(product: ProductMatch | undefined, selected: SelectedProd
 }
 
 export default function GroceriesPage() {
-  const { selectedRecipe, servings, preferences, groceries, setGroceries, setSelectedProduct } = useMealPlan()
+  const { selectedRecipe, servings, mealPlan, mealPlanPreferences, preferences, groceries, setGroceries, setSelectedProduct } = useMealPlan()
   const [cartStatus, setCartStatus] = useState<string | null>(null)
   const [cartStatusWarning, setCartStatusWarning] = useState(false)
   const [cartBusy, setCartBusy] = useState(false)
@@ -29,6 +29,9 @@ export default function GroceriesPage() {
   const recipeDiet = preferences?.diet && preferences.diet !== 'none'
     ? preferences.diet
     : selectedRecipe?.dietLabels[0] ?? null
+  const planCuisine = (mealPlanPreferences?.cuisines?.length ?? 0) > 0
+    ? mealPlanPreferences.cuisines.join(', ')
+    : (preferences?.cuisine && preferences.cuisine !== 'any' ? preferences.cuisine : 'mixed')
   const recipeContext = selectedRecipe && displayServings !== null
     ? {
         code: selectedRecipe.code,
@@ -37,11 +40,23 @@ export default function GroceriesPage() {
         servings: displayServings,
         ...(recipeDiet ? { diet: recipeDiet } : {}),
       }
-    : null
+    : mealPlan && mealPlan.slots.length > 0
+      ? {
+          code: 'multi-meal-plan',
+          name: `${mealPlan.days}-day meal plan (${mealPlan.slots.length} meals)`,
+          cuisine: planCuisine,
+          servings: mealPlan.slots[0].servings,
+          ...(recipeDiet ? { diet: recipeDiet } : {}),
+          mealCount: mealPlan.slots.length,
+          planDays: mealPlan.days,
+        }
+      : null
   const neededItems = groceries.filter((item) => item.status === 'needed')
+  const planIngredients = mealPlan?.slots.flatMap((slot) => slot.recipe.ingredients) ?? []
   const allRequestItems = groceries.map((item) => {
     const note = item.note
       ?? selectedRecipe?.ingredients.find((ing) => ing.code === item.code && (ing.form ?? null) === (item.form ?? null))?.note
+      ?? planIngredients.find((ing) => ing.code === item.code && (ing.form ?? null) === (item.form ?? null))?.note
       ?? null
     return {
       key: item.key,
@@ -66,8 +81,9 @@ export default function GroceriesPage() {
   useEffect(() => {
     if (!matches.data) return
     const byKey = new Map(matches.data.items.map((entry) => [entry.key, entry.products]))
+    const planScope = selectedRecipe?.code ?? (mealPlan ? `plan-${mealPlan.days}x${mealPlan.mealsPerDay}` : '')
     for (const grocery of groceries) {
-      const autoKey = `${selectedRecipe?.code ?? ''}\u0000${grocery.key}`
+      const autoKey = `${planScope}\u0000${grocery.key}`
       if (grocery.status !== 'needed') continue
       if (grocery.selectedProduct) {
         autoSelectedRef.current.add(autoKey)
@@ -81,7 +97,7 @@ export default function GroceriesPage() {
         setSelectedProduct(grocery.key, { retailerCode: recommended.retailerCode, productUrl: recommended.productUrl })
       }
     }
-  }, [matches.data, groceries, selectedRecipe?.code, setSelectedProduct])
+  }, [matches.data, groceries, selectedRecipe?.code, mealPlan, setSelectedProduct])
 
   const matchesByKey = new Map((matches.data?.items ?? []).map((item) => [item.key, item.products]))
   const reasonsByKey = new Map((matches.data?.items ?? []).map((item) => [item.key, item.assistantReason ?? null]))
@@ -148,13 +164,15 @@ export default function GroceriesPage() {
   const isLoadingMatches = (matches.isPending || matches.isFetching) && neededItems.length > 0
 
   return <section className="grocery-page">
-    <Link to={selectedRecipe ? `/recipes/${selectedRecipe.code}` : '/'} className="back-link">← {selectedRecipe ? 'Back to recipe' : 'Back to meal ideas'}</Link>
+    <Link to={selectedRecipe ? `/recipes/${selectedRecipe.code}` : '/'} className="back-link">← {selectedRecipe ? 'Back to recipe' : mealPlan ? 'Back to meal plan' : 'Back to meal ideas'}</Link>
     <div className="grocery-header">
       <div>
         <h1 className="page-title">Shopping list</h1>
         {selectedRecipe
           ? <p className="mt-1 text-sm text-muted tabular-nums">{selectedRecipe.name} · {displayServings} {displayServings === 1 ? 'serving' : 'servings'}</p>
-          : <p className="mt-1 text-sm text-muted">Ingredients from your chosen recipe will appear here.</p>}
+          : mealPlan && mealPlan.slots.length > 0
+            ? <p className="mt-1 text-sm text-muted tabular-nums">{mealPlan.days}-day meal plan · {mealPlan.slots.length} {mealPlan.slots.length === 1 ? 'meal' : 'meals'}</p>
+            : <p className="mt-1 text-sm text-muted">Ingredients from your chosen recipe will appear here.</p>}
       </div>
       {groceries.length > 0 && (
         <div className="grocery-summary-pills">

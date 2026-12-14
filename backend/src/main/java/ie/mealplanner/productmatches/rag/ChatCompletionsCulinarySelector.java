@@ -46,7 +46,8 @@ public class ChatCompletionsCulinarySelector implements RagCulinarySelector {
             "1. Culinary & dish accuracy: Use recipe (name, cuisine, servings, diet) and each ingredient's form + note to include ONLY genuine home-cooking equivalents. Accept true synonyms (e.g., \"Plant-based mayonnaise\" matches plain \"Vegan Mayo\" or \"100% Plant Based Mayo\").",
             "2. Strict diet & physical form safety: If vegan=true (or recipe.diet=\"vegan\"), strictly reject products with egg, dairy, milk, cheese, butter, honey, meat, or fish. If vegetarian=true, reject meat/fish. Strictly enforce physical form (e.g., Almonds form=ground matches baking \"Ground Almonds\" ONLY — reject whole/flaked almonds, snack clusters/bars, and almond milk/drinks). Reject crisps, ready meals, or unrequested flavoured variants (e.g., reject garlic/chilli/truffle mayo when plain mayo is needed).",
             "3. Follow shopperPreference strictly when choosing recommendedId (#1 pick) and ordering alternativeIds: obey store priority (e.g., Asia Market first for Asian specialty items; Dunnes Simply Better -> regular Dunnes -> Tesco for everyday groceries) and pack-size fit (ALWAYS rank valid fitsUnderNeeded=true options ahead of fitsUnderNeeded=false options, picking the BIGGEST packQty <= neededQuantity; ONLY fall back to the SMALLEST packQty > neededQuantity when no valid fitsUnderNeeded=true option exists).",
-            "4. Never put invalid culinary mismatches into alternativeIds. If no candidate is a genuine culinary match for an item, set \"recommendedId\": null and \"alternativeIds\": [].");
+            "4. Multi-meal consolidation: when recipe.mealCount > 1, optimize for a multi-day weekly shop — consolidate everyday groceries onto the primary store (Dunnes, then Tesco) to avoid unnecessary single-item store trips, while still using Asia Market for Asian specialty items and sizing packs to the merged weekly neededQuantity.",
+            "5. Never put invalid culinary mismatches into alternativeIds. If no candidate is a genuine culinary match for an item, set \"recommendedId\": null and \"alternativeIds\": [].");
 
     private final RestClient client;
     private final ObjectMapper mapper;
@@ -57,6 +58,8 @@ public class ChatCompletionsCulinarySelector implements RagCulinarySelector {
         this.mapper = mapper;
         this.model = model;
     }
+
+    private static final int MAX_ITEMS_PER_CALL = 20;
 
     @Override
     public SqliteRetailerCatalog.BasketDecision selectForBasket(BasketPromptInput input) {
@@ -71,19 +74,64 @@ public class ChatCompletionsCulinarySelector implements RagCulinarySelector {
                             .toList());
         }
 
+        if (activeItems.size() <= MAX_ITEMS_PER_CALL) {
+            return selectBatch(input.recipe(), input.shopperPreference(), activeItems, input.items());
+        }
+
+        List<List<BasketItemInput>> batches = new ArrayList<>();
+        for (int i = 0; i < activeItems.size(); i += MAX_ITEMS_PER_CALL) {
+            batches.add(activeItems.subList(i, Math.min(activeItems.size(), i + MAX_ITEMS_PER_CALL)));
+        }
+
+        List<SqliteRetailerCatalog.BasketDecision> batchResults;
+        try (var executor = java.util.concurrent.Executors.newVirtualThreadPerTaskExecutor()) {
+            var futures = batches.stream()
+                    .map(batch -> java.util.concurrent.CompletableFuture.supplyAsync(
+                            () -> selectBatch(input.recipe(), input.shopperPreference(), batch, batch),
+                            executor))
+                    .toList();
+            batchResults = futures.stream().map(java.util.concurrent.CompletableFuture::join).toList();
+        }
+
+        Map<String, SqliteRetailerCatalog.ItemDecision> mergedByKey = new LinkedHashMap<>();
+        String assistantNote = null;
+        for (SqliteRetailerCatalog.BasketDecision res : batchResults) {
+            if (assistantNote == null && res.assistantNote() != null && !res.assistantNote().isBlank()) {
+                assistantNote = res.assistantNote();
+            }
+            if (res.items() != null) {
+                for (SqliteRetailerCatalog.ItemDecision item : res.items()) {
+                    mergedByKey.put(item.key(), item);
+                }
+            }
+        }
+        List<SqliteRetailerCatalog.ItemDecision> ordered = input.items().stream()
+                .map(i -> mergedByKey.getOrDefault(
+                        i.key(), new SqliteRetailerCatalog.ItemDecision(i.key(), null, List.of(), null)))
+                .toList();
+        return new SqliteRetailerCatalog.BasketDecision(assistantNote, ordered);
+    }
+
+    private SqliteRetailerCatalog.BasketDecision selectBatch(
+            ie.mealplanner.productmatches.ProductMatchesRequest.RecipeContext recipe,
+            String shopperPreference,
+            List<BasketItemInput> activeItems,
+            List<BasketItemInput> expectedItems) {
         var rootPayload = new LinkedHashMap<String, Object>();
-        if (input.recipe() != null) {
+        if (recipe != null) {
             var recipeMap = new LinkedHashMap<String, Object>();
-            if (input.recipe().code() != null) recipeMap.put("code", input.recipe().code());
-            if (input.recipe().name() != null) recipeMap.put("name", input.recipe().name());
-            if (input.recipe().cuisine() != null) recipeMap.put("cuisine", input.recipe().cuisine());
-            if (input.recipe().servings() != null) recipeMap.put("servings", input.recipe().servings());
-            if (input.recipe().diet() != null) recipeMap.put("diet", input.recipe().diet());
+            if (recipe.code() != null) recipeMap.put("code", recipe.code());
+            if (recipe.name() != null) recipeMap.put("name", recipe.name());
+            if (recipe.cuisine() != null) recipeMap.put("cuisine", recipe.cuisine());
+            if (recipe.servings() != null) recipeMap.put("servings", recipe.servings());
+            if (recipe.diet() != null) recipeMap.put("diet", recipe.diet());
+            if (recipe.mealCount() != null) recipeMap.put("mealCount", recipe.mealCount());
+            if (recipe.planDays() != null) recipeMap.put("planDays", recipe.planDays());
             if (!recipeMap.isEmpty()) {
                 rootPayload.put("recipe", recipeMap);
             }
         }
-        rootPayload.put("shopperPreference", input.shopperPreference());
+        rootPayload.put("shopperPreference", shopperPreference);
 
         List<Map<String, Object>> itemsPayload = activeItems.stream().map(item -> {
             var ingMap = new LinkedHashMap<String, Object>();
@@ -127,7 +175,7 @@ public class ChatCompletionsCulinarySelector implements RagCulinarySelector {
         requestBody.put("model", model);
         if (!isReasoningModel(model)) {
             requestBody.put("temperature", 0);
-            requestBody.put("max_tokens", 1000);
+            requestBody.put("max_tokens", Math.min(4000, Math.max(1200, activeItems.size() * 140)));
         }
         requestBody.put("response_format", Map.of("type", "json_object"));
         requestBody.put("messages", List.of(
@@ -144,7 +192,7 @@ public class ChatCompletionsCulinarySelector implements RagCulinarySelector {
                         .body(requestBody)
                         .retrieve()
                         .body(String.class);
-                SqliteRetailerCatalog.BasketDecision parsed = parseBasketDecision(rawBody, input.items());
+                SqliteRetailerCatalog.BasketDecision parsed = parseBasketDecision(rawBody, expectedItems);
                 long elapsedMs = (System.nanoTime() - startedNs) / 1_000_000L;
                 log.info("RAG shopping assistant matched {} basket items in {} ms (model={}).",
                         activeItems.size(), elapsedMs, model);

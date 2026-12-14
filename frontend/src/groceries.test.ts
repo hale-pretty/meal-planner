@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { buildGroceryItems } from './groceries'
-import type { MealIngredient } from './api/mealSuggestions'
+import { buildGroceryItems, buildMultiMealGroceryItems } from './groceries'
+import type { MealIngredient, MealRecipe } from './api/mealSuggestions'
 
 const ingredients: MealIngredient[] = [
   { code: 'flour', name: 'Flour', form: '', quantity: 500, unit: 'G' },
@@ -33,5 +33,43 @@ describe('buildGroceryItems', () => {
     items[0].selectedProduct = { retailerCode: 'tesco', productUrl: 'https://www.tesco.ie/onion', confirmedPacks: 2 }
     expect(buildGroceryItems(items, 2, 2, items)[0].selectedProduct?.confirmedPacks).toBe(2)
     expect(buildGroceryItems(items, 4, 2, items, true)[0].selectedProduct?.confirmedPacks).toBeUndefined()
+  })
+
+  it('merges and scales shared ingredients across multiple meal slots', () => {
+    const baseRecipe: Omit<MealRecipe, 'code' | 'name' | 'ingredients'> = {
+      description: 'Test',
+      cuisine: 'italian',
+      mealType: 'dinner',
+      servings: 2,
+      cookingTimeMinutes: 20,
+      dietLabels: [],
+      steps: [{ number: 1, instruction: 'Cook' }],
+    }
+    const r1: MealRecipe = {
+      ...baseRecipe,
+      code: 'r1',
+      name: 'R1',
+      ingredients: [
+        { code: 'garlic', name: 'Garlic', form: 'fresh', quantity: 10, unit: 'G' },
+        { code: 'tomato', name: 'Tomato', form: 'fresh', quantity: 200, unit: 'G' },
+      ],
+    }
+    const r2: MealRecipe = {
+      ...baseRecipe,
+      code: 'r2',
+      name: 'R2',
+      servings: 4,
+      ingredients: [
+        { code: 'garlic', name: 'Garlic', form: 'fresh', quantity: 20, unit: 'G' },
+      ],
+    }
+    const result = buildMultiMealGroceryItems([
+      { recipe: r1, servings: 4 }, // garlic: 20g, tomato: 400g
+      { recipe: r2, servings: 2 }, // garlic: 10g
+    ])
+    expect(result.map(({ code, unit, quantity }) => [code, unit, quantity])).toEqual([
+      ['garlic', 'g', 30],
+      ['tomato', 'g', 400],
+    ])
   })
 })

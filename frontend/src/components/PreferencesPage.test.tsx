@@ -224,7 +224,11 @@ describe('preference options and form', () => {
       const context: MealPlanContextValue = {
         suggestions: null, setSuggestions: () => undefined, selectedRecipe: null, setSelectedRecipe: () => undefined,
         servings: null, setServings: () => undefined, groceries: [], setGroceries: () => undefined, setSelectedProduct: () => undefined,
-        preferences: savedPreferences, setPreferences: setSavedPreferences, storageNotice: null, clearRevision: 0,
+        preferences: savedPreferences, setPreferences: setSavedPreferences,
+        planningMode: 'single', setPlanningMode: () => undefined,
+        mealPlanPreferences: { days: 3, mealsPerDay: 2, cuisines: [] }, setMealPlanPreferences: () => undefined,
+        mealPlan: null, setMealPlan: () => undefined, swapMealPlanSlot: () => undefined,
+        storageNotice: null, clearRevision: 0,
         clearData: () => undefined, beginRequest: () => 0, isCurrentRequest: () => true,
       }
       return <MealPlanContext.Provider value={context}><MemoryRouter>

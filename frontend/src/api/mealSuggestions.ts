@@ -27,6 +27,24 @@ export type MealRecipe = {
 }
 
 export type GenerationMode = 'sample' | 'live'
+export type PlanningMode = 'single' | 'multi'
+export type MealPlanSlotType = 'breakfast' | 'lunch' | 'dinner'
+export type MealPlanPreferences = { days: number; mealsPerDay: number; cuisines: string[] }
+export type MealPlanSlot = {
+  id: string
+  day: number
+  mealType: MealPlanSlotType
+  recipe: MealRecipe
+  servings: number
+}
+export type MealPlanResponse = {
+  generationMode: 'sample'
+  message: string
+  days: number
+  mealsPerDay: number
+  slots: { day: number; mealType: MealPlanSlotType; recipe: MealRecipe }[]
+  alternatives: MealRecipe[]
+}
 export type MealSuggestionsResponse = {
   generationMode: GenerationMode
   message: string
@@ -116,6 +134,53 @@ export async function fetchMealSuggestions(preferences: MealPreferences, mode: G
     return data as MealSuggestionsResponse
   } catch (error) {
     if (timeout.aborted && !signal.aborted) throw new SuggestionsError('Creating your recipes took too long. Try again or browse sample recipes.')
+    throw error
+  }
+}
+
+export async function fetchMealPlan(
+  preferences: MealPreferences & MealPlanPreferences,
+  signal: AbortSignal,
+): Promise<MealPlanResponse> {
+  const timeout = AbortSignal.timeout(20_000)
+  try {
+    const response = await fetch('/api/v1/meal-plan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        cuisine: preferences.cuisines.length > 0 ? 'any' : preferences.cuisine,
+        cuisines: preferences.cuisines,
+        servings: preferences.servings,
+        maxCookingTimeMinutes: preferences.maxCookingTimeMinutes,
+        diet: preferences.diet,
+        excludedIngredientCodes: preferences.excludedIngredientCodes,
+        days: preferences.days,
+        mealsPerDay: preferences.mealsPerDay,
+      }),
+      signal: AbortSignal.any([signal, timeout]),
+    })
+    if (!response.ok) {
+      throw new SuggestionsError('We couldn’t build your meal plan. Please try again.')
+    }
+    const data: unknown = await response.json()
+    if (
+      typeof data !== 'object' || data === null
+      || !('message' in data) || typeof data.message !== 'string'
+      || !('days' in data) || !Number.isInteger(data.days)
+      || !('mealsPerDay' in data) || !Number.isInteger(data.mealsPerDay)
+      || !('slots' in data) || !Array.isArray(data.slots)
+      || !data.slots.every((s) =>
+        typeof s === 'object' && s !== null && Number.isInteger(s.day)
+        && (s.mealType === 'breakfast' || s.mealType === 'lunch' || s.mealType === 'dinner')
+        && isMealRecipe(s.recipe))
+      || !('alternatives' in data) || !Array.isArray(data.alternatives)
+      || !data.alternatives.every(isMealRecipe)
+    ) {
+      throw new SuggestionsError('We couldn’t read this meal plan. Please try again.')
+    }
+    return data as MealPlanResponse
+  } catch (error) {
+    if (timeout.aborted && !signal.aborted) throw new SuggestionsError('Building your meal plan took too long. Please try again.')
     throw error
   }
 }

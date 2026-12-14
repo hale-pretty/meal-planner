@@ -1,4 +1,4 @@
-import type { MealIngredient } from './api/mealSuggestions'
+import type { MealIngredient, MealRecipe } from './api/mealSuggestions'
 
 export type GroceryStatus = 'needed' | 'have-it'
 export type SelectedProduct = { retailerCode: string; productUrl: string; confirmedPacks?: number }
@@ -51,4 +51,18 @@ export function buildGroceryItems(
     }
     return { ...item, selectedProduct: { retailerCode: item.selectedProduct.retailerCode, productUrl: item.selectedProduct.productUrl } }
   })
+}
+
+export function buildMultiMealGroceryItems(
+  slots: { recipe: MealRecipe; servings: number }[],
+  previous: GroceryItem[] = [],
+  clearConfirmations = false,
+): GroceryItem[] {
+  const scaledIngredients: MealIngredient[] = slots.flatMap((slot) =>
+    slot.recipe.ingredients.map((ingredient) => ({
+      ...ingredient,
+      quantity: Number((ingredient.quantity * slot.servings / slot.recipe.servings).toFixed(3)),
+    })),
+  )
+  return buildGroceryItems(scaledIngredients, 1, 1, previous, clearConfirmations)
 }

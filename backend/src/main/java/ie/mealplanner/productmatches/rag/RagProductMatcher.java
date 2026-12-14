@@ -34,7 +34,7 @@ import java.util.regex.Pattern;
  *   4. Preserves LLM preference-ranked order (#1 recommended=true pick first, followed by alternatives)
  */
 public class RagProductMatcher {
-    private static final String PROMPT_VERSION = "java-rag-assistant-v3";
+    private static final String PROMPT_VERSION = "java-rag-assistant-v4";
     private static final int DEFAULT_TOP_K_PER_STORE = 15;
     private static final Set<String> STOP_MODIFIERS =
             Set.of("fresh", "raw", "dry", "dried", "plain", "solid", "whole", "fine", "in", "and");
@@ -364,7 +364,9 @@ public class RagProductMatcher {
                         .append(input.recipe().name()).append(':')
                         .append(input.recipe().cuisine()).append(':')
                         .append(input.recipe().servings()).append(':')
-                        .append(input.recipe().diet());
+                        .append(input.recipe().diet()).append(':')
+                        .append(input.recipe().mealCount()).append(':')
+                        .append(input.recipe().planDays());
             }
             for (RagCulinarySelector.BasketItemInput item : input.items()) {
                 sb.append("|I:")

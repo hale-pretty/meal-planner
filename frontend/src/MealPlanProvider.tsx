@@ -1,10 +1,16 @@
 import { useRef, useState } from 'react'
 import type { Dispatch, ReactNode, SetStateAction } from 'react'
 import { MealPlanContext } from './MealPlanContext'
-import type { MealPreferences, MealRecipe, MealSuggestionsResponse } from './api/mealSuggestions'
+import type {
+  MealPlanPreferences,
+  MealPreferences,
+  MealRecipe,
+  MealSuggestionsResponse,
+  PlanningMode,
+} from './api/mealSuggestions'
 import type { GroceryItem, SelectedProduct } from './groceries'
 import { clearStoredVisitorPlan, emptyVisitorPlan, readVisitorPlan, writeVisitorPlan } from './visitorPlanStorage'
-import type { VisitorPlan } from './visitorPlanStorage'
+import type { StoredMealPlan, VisitorPlan } from './visitorPlanStorage'
 
 export function MealPlanProvider({ children }: { children: ReactNode }) {
   const [initial] = useState(readVisitorPlan)
@@ -35,6 +41,26 @@ export function MealPlanProvider({ children }: { children: ReactNode }) {
     return product ? { ...rest, selectedProduct: product } : rest
   }))
   const setPreferences: Dispatch<SetStateAction<MealPreferences | null>> = (value) => updatePlan('preferences', value)
+  const setPlanningMode: Dispatch<SetStateAction<PlanningMode>> = (value) => updatePlan('planningMode', value)
+  const setMealPlanPreferences: Dispatch<SetStateAction<MealPlanPreferences>> = (value) => updatePlan('mealPlanPreferences', value)
+  const setMealPlan: Dispatch<SetStateAction<StoredMealPlan | null>> = (value) => updatePlan('mealPlan', value)
+  const swapMealPlanSlot = (slotId: string) => {
+    updatePlan('mealPlan', (current) => {
+      if (!current || current.alternatives.length === 0) return current
+      const targetIndex = current.slots.findIndex((slot) => slot.id === slotId)
+      if (targetIndex < 0) return current
+      const currentSlot = current.slots[targetIndex]
+      const [replacement, ...restAlternatives] = current.alternatives
+      const nextSlots = current.slots.map((slot, idx) =>
+        idx === targetIndex ? { ...slot, recipe: replacement } : slot,
+      )
+      return {
+        ...current,
+        slots: nextSlots,
+        alternatives: [...restAlternatives, currentSlot.recipe],
+      }
+    })
+  }
 
   const beginRequest = () => requestGenerationRef.current
   const isCurrentRequest = (generation: number) => requestGenerationRef.current === generation
@@ -51,7 +77,11 @@ export function MealPlanProvider({ children }: { children: ReactNode }) {
   return <MealPlanContext.Provider value={{
     suggestions, setSuggestions, selectedRecipe: plan.selectedRecipe, setSelectedRecipe,
     servings: plan.servings, setServings, groceries: plan.groceries, setGroceries, setSelectedProduct,
-    preferences: plan.preferences, setPreferences, storageNotice, clearRevision, clearData,
+    preferences: plan.preferences, setPreferences,
+    planningMode: plan.planningMode, setPlanningMode,
+    mealPlanPreferences: plan.mealPlanPreferences, setMealPlanPreferences,
+    mealPlan: plan.mealPlan, setMealPlan, swapMealPlanSlot,
+    storageNotice, clearRevision, clearData,
     beginRequest, isCurrentRequest,
   }}>{children}</MealPlanContext.Provider>
 }

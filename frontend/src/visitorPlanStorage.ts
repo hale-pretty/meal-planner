@@ -1,20 +1,46 @@
-import { isMealRecipe, type MealPreferences, type MealRecipe } from './api/mealSuggestions'
+import {
+  isMealRecipe,
+  type MealPlanPreferences,
+  type MealPlanSlot,
+  type MealPreferences,
+  type MealRecipe,
+  type PlanningMode,
+} from './api/mealSuggestions'
 import type { GroceryItem, GroceryStatus } from './groceries'
 
 export const VISITOR_PLAN_STORAGE_KEY = 'meal-planner.visitor-plan'
-export const VISITOR_PLAN_VERSION = 6
+export const VISITOR_PLAN_VERSION = 7
+
+export type StoredMealPlan = {
+  days: number
+  mealsPerDay: number
+  message: string
+  slots: MealPlanSlot[]
+  alternatives: MealRecipe[]
+}
 
 export type VisitorPlan = {
   preferences: MealPreferences | null
   selectedRecipe: MealRecipe | null
   servings: number | null
   groceries: GroceryItem[]
+  planningMode: PlanningMode
+  mealPlanPreferences: MealPlanPreferences
+  mealPlan: StoredMealPlan | null
 }
 
 export type StorageReadResult = { plan: VisitorPlan; notice: 'unavailable' | 'invalid' | null }
 
+export const defaultMealPlanPreferences: MealPlanPreferences = { days: 3, mealsPerDay: 2, cuisines: [] }
+
 export const emptyVisitorPlan: VisitorPlan = {
-  preferences: null, selectedRecipe: null, servings: null, groceries: [],
+  preferences: null,
+  selectedRecipe: null,
+  servings: null,
+  groceries: [],
+  planningMode: 'single',
+  mealPlanPreferences: defaultMealPlanPreferences,
+  mealPlan: null,
 }
 
 const VALID_GROCERY_UNITS = new Set(['g', 'ml', 'each'])
@@ -48,12 +74,44 @@ function isGroceries(value: unknown): value is GroceryItem[] {
       && typeof item.selectedProduct.productUrl === 'string' && item.selectedProduct.productUrl.startsWith('https://'))))
 }
 
+function isMealPlanPreferences(value: unknown): value is MealPlanPreferences {
+  return isRecord(value)
+    && Number.isInteger(value.days) && typeof value.days === 'number' && value.days >= 1 && value.days <= 7
+    && Number.isInteger(value.mealsPerDay) && typeof value.mealsPerDay === 'number' && value.mealsPerDay >= 1 && value.mealsPerDay <= 3
+    && (value.cuisines === undefined || (Array.isArray(value.cuisines) && value.cuisines.every((c) => typeof c === 'string')))
+}
+
+function isMealPlanSlot(value: unknown): value is MealPlanSlot {
+  return isRecord(value)
+    && typeof value.id === 'string' && value.id.length > 0
+    && Number.isInteger(value.day) && typeof value.day === 'number' && value.day >= 1 && value.day <= 7
+    && (value.mealType === 'breakfast' || value.mealType === 'lunch' || value.mealType === 'dinner')
+    && isMealRecipe(value.recipe)
+    && Number.isInteger(value.servings) && typeof value.servings === 'number' && value.servings >= 1 && value.servings <= 8
+}
+
+function isStoredMealPlan(value: unknown): value is StoredMealPlan {
+  return isRecord(value)
+    && Number.isInteger(value.days) && typeof value.days === 'number' && value.days >= 1 && value.days <= 7
+    && Number.isInteger(value.mealsPerDay) && typeof value.mealsPerDay === 'number' && value.mealsPerDay >= 1 && value.mealsPerDay <= 3
+    && typeof value.message === 'string'
+    && Array.isArray(value.slots) && value.slots.every(isMealPlanSlot)
+    && Array.isArray(value.alternatives) && value.alternatives.every(isMealRecipe)
+}
+
 export function isVisitorPlan(value: unknown): value is VisitorPlan {
-  return isRecord(value) && (value.preferences === null || isPreferences(value.preferences))
+  if (!isRecord(value)) return false
+  const hasValidMode = value.planningMode === undefined || value.planningMode === 'single' || value.planningMode === 'multi'
+  const hasValidPlanPrefs = value.mealPlanPreferences === undefined || isMealPlanPreferences(value.mealPlanPreferences)
+  const hasValidMealPlan = value.mealPlan === undefined || value.mealPlan === null || isStoredMealPlan(value.mealPlan)
+  return (value.preferences === null || isPreferences(value.preferences))
     && (value.selectedRecipe === null || isMealRecipe(value.selectedRecipe))
     && (value.servings === null || (Number.isInteger(value.servings) && typeof value.servings === 'number' && value.servings >= 1 && value.servings <= 8))
     && isGroceries(value.groceries)
-    && (value.selectedRecipe !== null || (value.servings === null && value.groceries.length === 0))
+    && hasValidMode
+    && hasValidPlanPrefs
+    && hasValidMealPlan
+    && (value.selectedRecipe !== null || value.mealPlan !== undefined && value.mealPlan !== null || (value.servings === null && value.groceries.length === 0))
 }
 
 export function readVisitorPlan(): StorageReadResult {
@@ -70,7 +128,17 @@ export function readVisitorPlan(): StorageReadResult {
     try { window.localStorage.removeItem(VISITOR_PLAN_STORAGE_KEY) } catch { /* Keep the app usable if cleanup is blocked. */ }
     return { plan: emptyVisitorPlan, notice: 'invalid' }
   }
-  return { plan: parsed.plan, notice: null }
+  return {
+    plan: {
+      ...emptyVisitorPlan,
+      ...parsed.plan,
+      mealPlanPreferences: {
+        ...defaultMealPlanPreferences,
+        ...parsed.plan.mealPlanPreferences,
+      },
+    },
+    notice: null,
+  }
 }
 
 export function writeVisitorPlan(plan: VisitorPlan): boolean {

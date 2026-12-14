@@ -21,7 +21,7 @@ const suggestions: MealSuggestionsResponse = {
 }
 
 function renderDetails(code: string, value: MealSuggestionsResponse | null = suggestions) {
-  return render(<MealPlanContext.Provider value={{ suggestions: value, setSuggestions: () => undefined, selectedRecipe: null, setSelectedRecipe: () => undefined, servings: null, setServings: () => undefined, groceries: [], setGroceries: () => undefined, setSelectedProduct: () => undefined, preferences: null, setPreferences: () => undefined, storageNotice: null, clearRevision: 0, clearData: () => undefined, beginRequest: () => 0, isCurrentRequest: () => true }}>
+  return render(<MealPlanContext.Provider value={{ suggestions: value, setSuggestions: () => undefined, selectedRecipe: null, setSelectedRecipe: () => undefined, servings: null, setServings: () => undefined, groceries: [], setGroceries: () => undefined, setSelectedProduct: () => undefined, preferences: null, setPreferences: () => undefined, planningMode: 'single', setPlanningMode: () => undefined, mealPlanPreferences: { days: 3, mealsPerDay: 2, cuisines: [] }, setMealPlanPreferences: () => undefined, mealPlan: null, setMealPlan: () => undefined, swapMealPlanSlot: () => undefined, storageNotice: null, clearRevision: 0, clearData: () => undefined, beginRequest: () => 0, isCurrentRequest: () => true }}>
     <MemoryRouter initialEntries={[`/recipes/${code}`]}>
       <Routes><Route path="/recipes/:recipeCode" element={<RecipeDetailsPage />} /><Route path="/" element={<p>Meal ideas</p>} /></Routes>
     </MemoryRouter>

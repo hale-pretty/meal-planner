@@ -4,6 +4,8 @@ export type ProductMatchRecipeContext = {
   cuisine: string
   servings: number
   diet?: string | null
+  mealCount?: number
+  planDays?: number
 }
 
 export type ProductMatchRequest = {
