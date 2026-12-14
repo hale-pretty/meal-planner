@@ -3,7 +3,6 @@ package ie.mealplanner.productmatches;
 import ie.mealplanner.api.FieldError;
 import ie.mealplanner.catalog.CatalogLibrary;
 import ie.mealplanner.catalog.Ingredient;
-import ie.mealplanner.catalog.PackUnit;
 import ie.mealplanner.catalog.Product;
 import ie.mealplanner.catalog.Retailer;
 import ie.mealplanner.productmatches.rag.RagProductMatcher;
@@ -12,9 +11,6 @@ import java.math.RoundingMode;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -56,21 +52,7 @@ public class ProductMatchesService {
                 .toList();
 
         if (ragMatcher != null && ragMatcher.hasEmbeddedProducts()) {
-            try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
-                List<CompletableFuture<ProductMatchesResponse.IngredientMatches>> futures = new java.util.ArrayList<>();
-                for (int i = 0; i < request.items().size(); i++) {
-                    ProductMatchesRequest.Item item = request.items().get(i);
-                    Ingredient ingredient = resolvedIngredients.get(i);
-                    PackUnit requestedUnit = PackUnit.valueOf(item.unit().trim().toUpperCase(Locale.ROOT));
-                    futures.add(CompletableFuture.supplyAsync(
-                            () -> new ProductMatchesResponse.IngredientMatches(
-                                    item.key(),
-                                    item.ingredientCode(),
-                                    ragMatcher.match(ingredient, item.quantity(), requestedUnit, targetRetailers)),
-                            executor));
-                }
-                return new ProductMatchesResponse(futures.stream().map(CompletableFuture::join).toList());
-            }
+            return ragMatcher.matchBasket(request, resolvedIngredients, targetRetailers);
         }
 
         return new ProductMatchesResponse(request.items().stream()

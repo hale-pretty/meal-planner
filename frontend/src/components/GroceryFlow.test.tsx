@@ -107,4 +107,44 @@ describe('grocery checklist flow', () => {
     await user.click(screen.getByRole('button', { name: 'Choose product' }))
     expect(screen.getByRole('button', { name: 'Selected ✓' })).toHaveAttribute('aria-pressed', 'true')
   })
+
+  it('sends recipe context, auto-preselects the #1 recommended product, and lets the user deselect it', async () => {
+    const user = userEvent.setup()
+    let capturedBody: Record<string, unknown> | null = null
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input)
+      if (url === '/api/v1/options') return new Response(JSON.stringify({ cuisines: [], mealTypes: [], diets: [], servings: { min: 1, max: 8 }, maxCookingTimeMinutes: [], ingredients: [], retailers: [{ code: 'dunnes', name: 'Dunnes' }, { code: 'tesco', name: 'Tesco' }], generationMode: 'sample', defaults: { cuisine: 'any', mealType: 'dinner', servings: 2, maxCookingTimeMinutes: 30, diet: 'none', excludedIngredientCodes: [], retailerCode: null } }), { status: 200 })
+      capturedBody = JSON.parse(String(init?.body)) as Record<string, unknown>
+      return new Response(JSON.stringify({
+        assistantNote: 'Dunnes Simply Better picked first for your potato soup.',
+        items: [{
+          key: 'potato\u0000Fresh\u0000mass',
+          ingredientCode: 'potato',
+          assistantReason: 'Dunnes Simply Better 1kg fits 1000g exactly.',
+          products: [
+            { retailerCode: 'dunnes', retailerName: 'Dunnes', name: 'Dunnes Stores Simply Better Irish Rooster Potatoes 1kg', productUrl: 'https://www.dunnesstoresgrocery.com/product/sb-potato-1kg', packLabel: '1000 g', packsNeeded: 1, manualCheckRequired: false, verifiedOn: '2026-12-12', recommended: true },
+            { retailerCode: 'tesco', retailerName: 'Tesco', name: 'Tesco Rooster Potatoes 1kg', productUrl: 'https://www.tesco.ie/products/potato-1kg', packLabel: '1000 g', packsNeeded: 1, manualCheckRequired: false, verifiedOn: '2026-12-12', recommended: false },
+          ],
+        }],
+      }), { status: 200 })
+    }))
+    render(<Harness />)
+    await user.click(screen.getByRole('button', { name: 'Create shopping list' }))
+    expect(await screen.findByText('Dunnes: Dunnes Stores Simply Better Irish Rooster Potatoes 1kg')).toBeInTheDocument()
+    expect(screen.getByText('Dunnes Simply Better picked first for your potato soup.')).toBeInTheDocument()
+    expect(screen.getByText('Dunnes Simply Better 1kg fits 1000g exactly.')).toBeInTheDocument()
+    expect(screen.getByText('Recommended')).toBeInTheDocument()
+    expect(capturedBody).toMatchObject({
+      recipe: { code: 'soup', name: 'Potato soup', cuisine: 'irish', servings: 2 },
+    })
+
+    // #1 recommended product is auto-preselected immediately
+    const selectedBtn = await screen.findByRole('button', { name: 'Selected ✓' })
+    expect(selectedBtn).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('region', { name: 'Purchases by retailer' })).toHaveTextContent('Dunnes Stores Simply Better Irish Rooster Potatoes 1kg')
+
+    // User can still manually deselect without auto-selection overriding their choice
+    await user.click(selectedBtn)
+    expect(screen.getAllByRole('button', { name: 'Choose product' })).toHaveLength(2)
+  })
 })

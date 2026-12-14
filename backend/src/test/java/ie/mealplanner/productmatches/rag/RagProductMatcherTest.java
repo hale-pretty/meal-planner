@@ -19,16 +19,31 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.client.MockRestServiceServer;
+import org.springframework.web.client.RestClient;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
 class RagProductMatcherTest {
     private static final ObjectMapper MAPPER = new ObjectMapper();
+    private static final Retailer ASIA_MARKET =
+            new Retailer("asia-market", "Asia Market", "https://www.asiamarket.ie");
     private static final Retailer DUNNES =
             new Retailer("dunnes", "Dunnes Stores", "https://www.dunnesstoresgrocery.com");
+    private static final Retailer TESCO =
+            new Retailer("tesco", "Tesco", "https://www.tesco.ie");
+
+    private static final Ingredient WHITE_MISO =
+            new Ingredient("white-miso-paste", "White miso paste", null, PackUnit.G, true, true);
+    private static final Ingredient BEEF_MINCE =
+            new Ingredient("beef-mince-raw", "Beef mince", "raw", PackUnit.G, false, false);
     private static final Ingredient PLANT_MAYO =
             new Ingredient("plant-based-mayonnaise", "Plant-based mayonnaise", null, PackUnit.G, true, true);
     private static final Ingredient GROUND_ALMONDS =
@@ -54,7 +69,7 @@ class RagProductMatcherTest {
     }
 
     @Test
-    void matchesSynonymsReturnsFullRankedListByRecipeQuantityAndCachesLlmDecisions(@TempDir Path tempDir) throws Exception {
+    void matchesWholeBasketInSingleLlmCallHonoringPreferencesPackFitAndSqliteCache(@TempDir Path tempDir) throws Exception {
         Path sqliteFile = tempDir.resolve("test-catalog.sqlite");
         QueryEmbedder mockEmbedder = RagProductMatcherTest::conceptVector;
 
@@ -73,71 +88,195 @@ class RagProductMatcherTest {
                     """);
             String ins = "INSERT INTO retailer_products VALUES (?, ?, ?, ?, '2026-12-12T00:00:00Z', ?)";
             try (PreparedStatement ps = conn.prepareStatement(ins)) {
-                insertRow(ps, "https://www.dunnesstoresgrocery.com/product/real-mayo-400g-id-1",
+                // Asian specialty: Miso across Asia Market + Tesco
+                insertRow(ps, "asia-market", "https://www.asiamarket.ie/hikari-white-miso-300g",
+                        "Hikari Organic White Miso Paste 300g", "Asian Pantry", mockEmbedder);
+                insertRow(ps, "tesco", "https://www.tesco.ie/products/itsu-miso-paste-100g",
+                        "Itsu White Miso Paste 100g", "World Foods", mockEmbedder);
+
+                // Everyday meat: Dunnes Simply Better 400g vs regular Dunnes 400g/800g vs Tesco 400g (needed: 500g)
+                insertRow(ps, "dunnes", "https://www.dunnesstoresgrocery.com/product/simply-better-beef-mince-400g-id-1",
+                        "Dunnes Stores Simply Better Irish Angus Beef Mince 400g", "Meat", mockEmbedder);
+                insertRow(ps, "dunnes", "https://www.dunnesstoresgrocery.com/product/dunnes-beef-mince-400g-id-2",
+                        "Dunnes Stores Irish Beef Mince 400g", "Meat", mockEmbedder);
+                insertRow(ps, "dunnes", "https://www.dunnesstoresgrocery.com/product/dunnes-beef-mince-800g-id-3",
+                        "Dunnes Stores Irish Beef Mince 800g", "Meat", mockEmbedder);
+                insertRow(ps, "tesco", "https://www.tesco.ie/products/tesco-irish-beef-mince-400g",
+                        "Tesco Irish Beef Mince 400g", "Meat", mockEmbedder);
+
+                // Synonym + false-positive filter: Plant-based mayo
+                insertRow(ps, "dunnes", "https://www.dunnesstoresgrocery.com/product/real-mayo-400g-id-4",
                         "Hellmann's Real Mayonnaise 400g", "Mayonnaise", mockEmbedder);
-                insertRow(ps, "https://www.dunnesstoresgrocery.com/product/plant-mayo-400g-id-2",
-                        "Hellmann's 100% Plant Based Mayo 400g", "Mayonnaise", mockEmbedder);
-                insertRow(ps, "https://www.dunnesstoresgrocery.com/product/vegan-garlic-mayo-270g-id-3",
+                insertRow(ps, "dunnes", "https://www.dunnesstoresgrocery.com/product/plant-mayo-270g-id-5",
+                        "Hellmann's 100% Plant Based Mayo 270g", "Mayonnaise", mockEmbedder);
+                insertRow(ps, "dunnes", "https://www.dunnesstoresgrocery.com/product/vegan-garlic-mayo-270g-id-6",
                         "Hellmann's Vegan Garlic Mayo 270g", "Mayonnaise", mockEmbedder);
-                insertRow(ps, "https://www.dunnesstoresgrocery.com/product/almond-clusters-34g-id-4",
-                        "Super Nature Almond Clusters 34g", "Snacks", mockEmbedder);
-                insertRow(ps, "https://www.dunnesstoresgrocery.com/product/ground-almonds-100g-id-5",
-                        "Dunnes Stores Baking at Home Ground Almonds 100g", "Baking", mockEmbedder);
-                insertRow(ps, "https://www.dunnesstoresgrocery.com/product/ground-almonds-200g-id-6",
-                        "Dunnes Stores My Family Favourites Ground Almonds 200g", "Baking", mockEmbedder);
-                insertRow(ps, "https://www.dunnesstoresgrocery.com/product/ground-almonds-500g-id-7",
-                        "Dunnes Stores Baking Ground Almonds 500g", "Baking", mockEmbedder);
             }
         }
 
         SqliteRetailerCatalog sqliteCatalog = new SqliteRetailerCatalog(sqliteFile, MAPPER);
         AtomicInteger llmCalls = new AtomicInteger();
+        AtomicReference<RagCulinarySelector.BasketPromptInput> capturedPrompt = new AtomicReference<>();
 
-        RagCulinarySelector mockSelector = (ing, candidates) -> {
+        RagCulinarySelector mockAssistant = prompt -> {
             llmCalls.incrementAndGet();
-            if ("plant-based-mayonnaise".equals(ing.code())) {
-                List<Integer> valid = candidates.stream()
-                        .filter(c -> c.product().title().contains("Plant Based Mayo"))
-                        .map(RagProductMatcher.RetrievedCandidate::index)
-                        .toList();
-                return new SqliteRetailerCatalog.CachedDecision(valid, "Plain plant-based mayo matches.");
-            }
-            List<Integer> valid = candidates.stream()
-                    .filter(c -> c.product().title().contains("Ground Almonds"))
-                    .map(RagProductMatcher.RetrievedCandidate::index)
-                    .toList();
-            return new SqliteRetailerCatalog.CachedDecision(valid, "All plain ground almond packs match.");
+            capturedPrompt.set(prompt);
+
+            var decisions = prompt.items().stream().map(item -> {
+                if ("white-miso-paste".equals(item.ingredient().code())) {
+                    String asiaId = findId(item, "asia-market", "Hikari Organic White Miso");
+                    String tescoId = findId(item, "tesco", "Itsu White Miso");
+                    return new SqliteRetailerCatalog.ItemDecision(
+                            item.key(), asiaId, List.of(tescoId), "Asia Market prioritized for white miso paste.");
+                }
+                if ("beef-mince-raw".equals(item.ingredient().code())) {
+                    String sb400 = findId(item, "dunnes", "Simply Better Irish Angus Beef Mince 400g");
+                    String reg400 = findId(item, "dunnes", "Dunnes Stores Irish Beef Mince 400g");
+                    String tesco400 = findId(item, "tesco", "Tesco Irish Beef Mince 400g");
+                    String reg800 = findId(item, "dunnes", "Dunnes Stores Irish Beef Mince 800g");
+                    return new SqliteRetailerCatalog.ItemDecision(
+                            item.key(),
+                            sb400,
+                            List.of(reg400, tesco400, reg800),
+                            "Dunnes Simply Better 400g is biggest pack <= 500g.");
+                }
+                String plantMayo = findId(item, "dunnes", "100% Plant Based Mayo");
+                return new SqliteRetailerCatalog.ItemDecision(
+                        item.key(), plantMayo, List.of(), "Plain vegan mayo synonym at Dunnes.");
+            }).toList();
+
+            return new SqliteRetailerCatalog.BasketDecision(
+                    "Asia Market selected for miso; Dunnes Simply Better & Dunnes selected for everyday items.",
+                    decisions);
         };
 
-        RagProductMatcher matcher = new RagProductMatcher(sqliteCatalog, mockEmbedder, mockSelector);
-        CatalogLibrary catalog = new CatalogLibrary(List.of(PLANT_MAYO, GROUND_ALMONDS), List.of(DUNNES), List.of());
+        RagProductMatcher matcher = new RagProductMatcher(sqliteCatalog, mockEmbedder, mockAssistant);
+        CatalogLibrary catalog = new CatalogLibrary(
+                List.of(WHITE_MISO, BEEF_MINCE, PLANT_MAYO),
+                List.of(DUNNES, TESCO, ASIA_MARKET),
+                List.of());
         ProductMatchesService service = new ProductMatchesService(catalog, Optional.of(matcher));
 
-        // 1. Recipe asks for 60g plant-based mayo AND 250g ground almonds
-        ProductMatchesResponse first = service.matches(new ProductMatchesRequest(List.of(
-                new ProductMatchesRequest.Item("k1", "plant-based-mayonnaise", new BigDecimal("60"), "G"),
-                new ProductMatchesRequest.Item("k2", "almonds-ground", new BigDecimal("250"), "G")), "dunnes"));
+        var recipeCtx = new ProductMatchesRequest.RecipeContext(
+                "miso-burger", "Miso glaze burger", "japanese", 2, null);
+        var request = new ProductMatchesRequest(
+                List.of(
+                        new ProductMatchesRequest.Item("k-miso", "white-miso-paste", new BigDecimal("60"), "G", "for glaze"),
+                        new ProductMatchesRequest.Item("k-beef", "beef-mince-raw", new BigDecimal("500"), "G", "for patties"),
+                        new ProductMatchesRequest.Item("k-mayo", "plant-based-mayonnaise", new BigDecimal("60"), "G", null)),
+                null,
+                recipeCtx,
+                null);
 
-        assertThat(llmCalls.get()).isEqualTo(2);
-        assertThat(first.items().get(0).products())
-                .extracting(ProductMatchesResponse.ProductMatch::name)
-                .containsExactly("Hellmann's 100% Plant Based Mayo 400g");
+        ProductMatchesResponse first = service.matches(request);
 
-        // For 250g requestedQuantity: 200g is biggest pack <= 250g (ranked #1, 2 packs), then 100g (3 packs), then 500g (1 pack)
-        assertThat(first.items().get(1).products())
-                .extracting(ProductMatchesResponse.ProductMatch::packLabel)
-                .containsExactly("200 g", "100 g", "500 g");
-        assertThat(first.items().get(1).products())
-                .extracting(ProductMatchesResponse.ProductMatch::packsNeeded)
-                .containsExactly(2L, 3L, 1L);
+        // Exactly 1 LLM call for the entire 3-ingredient × 3-store basket!
+        assertThat(llmCalls.get()).isEqualTo(1);
+        assertThat(capturedPrompt.get().recipe()).isEqualTo(recipeCtx);
+        assertThat(capturedPrompt.get().shopperPreference())
+                .contains("Asia Market")
+                .contains("Dunnes Stores Simply Better")
+                .contains("packQty <= neededQuantity");
 
-        // 2. Second request for 25g ground almonds hits rag_cache (0 extra LLM calls) and orders [100g, 200g, 500g]!
-        ProductMatchesResponse second = service.matches(new ProductMatchesRequest(List.of(
-                new ProductMatchesRequest.Item("k2", "almonds-ground", new BigDecimal("25"), "G")), "dunnes"));
-        assertThat(llmCalls.get()).isEqualTo(2);
-        assertThat(second.items().get(0).products())
-                .extracting(ProductMatchesResponse.ProductMatch::packLabel)
-                .containsExactly("100 g", "200 g", "500 g");
+        // Verify pre-computed pack/leftover math passed to LLM for 500g beef mince
+        RagCulinarySelector.BasketItemInput beefPromptItem = capturedPrompt.get().items().get(1);
+        assertThat(beefPromptItem.note()).isEqualTo("for patties");
+        RagCulinarySelector.BasketCandidate sbCand = beefPromptItem.candidates().stream()
+                .filter(c -> c.product().title().contains("Simply Better"))
+                .findFirst()
+                .orElseThrow();
+        assertThat(sbCand.fitsUnderNeeded()).isTrue();
+        assertThat(sbCand.packsNeeded()).isEqualTo(2L);
+        assertThat(sbCand.leftoverQuantity()).isEqualByComparingTo("300");
+
+        RagCulinarySelector.BasketCandidate big800Cand = beefPromptItem.candidates().stream()
+                .filter(c -> c.product().title().contains("800g"))
+                .findFirst()
+                .orElseThrow();
+        assertThat(big800Cand.fitsUnderNeeded()).isFalse();
+        assertThat(big800Cand.packsNeeded()).isEqualTo(1L);
+        assertThat(big800Cand.leftoverQuantity()).isEqualByComparingTo("300");
+
+        // Verify response preserves exact LLM Shopping Assistant ranking and recommended flags
+        assertThat(first.assistantNote()).contains("Asia Market selected for miso");
+
+        ProductMatchesResponse.IngredientMatches misoMatches = first.items().get(0);
+        assertThat(misoMatches.assistantReason()).isEqualTo("Asia Market prioritized for white miso paste.");
+        assertThat(misoMatches.products()).extracting(ProductMatchesResponse.ProductMatch::retailerCode)
+                .containsExactly("asia-market", "tesco");
+        assertThat(misoMatches.products()).extracting(ProductMatchesResponse.ProductMatch::recommended)
+                .containsExactly(true, false);
+
+        ProductMatchesResponse.IngredientMatches beefMatches = first.items().get(1);
+        assertThat(beefMatches.products()).extracting(ProductMatchesResponse.ProductMatch::name)
+                .containsExactly(
+                        "Dunnes Stores Simply Better Irish Angus Beef Mince 400g",
+                        "Dunnes Stores Irish Beef Mince 400g",
+                        "Tesco Irish Beef Mince 400g",
+                        "Dunnes Stores Irish Beef Mince 800g");
+        assertThat(beefMatches.products()).extracting(ProductMatchesResponse.ProductMatch::recommended)
+                .containsExactly(true, false, false, false);
+        assertThat(beefMatches.products().getFirst().packsNeeded()).isEqualTo(2L);
+
+        ProductMatchesResponse.IngredientMatches mayoMatches = first.items().get(2);
+        assertThat(mayoMatches.products()).extracting(ProductMatchesResponse.ProductMatch::name)
+                .containsExactly("Hellmann's 100% Plant Based Mayo 270g");
+        assertThat(mayoMatches.products().getFirst().recommended()).isTrue();
+
+        // Repeat request against a brand-new SqliteRetailerCatalog instance -> hits SQLite rag_basket_cache (0 LLM calls)
+        SqliteRetailerCatalog reloadedSqlite = new SqliteRetailerCatalog(sqliteFile, MAPPER);
+        ProductMatchesService reloadedService = new ProductMatchesService(
+                catalog,
+                Optional.of(new RagProductMatcher(reloadedSqlite, mockEmbedder, mockAssistant)));
+        ProductMatchesResponse cached = reloadedService.matches(request);
+        assertThat(llmCalls.get()).isEqualTo(1);
+        assertThat(cached).isEqualTo(first);
+    }
+
+    @Test
+    void chatCompletionsSelectorSanitizesUnknownAndDuplicateCandidateIds() {
+        RestClient.Builder builder = RestClient.builder().baseUrl("https://api.deepseek.com");
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+        server.expect(requestTo("https://api.deepseek.com/chat/completions"))
+                .andRespond(withSuccess("""
+                        {
+                          "choices": [{
+                            "message": {
+                              "content": "{\\"assistantNote\\":\\"Picked Dunnes\\",\\"items\\":[{\\"key\\":\\"k1\\",\\"recommendedId\\":\\"c1\\",\\"alternativeIds\\":[\\"c1\\",\\"c99\\",\\"c0\\"],\\"reason\\":\\"Simply Better first.\\"}]}"
+                            }
+                          }]
+                        }
+                        """, MediaType.APPLICATION_JSON));
+
+        ChatCompletionsCulinarySelector selector =
+                new ChatCompletionsCulinarySelector(builder.build(), MAPPER, "deepseek-chat");
+
+        var c0 = new RagCulinarySelector.BasketCandidate(
+                "c0",
+                DUNNES,
+                new SqliteRetailerCatalog.EmbeddedProduct("dunnes", "https://www.dunnesstoresgrocery.com/p0", "Dunnes Mayo 400g", "Sauces", java.time.LocalDate.now(), new float[]{1f}),
+                new ProductPackParser.ParsedPack(new BigDecimal("400"), PackUnit.G, "400 g"),
+                1L, false, new BigDecimal("340"), 0.9);
+        var c1 = new RagCulinarySelector.BasketCandidate(
+                "c1",
+                DUNNES,
+                new SqliteRetailerCatalog.EmbeddedProduct("dunnes", "https://www.dunnesstoresgrocery.com/p1", "Dunnes Simply Better Mayo 250g", "Sauces", java.time.LocalDate.now(), new float[]{1f}),
+                new ProductPackParser.ParsedPack(new BigDecimal("250"), PackUnit.G, "250 g"),
+                1L, false, new BigDecimal("190"), 0.92);
+
+        SqliteRetailerCatalog.BasketDecision decision = selector.selectForBasket(new RagCulinarySelector.BasketPromptInput(
+                null,
+                RagCulinarySelector.DEFAULT_SHOPPER_PREFERENCE,
+                List.of(new RagCulinarySelector.BasketItemInput(
+                        "k1", PLANT_MAYO, new BigDecimal("60"), PackUnit.G, null, List.of(c0, c1)))));
+
+        server.verify();
+        assertThat(decision.assistantNote()).isEqualTo("Picked Dunnes");
+        assertThat(decision.items()).singleElement().satisfies(item -> {
+            assertThat(item.recommendedId()).isEqualTo("c1");
+            assertThat(item.alternativeIds()).containsExactly("c0");
+            assertThat(item.reason()).isEqualTo("Simply Better first.");
+        });
     }
 
     @Test
@@ -151,7 +290,7 @@ class RagProductMatcherTest {
             RagProductMatcher matcher = new RagProductMatcher(
                     sqliteCatalog,
                     embedder,
-                    (ing, cands) -> new SqliteRetailerCatalog.CachedDecision(List.of(), "test"));
+                    prompt -> new SqliteRetailerCatalog.BasketDecision(null, List.of()));
 
             float[] vec = embedder.embedIngredient(GROUND_ALMONDS);
             assertThat(vec).hasSize(384);
@@ -177,9 +316,22 @@ class RagProductMatcherTest {
         }
     }
 
+    private static String findId(RagCulinarySelector.BasketItemInput item, String store, String titleFragment) {
+        return item.candidates().stream()
+                .filter(c -> c.retailer().code().equals(store) && c.product().title().contains(titleFragment))
+                .map(RagCulinarySelector.BasketCandidate::id)
+                .findFirst()
+                .orElseThrow();
+    }
+
     private static void insertRow(
-            PreparedStatement ps, String url, String title, String category, QueryEmbedder embedder) throws Exception {
-        ps.setString(1, "dunnes");
+            PreparedStatement ps,
+            String retailerCode,
+            String url,
+            String title,
+            String category,
+            QueryEmbedder embedder) throws Exception {
+        ps.setString(1, retailerCode);
         ps.setString(2, url);
         ps.setString(3, title);
         ps.setString(4, category);
@@ -190,12 +342,13 @@ class RagProductMatcherTest {
     private static float[] conceptVector(String raw) {
         String t = raw.toLowerCase(Locale.ROOT);
         float[] v = new float[] {
+                t.contains("miso") ? 1f : 0f,
+                (t.contains("beef") || t.contains("mince")) ? 1f : 0f,
                 (t.contains("mayo") || t.contains("mayonnaise")) ? 1f : 0f,
                 (t.contains("vegan") || t.contains("plant")) ? 1f : 0f,
                 t.contains("garlic") ? 0.8f : 0f,
                 t.contains("almond") ? 1f : 0f,
-                t.contains("ground") ? 0.9f : 0f,
-                t.contains("cluster") ? 0.9f : 0f
+                t.contains("ground") ? 0.9f : 0f
         };
         double norm = 0;
         for (float x : v) norm += x * x;

@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useMealPlan } from '../useMealPlan'
 import type { GroceryStatus, SelectedProduct } from '../groceries'
@@ -18,21 +18,72 @@ function purchasePacks(product: ProductMatch | undefined, selected: SelectedProd
 }
 
 export default function GroceriesPage() {
-  const { selectedRecipe, servings, groceries, setGroceries, setSelectedProduct } = useMealPlan()
+  const { selectedRecipe, servings, preferences, groceries, setGroceries, setSelectedProduct } = useMealPlan()
   const [retailerFilter, setRetailerFilter] = useState('')
   const [cartStatus, setCartStatus] = useState<string | null>(null)
   const [cartBusy, setCartBusy] = useState(false)
   const [packDrafts, setPackDrafts] = useState<Record<string, string>>({})
+  const autoSelectedRef = useRef<Set<string>>(new Set())
   const retailerCode = retailerFilter || null
+  const displayServings = selectedRecipe ? (servings ?? selectedRecipe.servings) : null
+  const recipeDiet = preferences?.diet && preferences.diet !== 'none'
+    ? preferences.diet
+    : selectedRecipe?.dietLabels[0] ?? null
+  const recipeContext = selectedRecipe && displayServings !== null
+    ? {
+        code: selectedRecipe.code,
+        name: selectedRecipe.name,
+        cuisine: selectedRecipe.cuisine,
+        servings: displayServings,
+        ...(recipeDiet ? { diet: recipeDiet } : {}),
+      }
+    : null
   const options = useQuery({ queryKey: ['options'], queryFn: ({ signal }) => fetchOptions(signal), retry: false, staleTime: 5 * 60 * 1000 })
-  const items = groceries.filter((item) => item.status === 'needed').map(({ key, code, quantity, unit }) => ({ key, ingredientCode: code, quantity, unit }))
+  const items = groceries.filter((item) => item.status === 'needed').map((item) => {
+    const note = item.note
+      ?? selectedRecipe?.ingredients.find((ing) => ing.code === item.code && (ing.form ?? null) === (item.form ?? null))?.note
+      ?? null
+    return {
+      key: item.key,
+      ingredientCode: item.code,
+      quantity: item.quantity,
+      unit: item.unit,
+      ...(note ? { note } : {}),
+    }
+  })
   const matches = useQuery({
-    queryKey: ['product-matches', items],
-    queryFn: ({ signal }) => fetchProductMatches({ items, retailerCode: null }, signal),
+    queryKey: ['product-matches', items, recipeContext],
+    queryFn: ({ signal }) => fetchProductMatches({
+      items,
+      retailerCode: null,
+      ...(recipeContext ? { recipe: recipeContext } : {}),
+    }, signal),
     enabled: items.length > 0,
     retry: false,
   })
+
+  useEffect(() => {
+    if (!matches.data) return
+    const byKey = new Map(matches.data.items.map((entry) => [entry.key, entry.products]))
+    for (const grocery of groceries) {
+      const autoKey = `${selectedRecipe?.code ?? ''}\u0000${grocery.key}`
+      if (grocery.status !== 'needed') continue
+      if (grocery.selectedProduct) {
+        autoSelectedRef.current.add(autoKey)
+        continue
+      }
+      if (autoSelectedRef.current.has(autoKey)) continue
+      const candidates = byKey.get(grocery.key) ?? []
+      const recommended = candidates.find((p) => p.recommended === true && (p.packsNeeded === null || validPacks(p.packsNeeded)))
+      if (recommended) {
+        autoSelectedRef.current.add(autoKey)
+        setSelectedProduct(grocery.key, { retailerCode: recommended.retailerCode, productUrl: recommended.productUrl })
+      }
+    }
+  }, [matches.data, groceries, selectedRecipe?.code, setSelectedProduct])
+
   const matchesByKey = new Map((matches.data?.items ?? []).map((item) => [item.key, item.products]))
+  const reasonsByKey = new Map((matches.data?.items ?? []).map((item) => [item.key, item.assistantReason ?? null]))
   const purchases = groceries.filter(g => g.status === 'needed').map(grocery => {
     const product = (matchesByKey.get(grocery.key) ?? []).find(p => p.productUrl === grocery.selectedProduct?.productUrl && p.retailerCode === grocery.selectedProduct?.retailerCode)
     const packs = purchasePacks(product, grocery.selectedProduct, product ? packDrafts[packDraftKey(grocery.key, product)] : undefined)
@@ -93,7 +144,6 @@ export default function GroceriesPage() {
     }
   }
   const updateStatus = (key: string, status: GroceryStatus) => setGroceries((items) => items.map((item) => item.key === key ? { ...item, status: item.status === status ? 'needed' : status } : item))
-  const displayServings = selectedRecipe ? (servings ?? selectedRecipe.servings) : null
   return <section className="grocery-page">
     <Link to={selectedRecipe ? `/recipes/${selectedRecipe.code}` : '/'} className="back-link">← {selectedRecipe ? 'Back to recipe' : 'Back to meal ideas'}</Link>
     <div className="grocery-heading"><div><p className="eyebrow">BUY WHAT YOU NEED</p><h1 className="page-title">Shopping list</h1>
@@ -110,6 +160,7 @@ export default function GroceriesPage() {
           {(options.data?.retailers ?? []).map((retailer) => <option key={retailer.code} value={retailer.code}>{retailer.name}</option>)}
         </select>
       </div>
+      {matches.data?.assistantNote && <p className="mt-4 rounded-xl bg-orange-wash px-4 py-3 text-sm text-ink">{matches.data.assistantNote}</p>}
       {matches.data && cartStores.map(code => {
         const name = cartRetailers[code]
         const payload = payloadFor(code)
@@ -142,6 +193,7 @@ export default function GroceriesPage() {
           <button type="button" aria-pressed={item.status === 'have-it'} onClick={() => updateStatus(item.key, 'have-it')} className="have-it-button">{item.status === 'have-it' ? 'Have it ✓' : 'Have it'}</button>
         </div>
         {item.status === 'needed' && matches.data && <div className="mt-3 space-y-3">
+          {reasonsByKey.get(item.key) && <p className="text-xs text-muted">{reasonsByKey.get(item.key)}</p>}
           {(matchesByKey.get(item.key) ?? []).filter(p => !retailerCode || p.retailerCode === retailerCode).length === 0
             ? <p className="text-sm text-muted">No reviewed product matches this store filter. Try all supported retailers; if a product is unavailable, check another store before shopping.</p>
             : (matchesByKey.get(item.key) ?? []).filter(p => !retailerCode || p.retailerCode === retailerCode).map((product) => {
@@ -151,7 +203,10 @@ export default function GroceriesPage() {
               const effectivePacks = purchasePacks(product, item.selectedProduct, draft)
               const invalidDraft = draft !== undefined && draft.trim() !== '' && !validPacks(Number(draft))
               return <article key={product.productUrl} className={`product-card${selected ? ' is-selected' : ''}`}>
-                <p className="font-semibold text-ink">{product.retailerName}: {product.name}</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-semibold text-ink">{product.retailerName}: {product.name}</p>
+                  {product.recommended && <Badge sage>Recommended</Badge>}
+                </div>
                 <p className="mt-1 text-sm text-muted">{product.packLabel}{product.packsNeeded !== null ? ` · ${product.packsNeeded} pack${product.packsNeeded === 1 ? '' : 's'} needed` : selected && effectivePacks === null ? ' · Check pack count' : ` · ${selected ? effectivePacks : 1} ${selected && effectivePacks !== 1 ? 'packs' : 'pack'}${!selected || item.selectedProduct?.confirmedPacks === undefined ? ' by default' : ''}`}</p>
                 <p className="mt-1 text-xs text-muted">Product link checked {product.verifiedOn}</p>
                 {product.manualCheckRequired && <p className="mt-2 text-sm text-amber-900">This item is sold loose without a fixed pack weight. We start with 1 pack; adjust it if needed.</p>}

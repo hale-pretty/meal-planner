@@ -3,6 +3,7 @@ package ie.mealplanner.productmatches.rag;
 import ie.mealplanner.catalog.Ingredient;
 import ie.mealplanner.catalog.PackUnit;
 import ie.mealplanner.catalog.Retailer;
+import ie.mealplanner.productmatches.ProductMatchesRequest;
 import ie.mealplanner.productmatches.ProductMatchesResponse;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -11,8 +12,10 @@ import java.security.MessageDigest;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HexFormat;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.HexFormat;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -24,27 +27,24 @@ import java.util.concurrent.Executors;
 import java.util.regex.Pattern;
 
 /**
- * Hybrid RAG product matcher:
- *   1. Exact-unit deterministic pack pre-filter (kg->G, L->ML, EACH)
- *   2. Cosine vector similarity + core-stem overlap Top-K retrieval (~2 ms over 18k rows)
- *   3. Grounded LLM culinary filter (cached in SQLite rag_cache)
- *   4. Returns ALL suitable products ranked by recipe-quantity pack fit (biggest pack <= requestedQuantity)
+ * Single-call Holistic RAG Shopping Assistant matcher:
+ *   1. Exact-unit deterministic pack pre-filter (kg->G, L->ML, EACH) + cosine similarity Top-K per store (~10 ms)
+ *   2. Exact pack/leftover arithmetic pre-computed in Java for every candidate
+ *   3. 1 single whole-basket LLM Shopping Assistant call (cached in SQLite rag_basket_cache)
+ *   4. Preserves LLM preference-ranked order (#1 recommended=true pick first, followed by alternatives)
  */
 public class RagProductMatcher {
-    private static final String PROMPT_VERSION = "java-rag-v1";
-    private static final int DEFAULT_TOP_K = 20;
+    private static final String PROMPT_VERSION = "java-rag-assistant-v3";
+    private static final int DEFAULT_TOP_K_PER_STORE = 15;
     private static final Set<String> STOP_MODIFIERS =
             Set.of("fresh", "raw", "dry", "dried", "plain", "solid", "whole", "fine", "in", "and");
     private static final Pattern NON_ALNUM = Pattern.compile("[^a-z0-9]+");
-    private static final Pattern TESCO_EVERYDAY = Pattern.compile("(?i)^tesco(?!\\s+finest\\b)\\b.*");
-    private static final Pattern TESCO_ANY = Pattern.compile("(?i)^tesco\\b.*");
-    private static final Pattern DUNNES_EVERYDAY = Pattern.compile("(?i)^dunnes(?:\\s+stores)?(?!\\s+simply\\s+better\\b)\\b.*");
-    private static final Pattern DUNNES_ANY = Pattern.compile("(?i)^dunnes\\b.*");
 
     private final SqliteRetailerCatalog sqliteCatalog;
     private final QueryEmbedder queryEmbedder;
     private final RagCulinarySelector culinarySelector;
-    private final int topK;
+    private final String defaultShopperPreference;
+    private final int topKPerStore;
     private final Map<String, float[]> ingredientVectorCache = new ConcurrentHashMap<>();
 
     public record RetrievedCandidate(
@@ -53,132 +53,207 @@ public class RagProductMatcher {
             ProductPackParser.ParsedPack pack,
             double score) { }
 
-    private record ApprovedCandidate(
-            SqliteRetailerCatalog.EmbeddedProduct product,
-            ProductPackParser.ParsedPack pack,
-            int llmOrder) { }
-
     public RagProductMatcher(
             SqliteRetailerCatalog sqliteCatalog,
             QueryEmbedder queryEmbedder,
             RagCulinarySelector culinarySelector) {
-        this(sqliteCatalog, queryEmbedder, culinarySelector, DEFAULT_TOP_K);
+        this(sqliteCatalog, queryEmbedder, culinarySelector,
+                RagCulinarySelector.DEFAULT_SHOPPER_PREFERENCE, DEFAULT_TOP_K_PER_STORE);
     }
 
     public RagProductMatcher(
             SqliteRetailerCatalog sqliteCatalog,
             QueryEmbedder queryEmbedder,
             RagCulinarySelector culinarySelector,
-            int topK) {
+            int topKPerStore) {
+        this(sqliteCatalog, queryEmbedder, culinarySelector,
+                RagCulinarySelector.DEFAULT_SHOPPER_PREFERENCE, topKPerStore);
+    }
+
+    public RagProductMatcher(
+            SqliteRetailerCatalog sqliteCatalog,
+            QueryEmbedder queryEmbedder,
+            RagCulinarySelector culinarySelector,
+            String defaultShopperPreference,
+            int topKPerStore) {
         this.sqliteCatalog = sqliteCatalog;
         this.queryEmbedder = queryEmbedder;
         this.culinarySelector = culinarySelector;
-        this.topK = topK;
+        this.defaultShopperPreference = (defaultShopperPreference == null || defaultShopperPreference.isBlank())
+                ? RagCulinarySelector.DEFAULT_SHOPPER_PREFERENCE
+                : defaultShopperPreference.trim();
+        this.topKPerStore = topKPerStore;
     }
 
     public boolean hasEmbeddedProducts() {
         return sqliteCatalog.totalEmbeddedProducts() > 0;
     }
 
-    public List<ProductMatchesResponse.ProductMatch> match(
-            Ingredient ingredient,
-            BigDecimal requestedQuantity,
-            PackUnit requestedUnit,
-            List<Retailer> retailers) {
-        if (retailers.isEmpty() || !hasEmbeddedProducts()) {
-            return List.of();
+    public ProductMatchesResponse matchBasket(
+            ProductMatchesRequest request,
+            List<Ingredient> resolvedIngredients,
+            List<Retailer> targetRetailers) {
+        if (request.items().isEmpty()) {
+            return new ProductMatchesResponse(List.of());
         }
-        float[] queryVector = ingredientVectorCache.computeIfAbsent(
-                ingredient.code(), k -> queryEmbedder.embedIngredient(ingredient));
-        List<String> coreStems = coreStems(ingredient);
+        if (targetRetailers.isEmpty() || !hasEmbeddedProducts()) {
+            return new ProductMatchesResponse(request.items().stream()
+                    .map(i -> new ProductMatchesResponse.IngredientMatches(i.key(), i.ingredientCode(), List.of()))
+                    .toList());
+        }
 
-        List<ProductMatchesResponse.ProductMatch> results = new ArrayList<>();
-        Set<String> seenUrls = new HashSet<>();
+        String activePreference = (request.shopperPreference() != null && !request.shopperPreference().isBlank())
+                ? request.shopperPreference().trim()
+                : defaultShopperPreference;
 
-        List<List<ProductMatchesResponse.ProductMatch>> perStore;
+        // Stage 1: Fast local vector retrieval + exact pack/leftover math across all items in parallel
+        List<RagCulinarySelector.BasketItemInput> itemInputs;
         try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
-            List<CompletableFuture<List<ProductMatchesResponse.ProductMatch>>> futures = retailers.stream()
-                    .map(retailer -> CompletableFuture.supplyAsync(
-                            () -> matchSingleRetailer(ingredient, requestedQuantity, requestedUnit, retailer, queryVector, coreStems),
-                            executor))
-                    .toList();
-            perStore = futures.stream().map(CompletableFuture::join).toList();
-        }
-
-        for (List<ProductMatchesResponse.ProductMatch> storeMatches : perStore) {
-            for (ProductMatchesResponse.ProductMatch pm : storeMatches) {
-                if (seenUrls.add(pm.retailerCode() + "\u0000" + pm.productUrl())) {
-                    results.add(pm);
-                }
+            List<CompletableFuture<RagCulinarySelector.BasketItemInput>> futures = new ArrayList<>();
+            for (int i = 0; i < request.items().size(); i++) {
+                ProductMatchesRequest.Item item = request.items().get(i);
+                Ingredient ingredient = resolvedIngredients.get(i);
+                PackUnit requestedUnit = PackUnit.valueOf(item.unit().trim().toUpperCase(Locale.ROOT));
+                futures.add(CompletableFuture.supplyAsync(
+                        () -> retrieveCandidatesForItem(item, ingredient, requestedUnit, targetRetailers),
+                        executor));
             }
+            itemInputs = futures.stream().map(CompletableFuture::join).toList();
         }
 
-        return List.copyOf(results);
-    }
-
-    private List<ProductMatchesResponse.ProductMatch> matchSingleRetailer(
-            Ingredient ingredient,
-            BigDecimal requestedQuantity,
-            PackUnit requestedUnit,
-            Retailer retailer,
-            float[] queryVector,
-            List<String> coreStems) {
-        List<SqliteRetailerCatalog.EmbeddedProduct> storeProducts =
-                sqliteCatalog.productsForRetailer(retailer.code());
-        if (storeProducts.isEmpty()) {
-            return List.of();
+        boolean anyCandidates = itemInputs.stream().anyMatch(item -> !item.candidates().isEmpty());
+        if (!anyCandidates) {
+            return new ProductMatchesResponse(request.items().stream()
+                    .map(i -> new ProductMatchesResponse.IngredientMatches(i.key(), i.ingredientCode(), List.of()))
+                    .toList());
         }
 
-        List<RetrievedCandidate> shortlist = retrieveTopCandidates(
-                storeProducts, requestedUnit, queryVector, coreStems);
-        if (shortlist.isEmpty()) {
-            return List.of();
-        }
-
-        String hash = hashShortlist(ingredient, requestedUnit, shortlist);
-        SqliteRetailerCatalog.CachedDecision decision = sqliteCatalog
-                .getCachedDecision(ingredient.code(), retailer.code(), hash)
+        // Stage 2: 1 single whole-basket cache lookup or 1 single LLM Shopping Assistant call
+        var promptInput = new RagCulinarySelector.BasketPromptInput(request.recipe(), activePreference, itemInputs);
+        String basketHash = hashBasket(promptInput);
+        SqliteRetailerCatalog.BasketDecision decision = sqliteCatalog
+                .getCachedBasketDecision(basketHash)
                 .orElseGet(() -> {
-                    var fresh = culinarySelector.selectValidCandidates(ingredient, shortlist);
-                    sqliteCatalog.putCachedDecision(ingredient.code(), retailer.code(), hash, fresh);
+                    var fresh = culinarySelector.selectForBasket(promptInput);
+                    sqliteCatalog.putCachedBasketDecision(basketHash, fresh);
                     return fresh;
                 });
 
-        List<ApprovedCandidate> approved = new ArrayList<>();
-        List<Integer> indices = decision.validIndices();
-        for (int order = 0; order < indices.size(); order++) {
-            int idx = indices.get(order);
-            if (idx >= 0 && idx < shortlist.size()) {
-                RetrievedCandidate cand = shortlist.get(idx);
-                approved.add(new ApprovedCandidate(cand.product(), cand.pack(), order));
+        // Stage 3: Build response preserving exact LLM preference-ranked order (#1 recommended first)
+        Map<String, SqliteRetailerCatalog.ItemDecision> decisionByKey = new HashMap<>();
+        if (decision.items() != null) {
+            for (SqliteRetailerCatalog.ItemDecision d : decision.items()) {
+                decisionByKey.put(d.key(), d);
             }
         }
 
-        approved.sort((a, b) -> compareApproved(retailer.code(), a, b, requestedQuantity));
+        List<ProductMatchesResponse.IngredientMatches> outItems = new ArrayList<>(itemInputs.size());
+        for (RagCulinarySelector.BasketItemInput itemInput : itemInputs) {
+            SqliteRetailerCatalog.ItemDecision itemDecision = decisionByKey.get(itemInput.key());
+            Map<String, RagCulinarySelector.BasketCandidate> candById = new LinkedHashMap<>();
+            for (RagCulinarySelector.BasketCandidate c : itemInput.candidates()) {
+                candById.put(c.id(), c);
+            }
 
-        List<ProductMatchesResponse.ProductMatch> storeResults = new ArrayList<>(approved.size());
-        Set<String> storeSeen = new HashSet<>();
-        for (ApprovedCandidate entry : approved) {
-            if (!storeSeen.add(entry.product().productUrl())) {
+            List<ProductMatchesResponse.ProductMatch> matches = new ArrayList<>();
+            Set<String> seenStoreUrls = new HashSet<>();
+
+            if (itemDecision != null) {
+                if (itemDecision.recommendedId() != null) {
+                    RagCulinarySelector.BasketCandidate rec = candById.get(itemDecision.recommendedId());
+                    if (rec != null && seenStoreUrls.add(rec.retailer().code() + "\u0000" + rec.product().productUrl())) {
+                        matches.add(toProductMatch(rec, true));
+                    }
+                }
+                if (itemDecision.alternativeIds() != null) {
+                    for (String altId : itemDecision.alternativeIds()) {
+                        RagCulinarySelector.BasketCandidate alt = candById.get(altId);
+                        if (alt != null && seenStoreUrls.add(alt.retailer().code() + "\u0000" + alt.product().productUrl())) {
+                            matches.add(toProductMatch(alt, false));
+                        }
+                    }
+                }
+            }
+
+            String reason = (!matches.isEmpty() && itemDecision != null) ? itemDecision.reason() : null;
+            outItems.add(new ProductMatchesResponse.IngredientMatches(
+                    itemInput.key(),
+                    itemInput.ingredient().code(),
+                    List.copyOf(matches),
+                    reason));
+        }
+
+        return new ProductMatchesResponse(List.copyOf(outItems), decision.assistantNote());
+    }
+
+    private RagCulinarySelector.BasketItemInput retrieveCandidatesForItem(
+            ProductMatchesRequest.Item item,
+            Ingredient ingredient,
+            PackUnit requestedUnit,
+            List<Retailer> targetRetailers) {
+        float[] queryVector = ingredientVectorCache.computeIfAbsent(
+                ingredient.code(), k -> queryEmbedder.embedIngredient(ingredient));
+        List<String> coreStems = coreStems(ingredient);
+        BigDecimal neededQty = cleanDecimal(item.quantity());
+
+        List<RagCulinarySelector.BasketCandidate> merged = new ArrayList<>();
+        int nextId = 0;
+
+        for (Retailer retailer : targetRetailers) {
+            List<SqliteRetailerCatalog.EmbeddedProduct> storeProducts =
+                    sqliteCatalog.productsForRetailer(retailer.code());
+            if (storeProducts.isEmpty()) {
                 continue;
             }
-            BigDecimal packQty = entry.pack().packQuantity();
-            PackUnit packUnit = entry.pack().packUnit();
-            boolean compatible = packQty != null && packUnit == requestedUnit;
-            Long packsNeeded = compatible
-                    ? requestedQuantity.divide(packQty, 0, RoundingMode.CEILING).longValueExact()
-                    : null;
-            storeResults.add(new ProductMatchesResponse.ProductMatch(
-                    retailer.code(),
-                    retailer.name(),
-                    entry.product().title(),
-                    entry.product().productUrl(),
-                    entry.pack().packLabel(),
-                    packsNeeded,
-                    !compatible,
-                    entry.product().verifiedOn()));
+            List<RetrievedCandidate> top = retrieveTopCandidates(
+                    storeProducts, requestedUnit, queryVector, coreStems);
+            for (RetrievedCandidate cand : top) {
+                BigDecimal packQty = cleanDecimal(cand.pack().packQuantity());
+                boolean compatible = packQty != null && cand.pack().packUnit() == requestedUnit;
+                Long packsNeeded = compatible
+                        ? neededQty.divide(packQty, 0, RoundingMode.CEILING).longValueExact()
+                        : null;
+                Boolean fitsUnderNeeded = compatible
+                        ? packQty.compareTo(neededQty) <= 0
+                        : null;
+                BigDecimal leftover = compatible
+                        ? cleanDecimal(packQty.multiply(BigDecimal.valueOf(packsNeeded)).subtract(neededQty))
+                        : null;
+
+                merged.add(new RagCulinarySelector.BasketCandidate(
+                        "c" + (nextId++),
+                        retailer,
+                        cand.product(),
+                        cand.pack(),
+                        packsNeeded,
+                        fitsUnderNeeded,
+                        leftover,
+                        cand.score()));
+            }
         }
-        return storeResults;
+
+        return new RagCulinarySelector.BasketItemInput(
+                item.key(),
+                ingredient,
+                neededQty,
+                requestedUnit,
+                item.note(),
+                List.copyOf(merged));
+    }
+
+    private static ProductMatchesResponse.ProductMatch toProductMatch(
+            RagCulinarySelector.BasketCandidate candidate, boolean recommended) {
+        boolean manualCheck = candidate.packsNeeded() == null;
+        return new ProductMatchesResponse.ProductMatch(
+                candidate.retailer().code(),
+                candidate.retailer().name(),
+                candidate.product().title(),
+                candidate.product().productUrl(),
+                candidate.pack().packLabel(),
+                candidate.packsNeeded(),
+                manualCheck,
+                candidate.product().verifiedOn(),
+                recommended);
     }
 
     List<RetrievedCandidate> retrieveTopCandidates(
@@ -211,7 +286,7 @@ public class RagProductMatcher {
         scored.sort(Comparator.comparingDouble(RawScored::score).reversed()
                 .thenComparing(s -> s.product().title()));
 
-        int limit = Math.min(topK, scored.size());
+        int limit = Math.min(topKPerStore, scored.size());
         List<RetrievedCandidate> out = new ArrayList<>(limit);
         for (int i = 0; i < limit; i++) {
             RawScored s = scored.get(i);
@@ -220,52 +295,12 @@ public class RagProductMatcher {
         return out;
     }
 
-    private static int compareApproved(
-            String retailerCode, ApprovedCandidate a, ApprovedCandidate b, BigDecimal requestedQuantity) {
-        BigDecimal aQty = a.pack().packQuantity();
-        BigDecimal bQty = b.pack().packQuantity();
-        boolean aFixed = aQty != null;
-        boolean bFixed = bQty != null;
-        if (aFixed != bFixed) {
-            return Boolean.compare(bFixed, aFixed);
+    private static BigDecimal cleanDecimal(BigDecimal value) {
+        if (value == null) {
+            return null;
         }
-        if (aQty != null && bQty != null && aQty.compareTo(bQty) != 0) {
-            if (requestedQuantity != null && requestedQuantity.compareTo(BigDecimal.ZERO) > 0) {
-                boolean aFits = aQty.compareTo(requestedQuantity) <= 0;
-                boolean bFits = bQty.compareTo(requestedQuantity) <= 0;
-                if (aFits != bFits) {
-                    return aFits ? -1 : 1;
-                }
-                if (aFits) {
-                    // Biggest packQuantity <= requestedQuantity wins
-                    return bQty.compareTo(aQty);
-                }
-            }
-            // Fallback when all store packs > requestedQuantity: smallest packQuantity wins
-            return aQty.compareTo(bQty);
-        }
-        int brandCmp = Integer.compare(
-                ownBrandRank(retailerCode, b.product().title()),
-                ownBrandRank(retailerCode, a.product().title()));
-        if (brandCmp != 0) {
-            return brandCmp;
-        }
-        return Integer.compare(a.llmOrder(), b.llmOrder());
-    }
-
-    private static int ownBrandRank(String retailerCode, String title) {
-        String t = title.trim();
-        if ("tesco".equals(retailerCode)) {
-            if (TESCO_EVERYDAY.matcher(t).matches()) return 2;
-            if (TESCO_ANY.matcher(t).matches()) return 1;
-            return 0;
-        }
-        if ("dunnes".equals(retailerCode)) {
-            if (DUNNES_EVERYDAY.matcher(t).matches()) return 2;
-            if (DUNNES_ANY.matcher(t).matches()) return 1;
-            return 0;
-        }
-        return 0;
+        BigDecimal stripped = value.stripTrailingZeros();
+        return stripped.scale() < 0 ? stripped.setScale(0) : stripped;
     }
 
     private static double dotProduct(float[] a, float[] b) {
@@ -318,19 +353,36 @@ public class RagProductMatcher {
         return w;
     }
 
-    private static String hashShortlist(
-            Ingredient ingredient, PackUnit unit, List<RetrievedCandidate> candidates) {
+    private static String hashBasket(RagCulinarySelector.BasketPromptInput input) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
             StringBuilder sb = new StringBuilder(PROMPT_VERSION)
-                    .append('|').append(ingredient.code())
-                    .append('|').append(ingredient.name())
-                    .append('|').append(ingredient.form())
-                    .append('|').append(unit.name())
-                    .append('|').append(ingredient.vegan())
-                    .append('|').append(ingredient.vegetarian());
-            for (RetrievedCandidate c : candidates) {
-                sb.append('|').append(c.product().productUrl()).append(':').append(c.product().title());
+                    .append('|').append(input.shopperPreference());
+            if (input.recipe() != null) {
+                sb.append("|R:")
+                        .append(input.recipe().code()).append(':')
+                        .append(input.recipe().name()).append(':')
+                        .append(input.recipe().cuisine()).append(':')
+                        .append(input.recipe().servings()).append(':')
+                        .append(input.recipe().diet());
+            }
+            for (RagCulinarySelector.BasketItemInput item : input.items()) {
+                sb.append("|I:")
+                        .append(item.key()).append(':')
+                        .append(item.ingredient().code()).append(':')
+                        .append(item.neededQuantity().toPlainString()).append(':')
+                        .append(item.unit().name()).append(':')
+                        .append(item.note() == null ? "" : item.note()).append(':')
+                        .append(item.ingredient().vegan()).append(':')
+                        .append(item.ingredient().vegetarian());
+                for (RagCulinarySelector.BasketCandidate c : item.candidates()) {
+                    sb.append("|C:")
+                            .append(c.id()).append(':')
+                            .append(c.retailer().code()).append(':')
+                            .append(c.product().productUrl()).append(':')
+                            .append(c.product().title()).append(':')
+                            .append(c.pack().packLabel());
+                }
             }
             return HexFormat.of().formatHex(md.digest(sb.toString().getBytes(StandardCharsets.UTF_8)));
         } catch (Exception exception) {

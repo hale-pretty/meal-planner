@@ -43,9 +43,12 @@ public class RagProductMatchingConfiguration {
             return null;
         }
 
-        var http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
+        var http = HttpClient.newBuilder()
+                .version(HttpClient.Version.HTTP_1_1)
+                .connectTimeout(Duration.ofSeconds(5))
+                .build();
         var factory = new JdkClientHttpRequestFactory(http);
-        factory.setReadTimeout(Duration.ofSeconds(30));
+        factory.setReadTimeout(Duration.ofSeconds(90));
         RestClient client = restClients.clone()
                 .baseUrl(chat.baseUrl())
                 .defaultHeader("Authorization", "Bearer " + chat.apiKey())
@@ -55,8 +58,12 @@ public class RagProductMatchingConfiguration {
         SqliteRetailerCatalog catalog = new SqliteRetailerCatalog(sqlitePath, mapper);
         OnnxQueryEmbedder embedder = new OnnxQueryEmbedder(modelDir, mapper);
         ChatCompletionsCulinarySelector selector = new ChatCompletionsCulinarySelector(client, mapper, chat.model());
-        log.info("RAG product matching active with {} embedded retailer products.", catalog.totalEmbeddedProducts());
-        return new RagProductMatcher(catalog, embedder, selector);
+        String defaultPreference = nonBlankOrDefault(
+                env.getProperty("meal-planner.rag.shopper-preference"),
+                RagCulinarySelector.DEFAULT_SHOPPER_PREFERENCE);
+        log.info("RAG shopping assistant active with {} embedded retailer products (baseUrl={}, model={}).",
+                catalog.totalEmbeddedProducts(), chat.baseUrl(), chat.model());
+        return new RagProductMatcher(catalog, embedder, selector, defaultPreference, 15);
     }
 
     private record ChatProviderConfig(String baseUrl, String apiKey, String model) { }
@@ -68,18 +75,26 @@ public class RagProductMatchingConfiguration {
         String modelOverride = env.getProperty("meal-planner.rag.chat-model", "").trim();
 
         if (("deepseek".equals(preferred) && !deepseekKey.isEmpty()) || (openaiKey.isEmpty() && !deepseekKey.isEmpty())) {
-            String model = !modelOverride.isEmpty()
-                    ? modelOverride
-                    : nonBlankOrDefault(env.getProperty("meal-planner.live.deepseek.model"), "deepseek-chat");
+            String model = !modelOverride.isEmpty() ? modelOverride : "deepseek-chat";
             return new ChatProviderConfig("https://api.deepseek.com", deepseekKey, model);
         }
         if (!openaiKey.isEmpty()) {
+            String liveModel = nonBlankOrDefault(env.getProperty("meal-planner.live.model"), "gpt-4o-mini");
             String model = !modelOverride.isEmpty()
                     ? modelOverride
-                    : nonBlankOrDefault(env.getProperty("meal-planner.live.model"), "gpt-4o-mini");
+                    : (isReasoningModel(liveModel) ? "gpt-4o-mini" : liveModel);
             return new ChatProviderConfig("https://api.openai.com/v1", openaiKey, model);
         }
         return null;
+    }
+
+    private static boolean isReasoningModel(String model) {
+        String m = model.trim().toLowerCase(Locale.ROOT);
+        return m.contains("reasoner")
+                || m.startsWith("gpt-5")
+                || m.startsWith("o1")
+                || m.startsWith("o3")
+                || m.startsWith("o4");
     }
 
     private static String nonBlankOrDefault(String value, String fallback) {

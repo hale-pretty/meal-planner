@@ -1,6 +1,5 @@
 package ie.mealplanner.productmatches.rag;
 
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -23,15 +22,13 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Loads the pre-embedded retailer product catalog from crawler/data/retailer-catalog.sqlite
- * into memory (~30 MB for 18k products) and persists LLM shortlist decisions in rag_cache.
+ * into memory (~30 MB for 18k products) and caches whole-basket LLM Shopping Assistant decisions.
  */
 public class SqliteRetailerCatalog {
-    private static final TypeReference<List<Integer>> INT_LIST_TYPE = new TypeReference<>() { };
-
     private final String jdbcUrl;
     private final ObjectMapper mapper;
     private final Map<String, List<EmbeddedProduct>> productsByRetailer;
-    private final Map<String, CachedDecision> memoryCache = new ConcurrentHashMap<>();
+    private final Map<String, BasketDecision> basketMemoryCache = new ConcurrentHashMap<>();
 
     public record EmbeddedProduct(
             String retailerCode,
@@ -41,7 +38,13 @@ public class SqliteRetailerCatalog {
             LocalDate verifiedOn,
             float[] vector) { }
 
-    public record CachedDecision(List<Integer> validIndices, String reason) { }
+    public record BasketDecision(String assistantNote, List<ItemDecision> items) { }
+
+    public record ItemDecision(
+            String key,
+            String recommendedId,
+            List<String> alternativeIds,
+            String reason) { }
 
     public SqliteRetailerCatalog(Path sqlitePath, ObjectMapper mapper) {
         this.jdbcUrl = "jdbc:sqlite:" + sqlitePath.toAbsolutePath() + "?busy_timeout=5000";
@@ -57,23 +60,19 @@ public class SqliteRetailerCatalog {
         return productsByRetailer.values().stream().mapToInt(List::size).sum();
     }
 
-    public Optional<CachedDecision> getCachedDecision(String ingredientCode, String retailerCode, String candidatesHash) {
-        String key = ingredientCode + "\u0000" + retailerCode + "\u0000" + candidatesHash;
-        CachedDecision mem = memoryCache.get(key);
+    public Optional<BasketDecision> getCachedBasketDecision(String basketHash) {
+        BasketDecision mem = basketMemoryCache.get(basketHash);
         if (mem != null) {
             return Optional.of(mem);
         }
-        String sql = "SELECT valid_indices, reason FROM rag_cache WHERE ingredient_code = ? AND retailer_code = ? AND candidates_hash = ?";
+        String sql = "SELECT response_json FROM rag_basket_cache WHERE basket_hash = ?";
         try (Connection conn = DriverManager.getConnection(jdbcUrl);
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, ingredientCode);
-            ps.setString(2, retailerCode);
-            ps.setString(3, candidatesHash);
+            ps.setString(1, basketHash);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    List<Integer> indices = mapper.readValue(rs.getString("valid_indices"), INT_LIST_TYPE);
-                    CachedDecision found = new CachedDecision(List.copyOf(indices), rs.getString("reason"));
-                    memoryCache.put(key, found);
+                    BasketDecision found = mapper.readValue(rs.getString("response_json"), BasketDecision.class);
+                    basketMemoryCache.put(basketHash, found);
                     return Optional.of(found);
                 }
             }
@@ -83,26 +82,20 @@ public class SqliteRetailerCatalog {
         return Optional.empty();
     }
 
-    public synchronized void putCachedDecision(
-            String ingredientCode, String retailerCode, String candidatesHash, CachedDecision decision) {
-        String key = ingredientCode + "\u0000" + retailerCode + "\u0000" + candidatesHash;
-        memoryCache.put(key, decision);
+    public synchronized void putCachedBasketDecision(String basketHash, BasketDecision decision) {
+        basketMemoryCache.put(basketHash, decision);
         String sql = """
-                INSERT INTO rag_cache (ingredient_code, retailer_code, candidates_hash, valid_indices, reason, updated_at)
-                VALUES (?, ?, ?, ?, ?, ?)
-                ON CONFLICT (ingredient_code, retailer_code, candidates_hash) DO UPDATE SET
-                  valid_indices = excluded.valid_indices,
-                  reason        = excluded.reason,
+                INSERT INTO rag_basket_cache (basket_hash, response_json, updated_at)
+                VALUES (?, ?, ?)
+                ON CONFLICT (basket_hash) DO UPDATE SET
+                  response_json = excluded.response_json,
                   updated_at    = excluded.updated_at
                 """;
         try (Connection conn = DriverManager.getConnection(jdbcUrl);
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, ingredientCode);
-            ps.setString(2, retailerCode);
-            ps.setString(3, candidatesHash);
-            ps.setString(4, mapper.writeValueAsString(decision.validIndices()));
-            ps.setString(5, decision.reason());
-            ps.setString(6, Instant.now().toString());
+            ps.setString(1, basketHash);
+            ps.setString(2, mapper.writeValueAsString(decision));
+            ps.setString(3, Instant.now().toString());
             ps.executeUpdate();
         } catch (Exception ignored) {
             // In-memory cache still holds the decision if SQLite is read-only
@@ -114,14 +107,10 @@ public class SqliteRetailerCatalog {
         try (Connection conn = DriverManager.getConnection(jdbcUrl);
              Statement st = conn.createStatement()) {
             st.execute("""
-                    CREATE TABLE IF NOT EXISTS rag_cache (
-                      ingredient_code TEXT NOT NULL,
-                      retailer_code   TEXT NOT NULL,
-                      candidates_hash TEXT NOT NULL,
-                      valid_indices   TEXT NOT NULL,
-                      reason          TEXT NOT NULL,
-                      updated_at      TEXT NOT NULL,
-                      PRIMARY KEY (ingredient_code, retailer_code, candidates_hash)
+                    CREATE TABLE IF NOT EXISTS rag_basket_cache (
+                      basket_hash   TEXT PRIMARY KEY,
+                      response_json TEXT NOT NULL,
+                      updated_at    TEXT NOT NULL
                     )
                     """);
             try (ResultSet rs = st.executeQuery("""
