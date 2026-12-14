@@ -93,19 +93,27 @@ describe('grocery checklist flow', () => {
     expect(document.body.style.overflow).not.toBe('hidden')
   })
 
-  it('shows curated retailer matches, pack counts, manual-check notices, and saves a product choice', async () => {
+  it('shows curated retailer matches, pack counts, manual-check notices, and saves a product choice without refetching on Have it', async () => {
     const user = userEvent.setup()
-    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
+    const fetchSpy = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input)
       if (url === '/api/v1/options') return new Response(JSON.stringify({ cuisines: [], mealTypes: [], diets: [], servings: { min: 1, max: 8 }, maxCookingTimeMinutes: [], ingredients: [], retailers: [{ code: 'tesco', name: 'Tesco' }], generationMode: 'sample', defaults: { cuisine: 'any', mealType: 'dinner', servings: 2, maxCookingTimeMinutes: 30, diet: 'none', excludedIngredientCodes: [], retailerCode: null } }), { status: 200 })
       return new Response(JSON.stringify({ items: [{ key: 'potato\u0000Fresh\u0000mass', ingredientCode: 'potato', products: [{ retailerCode: 'tesco', retailerName: 'Tesco', name: 'Potato bag', productUrl: 'https://www.tesco.ie/product', packLabel: '1 kg', packsNeeded: 1, manualCheckRequired: false, verifiedOn: '2026-10-22' }] }] }), { status: 200 })
-    }))
+    })
+    vi.stubGlobal('fetch', fetchSpy)
     render(<Harness />)
     await user.click(screen.getByRole('button', { name: 'Create shopping list' }))
     expect(await screen.findByText('Tesco: Potato bag')).toBeInTheDocument()
     expect(screen.getByText('1 kg · 1 pack needed')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Choose product' }))
     expect(screen.getByRole('button', { name: 'Selected ✓' })).toHaveAttribute('aria-pressed', 'true')
+    const matchCallsBefore = fetchSpy.mock.calls.filter(([url]) => String(url) === '/api/v1/product-matches').length
+    expect(matchCallsBefore).toBe(1)
+    await user.click(screen.getByRole('button', { name: 'Have it' }))
+    expect(screen.getByRole('button', { name: 'Have it ✓' })).toHaveAttribute('aria-pressed', 'true')
+    await user.click(screen.getByRole('button', { name: 'Have it ✓' }))
+    expect(screen.getByText('Tesco: Potato bag')).toBeInTheDocument()
+    expect(fetchSpy.mock.calls.filter(([url]) => String(url) === '/api/v1/product-matches')).toHaveLength(1)
   })
 
   it('shows loading while waiting for matches, auto-preselects #1, hides unselected products behind Show unselected, and lets the user switch or deselect', async () => {
@@ -144,7 +152,7 @@ describe('grocery checklist flow', () => {
 
     expect(await screen.findByText('Dunnes: Dunnes Stores Simply Better Irish Rooster Potatoes 1kg')).toBeInTheDocument()
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
-    expect(screen.getByText('Dunnes Simply Better picked first for your potato soup.')).toBeInTheDocument()
+    expect(screen.queryByText('Dunnes Simply Better picked first for your potato soup.')).not.toBeInTheDocument()
     expect(screen.getByText('Dunnes Simply Better 1kg fits 1000g exactly.')).toBeInTheDocument()
     expect(screen.getByText('Recommended')).toBeInTheDocument()
     expect(capturedBody).toMatchObject({
@@ -155,20 +163,20 @@ describe('grocery checklist flow', () => {
     const selectedBtn = await screen.findByRole('button', { name: 'Selected ✓' })
     expect(selectedBtn).toHaveAttribute('aria-pressed', 'true')
     expect(screen.queryByText('Tesco: Tesco Rooster Potatoes 1kg')).not.toBeInTheDocument()
-    expect(screen.getByRole('region', { name: 'Purchases by retailer' })).toHaveTextContent('Dunnes Stores Simply Better Irish Rooster Potatoes 1kg')
+    expect(screen.getByRole('button', { name: 'Shop all (1 product)' })).toBeEnabled()
 
-    // Clicking "Show unselected (1)" reveals the unselected Tesco alternative
-    const showUnselectedBtn = screen.getByRole('button', { name: 'Show unselected (1)' })
-    expect(showUnselectedBtn).toHaveAttribute('aria-expanded', 'false')
-    await user.click(showUnselectedBtn)
+    // Clicking "Switch (1) ▾" reveals the unselected Tesco alternative in the inline tray
+    const switchBtn = screen.getByRole('button', { name: 'Switch (1) ▾' })
+    expect(switchBtn).toHaveAttribute('aria-expanded', 'false')
+    await user.click(switchBtn)
     expect(screen.getByText('Tesco: Tesco Rooster Potatoes 1kg')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Hide unselected' })).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('button', { name: 'Hide options ▴' })).toHaveAttribute('aria-expanded', 'true')
 
-    // Choosing the alternative switches selection and collapses unselected products back
-    await user.click(screen.getByRole('button', { name: 'Choose product' }))
+    // Choosing Select switches selection and collapses the alternatives tray
+    await user.click(screen.getByRole('button', { name: 'Select' }))
     expect(screen.getByText('Tesco: Tesco Rooster Potatoes 1kg')).toBeInTheDocument()
     expect(screen.queryByText('Dunnes: Dunnes Stores Simply Better Irish Rooster Potatoes 1kg')).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Show unselected (1)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Switch (1) ▾' })).toBeInTheDocument()
 
     // User can still manually deselect to view all choices again
     await user.click(screen.getByRole('button', { name: 'Selected ✓' }))

@@ -31,13 +31,14 @@ export default function RecipeDetailsPage() {
   const loadingDirect = canFetchDirect && fetched?.code !== recipeCode
 
   if (loadingDirect) {
-    return <section className="panel"><p role="status" className="text-muted">Loading recipe…</p></section>
+    return <section className="panel"><p role="status" className="text-sm text-muted loading-label">Loading recipe…</p></section>
   }
 
-  if (!recipe) return <section className="panel empty-state"><span className="empty-icon"><Icon name="ideas" /></span>
-    <h2 className="text-2xl font-semibold">Recipe unavailable</h2>
-    <p className="mt-3 text-muted">This recipe is no longer in your meal ideas. Go back to find another dish.</p>
-    <Link to="/" className="mt-5 inline-block font-semibold text-primary underline">Back to meal ideas</Link>
+  if (!recipe) return <section className="panel empty-state">
+    <span className="empty-icon"><Icon name="ideas" /></span>
+    <h2>Recipe unavailable</h2>
+    <p>This recipe is no longer in your meal ideas. Go back to find another dish.</p>
+    <Link to="/" className="button-primary">Back to meal ideas</Link>
   </section>
 
   const servingsInput = servingsByRecipe[recipe.code] ?? String(selectedRecipe?.code === recipe.code && servings ? servings : recipe.servings)
@@ -63,43 +64,75 @@ export default function RecipeDetailsPage() {
 
   return <article className="recipe-detail">
     <Link to="/" className="back-link">← Back to meal ideas</Link>
-    <div className="recipe-detail-header panel"><div className="recipe-intro"><Badge>{recipe.cuisine}</Badge>
-    <h1 className="recipe-title">{recipe.name}</h1>
-    {recipe.nativeName && <p className="mt-1 text-lg text-muted">{recipe.nativeName}</p>}
-    <p className="mt-3 leading-relaxed text-muted">{recipe.description}</p>
-    <div className="detail-metadata"><span><Icon name="clock" />{recipe.cookingTimeMinutes} minutes</span><span><Icon name="ideas" />{recipe.mealType}</span>{recipe.dietLabels.map((label) => <Badge key={label} sage>{label}</Badge>)}</div>
-    {recipe.sourceUrl && <p className="mt-3 text-sm text-muted">Adapted from {recipe.sourceAuthor ? `${recipe.sourceAuthor} · ` : ''}<a href={recipe.sourceUrl} target="_blank" rel="noreferrer" className="font-semibold text-primary underline">view original recipe</a></p>}
-    <label className="mt-6 inline-flex items-center gap-3 font-medium text-ink">Servings
-      <input aria-label="Servings" type="number" min="1" max="8" step="1" value={currentServings}
-        onChange={(event) => {
-          setServingsByRecipe((current) => ({ ...current, [recipe.code]: event.target.value }))
-          const value = Number(event.target.value)
-          if (selectedRecipe?.code === recipe.code && Number.isInteger(value) && value >= 1 && value <= 8) {
-            setServings(value)
-            setGroceries(buildGroceryItems(recipe.ingredients, value, recipe.servings, groceries, true))
-          }
-        }}
-        className="w-20 rounded-lg border border-line-strong px-3 py-2" />
-    </label>
-    <div className="mt-6"><button type="button" onClick={() => createChecklist()} className="button-primary"><Icon name="bag" />Create shopping list</button></div>
-    </div><KitchenPhoto imageUrl={recipe.imageUrl} alt={recipe.name} caption={recipe.imageUrl ? (recipe.sourceAuthor ? `Photo · ${recipe.sourceAuthor}` : 'Dish photo') : 'Illustrative food photo'} /></div>
-    {showReplaceDialog && <Modal onClose={() => setShowReplaceDialog(false)} labelledBy="replace-checklist-title" describedBy="replace-checklist-description">
-        <h3 id="replace-checklist-title" className="text-xl font-semibold text-ink">Replace shopping list?</h3>
-        <p id="replace-checklist-description" className="mt-3 leading-relaxed text-muted">This replaces your current list. Your product choices and “Have it” marks will be cleared.</p>
-        <div className="mt-6 flex justify-end gap-3">
-          <button type="button" onClick={() => setShowReplaceDialog(false)} className="rounded-lg border border-line-strong px-4 py-2 font-semibold text-ink hover:bg-cream">Cancel</button>
-          <button type="button" onClick={() => createChecklist(true)} className="rounded-lg bg-primary px-4 py-2 font-semibold text-white hover:bg-primary-hover">Replace list</button>
+    <div className="recipe-detail-header panel">
+      <div className="recipe-intro">
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge><span className="capitalize">{recipe.cuisine}</span></Badge>
+          {recipe.dietLabels.map((label) => <Badge key={label} sage><span className="capitalize">{label}</span></Badge>)}
         </div>
+        <h1 className="recipe-title">{recipe.name}</h1>
+        {recipe.nativeName && <p className="mt-1 text-sm text-muted">{recipe.nativeName}</p>}
+        <p className="mt-2.5 text-sm leading-relaxed text-muted">{recipe.description}</p>
+        <div className="detail-metadata">
+          <span><Icon name="clock" />{recipe.cookingTimeMinutes} minutes</span>
+          <span className="capitalize"><Icon name="ideas" />{recipe.mealType}</span>
+          {recipe.sourceUrl && (
+            <span>
+              Adapted from {recipe.sourceAuthor ? `${recipe.sourceAuthor} · ` : ''}
+              <a href={recipe.sourceUrl} target="_blank" rel="noreferrer" className="font-semibold text-primary underline">view original recipe</a>
+            </span>
+          )}
+        </div>
+        <div className="recipe-actions-bar">
+          <label className="inline-flex items-center gap-2.5 text-sm font-medium text-ink">
+            Servings
+            <input aria-label="Servings" type="number" min="1" max="8" step="1" value={currentServings}
+              onChange={(event) => {
+                setServingsByRecipe((current) => ({ ...current, [recipe.code]: event.target.value }))
+                const value = Number(event.target.value)
+                if (selectedRecipe?.code === recipe.code && Number.isInteger(value) && value >= 1 && value <= 8) {
+                  setServings(value)
+                  setGroceries(buildGroceryItems(recipe.ingredients, value, recipe.servings, groceries, true))
+                }
+              }}
+              className="w-18" />
+          </label>
+          <button type="button" onClick={() => createChecklist()} className="button-primary">
+            <Icon name="bag" />Create shopping list
+          </button>
+        </div>
+      </div>
+      <KitchenPhoto
+        imageUrl={recipe.imageUrl}
+        alt={recipe.name}
+        caption={recipe.imageUrl ? (recipe.sourceAuthor ? `Photo · ${recipe.sourceAuthor}` : 'Dish photo') : 'Illustrative food photo'}
+      />
+    </div>
+    {showReplaceDialog && <Modal onClose={() => setShowReplaceDialog(false)} labelledBy="replace-checklist-title" describedBy="replace-checklist-description">
+      <h3 id="replace-checklist-title" className="text-lg font-semibold text-ink">Replace shopping list?</h3>
+      <p id="replace-checklist-description" className="mt-2 text-sm leading-relaxed text-muted">This replaces your current list. Your product choices and “Have it” marks will be cleared.</p>
+      <div className="mt-5 flex justify-end gap-2.5">
+        <button type="button" onClick={() => setShowReplaceDialog(false)} className="sample-button">Cancel</button>
+        <button type="button" onClick={() => createChecklist(true)} className="button-primary">Replace list</button>
+      </div>
     </Modal>}
-    <div className="recipe-content-grid"><section className="panel ingredient-panel" aria-labelledby="ingredients-heading">
-      <p className="eyebrow">WHAT YOU’LL NEED</p>
-      <h2 id="ingredients-heading" className="text-xl font-semibold">Ingredients</h2>
-      <ul className="ingredient-list">{ingredients.map((item) => <li key={item.code}>{formatQuantity(item.quantity)} {item.unit.toLowerCase()} {item.name}{item.form ? `, ${item.form}` : ''}{item.note ? ` (${item.note})` : ''}</li>)}</ul>
-    </section>
-    <section className="panel instructions-panel" aria-labelledby="steps-heading">
-      <p className="eyebrow">LET’S GET COOKING</p>
-      <h2 id="steps-heading" className="text-xl font-semibold">Instructions</h2>
-      <ol className="instruction-list">{recipe.steps.map((step) => <li key={step.number}>{step.instruction}</li>)}</ol>
-    </section></div>
+    <div className="recipe-content-grid">
+      <section className="panel ingredient-panel" aria-labelledby="ingredients-heading">
+        <h2 id="ingredients-heading" className="section-heading">Ingredients</h2>
+        <ul className="ingredient-list">
+          {ingredients.map((item) => (
+            <li key={item.code}>
+              {formatQuantity(item.quantity)} {item.unit.toLowerCase()} {item.name}{item.form ? `, ${item.form}` : ''}{item.note ? ` (${item.note})` : ''}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="panel instructions-panel" aria-labelledby="steps-heading">
+        <h2 id="steps-heading" className="section-heading">Instructions</h2>
+        <ol className="instruction-list">
+          {recipe.steps.map((step) => <li key={step.number}>{step.instruction}</li>)}
+        </ol>
+      </section>
+    </div>
   </article>
 }
