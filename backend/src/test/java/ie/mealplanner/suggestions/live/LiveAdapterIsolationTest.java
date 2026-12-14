@@ -32,9 +32,8 @@ class LiveAdapterIsolationTest {
         verify(live, never()).suggest(any());
     }
 
-    @Test void catalogCoversAllProductsAndIngredients() {
-        assertThat(catalog.ingredients()).hasSizeGreaterThanOrEqualTo(79);
-        assertThat(catalog.products()).hasSizeGreaterThanOrEqualTo(75).allSatisfy(product ->
-                assertThat(catalog.ingredient(product.ingredientCode())).isNotNull());
+    @Test void catalogLoadsIngredientsAndSupportedRetailers() {
+        assertThat(catalog.ingredients()).hasSizeGreaterThanOrEqualTo(200);
+        assertThat(catalog.retailers()).hasSize(3);
     }
 }

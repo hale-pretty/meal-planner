@@ -7,12 +7,13 @@ import { MealPlanProvider } from '../MealPlanProvider'
 import RecipeDetailsPage from './RecipeDetailsPage'
 import GroceriesPage from './GroceriesPage'
 import { unifiedRecipes } from '../test/sampleFixtures'
-import { stageRetailerCart } from '../retailerCartBridge'
+import { stageMultiRetailerCart, stageRetailerCart } from '../retailerCartBridge'
 import { VISITOR_PLAN_VERSION } from '../visitorPlanStorage'
 
 vi.mock('../retailerCartBridge', async importOriginal => ({
   ...await importOriginal<typeof import('../retailerCartBridge')>(),
   stageRetailerCart: vi.fn().mockResolvedValue({ status: 'started' }),
+  stageMultiRetailerCart: vi.fn().mockResolvedValue({ status: 'started' }),
 }))
 
 const code = 'us-scrambled-eggs'
@@ -164,7 +165,23 @@ describe('unified recipe shopping and loose-pack confirmations', () => {
     for (const button of await screen.findAllByRole('button', { name: 'Choose product' })) await user.click(button)
     const input = screen.getByRole('spinbutton', { name: 'How many packs of Fixture milk-whole?' })
     await user.clear(input); await user.type(input, '0')
+    expect(screen.getByRole('button', { name: /Add all .* products \(2 stores\)/ })).toBeDisabled()
     expect(screen.getByRole('button', { name: /Add .* to Asia Market cart/ })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Add 1 product to Dunnes cart' })).toBeEnabled()
+  })
+
+  it('shops multiple stores sequentially in a single click when selections span Dunnes and Asia Market', async () => {
+    const user = userEvent.setup(); setup(true)
+    await user.click(await screen.findByRole('button', { name: 'Create shopping list' }))
+    for (const button of await screen.findAllByRole('button', { name: 'Choose product' })) await user.click(button)
+    const multiSection = screen.getByRole('region', { name: 'Multi-store cart actions' })
+    expect(multiSection).toHaveTextContent('Dunnes (1) → Asia Market (4)')
+    await user.click(within(multiSection).getByRole('button', { name: 'Add all 5 products (2 stores)' }))
+    expect(stageMultiRetailerCart).toHaveBeenCalledTimes(1)
+    expect(stageMultiRetailerCart).toHaveBeenCalledWith([
+      { retailerCode: 'dunnes', items: [expect.objectContaining({ productName: 'Fixture egg-whole', packs: 1 })] },
+      { retailerCode: 'asia-market', items: expect.arrayContaining([expect.objectContaining({ productName: 'Fixture milk-whole', packs: 1 })]) },
+    ])
+    expect(screen.getByRole('status')).toHaveTextContent('Dunnes is open first (Dunnes → Asia Market)')
   })
 })

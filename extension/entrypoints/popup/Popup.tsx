@@ -65,6 +65,9 @@ export default function Popup() {
     <h1>Meal Planner Cart Helper</h1>
     <p className="intro">After you start the list in Meal Planner, the helper opens each product and adds the requested packs automatically. Keep the {store} tab open. Check each quantity in the basket before checkout.</p>
     <p role="status">{summary}</p>
+    {(queue.pendingStores?.length ?? 0) > 0 && (
+      <p className="note">Up next: {queue.pendingStores!.map((b) => `${RETAILER_NAMES[b.retailerCode]} (${b.items.length})`).join(' → ')}</p>
+    )}
     {current && <p className="current">Current: {current.ingredientName} — {current.productName} ({current.packs} pack{current.packs === 1 ? '' : 's'})</p>}
     <ol>{queue.items.map((item, index) => {
       const state = queue.states[index];

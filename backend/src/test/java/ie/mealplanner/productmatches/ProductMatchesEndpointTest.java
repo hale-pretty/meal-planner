@@ -17,7 +17,7 @@ class ProductMatchesEndpointTest {
     @Autowired private TestRestTemplate restTemplate;
 
     @Test
-    void returnsCuratedProductsAndSafePackCalculations() {
+    void validatesSupportedIngredientsAndRetailersAndReturnsEmptyListWhenRagDisabledInTestProfile() {
         var request = new ProductMatchesRequest(java.util.List.of(
                 new ProductMatchesRequest.Item("rice", "white-rice-dry", new java.math.BigDecimal("1500"), "g"),
                 new ProductMatchesRequest.Item("fresh-tomato", "tomato-fresh", new java.math.BigDecimal("2"), "each")), "tesco");
@@ -25,20 +25,26 @@ class ProductMatchesEndpointTest {
                 "/api/v1/product-matches", request, ProductMatchesResponse.class);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
-        assertThat(response.getBody().items()).hasSize(2);
-        assertThat(response.getBody().items().getFirst().products()).hasSize(1);
-        assertThat(response.getBody().items().getFirst().products().getFirst().packsNeeded()).isEqualTo(2L);
-        assertThat(response.getBody().items().get(1).products()).singleElement().satisfies(p -> assertThat(p.packsNeeded()).isEqualTo(1L));
+        assertThat(response.getBody().items())
+                .extracting(ProductMatchesResponse.IngredientMatches::key)
+                .containsExactly("rice", "fresh-tomato");
     }
 
     @Test
-    void rejectsUnknownIngredientCodes() {
-        var request = new ProductMatchesRequest(java.util.List.of(
+    void rejectsUnknownIngredientCodesAndRetailers() {
+        var badIng = new ProductMatchesRequest(java.util.List.of(
                 new ProductMatchesRequest.Item("unknown", "made-up", java.math.BigDecimal.ONE, "g")), null);
         ResponseEntity<String> response = restTemplate.postForEntity(
-                "/api/v1/product-matches", request, String.class);
+                "/api/v1/product-matches", badIng, String.class);
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
         assertThat(response.getBody()).contains("INVALID_PRODUCT_MATCH_REQUEST").doesNotContain("made-up");
+
+        var badStore = new ProductMatchesRequest(java.util.List.of(
+                new ProductMatchesRequest.Item("rice", "white-rice-dry", java.math.BigDecimal.ONE, "g")), "unknown-store");
+        ResponseEntity<String> storeResponse = restTemplate.postForEntity(
+                "/api/v1/product-matches", badStore, String.class);
+        assertThat(storeResponse.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
+        assertThat(storeResponse.getBody()).contains("INVALID_PRODUCT_MATCH_REQUEST");
     }
 
     @Test

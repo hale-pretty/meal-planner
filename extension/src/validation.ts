@@ -1,7 +1,38 @@
 import { retailerForUrl, RETAILER_NAMES, type RetailerCode } from './retailers';
-import type { CartItem } from './types';
+import type { CartItem, PendingStoreBatch } from './types';
 
 export const DUNNES_ORIGIN = 'https://www.dunnesstoresgrocery.com';
+
+export function validateStoreBatches(rawBatches: unknown): { batches?: PendingStoreBatch[]; error?: string } {
+  if (!Array.isArray(rawBatches) || rawBatches.length < 1 || rawBatches.length > 3) {
+    return { error: 'Choose at least one supported store.' };
+  }
+  const seenStores = new Set<string>();
+  const validated: PendingStoreBatch[] = [];
+  for (const raw of rawBatches) {
+    if (!raw || typeof raw !== 'object') return { error: 'Invalid store batch.' };
+    const candidate = raw as { retailerCode?: unknown; items?: unknown };
+    if (typeof candidate.retailerCode !== 'string' || !Object.hasOwn(RETAILER_NAMES, candidate.retailerCode)) {
+      return { error: 'Choose a supported store.' };
+    }
+    const retailer = candidate.retailerCode as RetailerCode;
+    if (seenStores.has(retailer)) {
+      return { error: `Duplicate store batch for ${RETAILER_NAMES[retailer]}.` };
+    }
+    seenStores.add(retailer);
+    if (!Array.isArray(candidate.items) || candidate.items.length < 1 || candidate.items.length > 50) {
+      return { error: `The selected product list for ${RETAILER_NAMES[retailer]} is empty or too large.` };
+    }
+    const invalidIndex = candidate.items.findIndex((item) => getItemRejection(item, retailer) !== null);
+    if (invalidIndex !== -1) {
+      return {
+        error: `${RETAILER_NAMES[retailer]} product ${invalidIndex + 1}: ${getItemRejection(candidate.items[invalidIndex], retailer)}`,
+      };
+    }
+    validated.push({ retailerCode: retailer, items: candidate.items as CartItem[] });
+  }
+  return { batches: validated };
+}
 
 export function getItemRejection(item: unknown, retailer: RetailerCode = 'dunnes'): string | null {
   if (!item || typeof item !== 'object') return 'An item was missing or malformed.';

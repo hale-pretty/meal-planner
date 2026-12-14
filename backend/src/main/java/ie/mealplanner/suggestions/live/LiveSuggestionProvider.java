@@ -6,7 +6,6 @@ import ie.mealplanner.preferences.PreferenceRequest;
 import ie.mealplanner.suggestions.MealSuggestionsResponse;
 import ie.mealplanner.suggestions.SuggestionProvider;
 import java.util.List;
-import java.util.Set;
 
 public class LiveSuggestionProvider implements SuggestionProvider {
     private final CatalogLibrary catalog;
@@ -23,9 +22,7 @@ public class LiveSuggestionProvider implements SuggestionProvider {
     }
 
     List<Ingredient> loadEligibleCatalog(PreferenceRequest request) {
-        Set<String> covered = catalog.coveredIngredientCodes();
         return catalog.ingredients().stream()
-                .filter(ingredient -> covered.contains(ingredient.code()))
                 .filter(ingredient -> ingredient.permits(request.diet()))
                 .filter(ingredient -> !request.excludedIngredientCodes().contains(ingredient.code()))
                 .toList();

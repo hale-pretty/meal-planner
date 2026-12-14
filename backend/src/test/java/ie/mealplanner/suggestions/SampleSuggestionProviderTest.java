@@ -48,6 +48,9 @@ class SampleSuggestionProviderTest {
                     assertThat(catalog.ingredient(i.code()).permits(Diet.VEGETARIAN)).isTrue());
         }
         assertThat(provider.suggest(new PreferenceRequest(Cuisine.VIETNAMESE, MealType.DINNER, 2, 0,
-                Diet.NONE, List.of("chicken-whole-raw"), null)).recipes()).isEmpty();
+                Diet.NONE, List.of("chicken-whole-raw"), null)).recipes())
+                .extracting(MealSuggestionsResponse.Recipe::code)
+                .isNotEmpty()
+                .doesNotContain("vn-chicken-pho");
     }
 }

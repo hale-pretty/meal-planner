@@ -75,8 +75,7 @@ class PreferenceValidatorTest {
     @Test void deduplicatesKnownIngredientsAndAcceptsRetailer() {
         var realCatalog = new CatalogLibrary(
                 List.of(new Ingredient("fish-sauce", "Fish sauce", null, PackUnit.ML, false, false)),
-                List.of(new Retailer("tesco", "Tesco", "https://www.tesco.ie")),
-                List.of());
+                List.of(new Retailer("tesco", "Tesco", "https://www.tesco.ie")));
         var realValidator = new PreferenceValidator(factory.getValidator(), realCatalog);
         var valid = realValidator.validate(request(2, 30, List.of("fish-sauce", "fish-sauce"), "tesco"));
         assertThat(valid.excludedIngredientCodes()).containsExactly("fish-sauce");

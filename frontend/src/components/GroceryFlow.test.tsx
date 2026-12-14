@@ -108,29 +108,42 @@ describe('grocery checklist flow', () => {
     expect(screen.getByRole('button', { name: 'Selected ✓' })).toHaveAttribute('aria-pressed', 'true')
   })
 
-  it('sends recipe context, auto-preselects the #1 recommended product, and lets the user deselect it', async () => {
+  it('shows loading while waiting for matches, auto-preselects #1, hides unselected products behind Show unselected, and lets the user switch or deselect', async () => {
     const user = userEvent.setup()
     let capturedBody: Record<string, unknown> | null = null
-    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    let resolveMatches!: (response: Response) => void
+    const matchesPromise = new Promise<Response>((resolve) => { resolveMatches = resolve })
+
+    vi.stubGlobal('fetch', vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input)
-      if (url === '/api/v1/options') return new Response(JSON.stringify({ cuisines: [], mealTypes: [], diets: [], servings: { min: 1, max: 8 }, maxCookingTimeMinutes: [], ingredients: [], retailers: [{ code: 'dunnes', name: 'Dunnes' }, { code: 'tesco', name: 'Tesco' }], generationMode: 'sample', defaults: { cuisine: 'any', mealType: 'dinner', servings: 2, maxCookingTimeMinutes: 30, diet: 'none', excludedIngredientCodes: [], retailerCode: null } }), { status: 200 })
+      if (url === '/api/v1/options') {
+        return Promise.resolve(new Response(JSON.stringify({ cuisines: [], mealTypes: [], diets: [], servings: { min: 1, max: 8 }, maxCookingTimeMinutes: [], ingredients: [], retailers: [{ code: 'dunnes', name: 'Dunnes' }, { code: 'tesco', name: 'Tesco' }], generationMode: 'sample', defaults: { cuisine: 'any', mealType: 'dinner', servings: 2, maxCookingTimeMinutes: 30, diet: 'none', excludedIngredientCodes: [], retailerCode: null } }), { status: 200 }))
+      }
       capturedBody = JSON.parse(String(init?.body)) as Record<string, unknown>
-      return new Response(JSON.stringify({
-        assistantNote: 'Dunnes Simply Better picked first for your potato soup.',
-        items: [{
-          key: 'potato\u0000Fresh\u0000mass',
-          ingredientCode: 'potato',
-          assistantReason: 'Dunnes Simply Better 1kg fits 1000g exactly.',
-          products: [
-            { retailerCode: 'dunnes', retailerName: 'Dunnes', name: 'Dunnes Stores Simply Better Irish Rooster Potatoes 1kg', productUrl: 'https://www.dunnesstoresgrocery.com/product/sb-potato-1kg', packLabel: '1000 g', packsNeeded: 1, manualCheckRequired: false, verifiedOn: '2026-12-12', recommended: true },
-            { retailerCode: 'tesco', retailerName: 'Tesco', name: 'Tesco Rooster Potatoes 1kg', productUrl: 'https://www.tesco.ie/products/potato-1kg', packLabel: '1000 g', packsNeeded: 1, manualCheckRequired: false, verifiedOn: '2026-12-12', recommended: false },
-          ],
-        }],
-      }), { status: 200 })
+      return matchesPromise
     }))
+
     render(<Harness />)
     await user.click(screen.getByRole('button', { name: 'Create shopping list' }))
+
+    // Shows loading state while waiting for /api/v1/product-matches
+    expect(screen.getByRole('status')).toHaveTextContent('Looking for products for your ingredients…')
+
+    resolveMatches(new Response(JSON.stringify({
+      assistantNote: 'Dunnes Simply Better picked first for your potato soup.',
+      items: [{
+        key: 'potato\u0000Fresh\u0000mass',
+        ingredientCode: 'potato',
+        assistantReason: 'Dunnes Simply Better 1kg fits 1000g exactly.',
+        products: [
+          { retailerCode: 'dunnes', retailerName: 'Dunnes', name: 'Dunnes Stores Simply Better Irish Rooster Potatoes 1kg', productUrl: 'https://www.dunnesstoresgrocery.com/product/sb-potato-1kg', packLabel: '1000 g', packsNeeded: 1, manualCheckRequired: false, verifiedOn: '2026-12-12', recommended: true },
+          { retailerCode: 'tesco', retailerName: 'Tesco', name: 'Tesco Rooster Potatoes 1kg', productUrl: 'https://www.tesco.ie/products/potato-1kg', packLabel: '1000 g', packsNeeded: 1, manualCheckRequired: false, verifiedOn: '2026-12-12', recommended: false },
+        ],
+      }],
+    }), { status: 200 }))
+
     expect(await screen.findByText('Dunnes: Dunnes Stores Simply Better Irish Rooster Potatoes 1kg')).toBeInTheDocument()
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
     expect(screen.getByText('Dunnes Simply Better picked first for your potato soup.')).toBeInTheDocument()
     expect(screen.getByText('Dunnes Simply Better 1kg fits 1000g exactly.')).toBeInTheDocument()
     expect(screen.getByText('Recommended')).toBeInTheDocument()
@@ -138,13 +151,27 @@ describe('grocery checklist flow', () => {
       recipe: { code: 'soup', name: 'Potato soup', cuisine: 'irish', servings: 2 },
     })
 
-    // #1 recommended product is auto-preselected immediately
+    // #1 recommended product is auto-preselected immediately, and non-selected alternative is hidden
     const selectedBtn = await screen.findByRole('button', { name: 'Selected ✓' })
     expect(selectedBtn).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.queryByText('Tesco: Tesco Rooster Potatoes 1kg')).not.toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Purchases by retailer' })).toHaveTextContent('Dunnes Stores Simply Better Irish Rooster Potatoes 1kg')
 
-    // User can still manually deselect without auto-selection overriding their choice
-    await user.click(selectedBtn)
+    // Clicking "Show unselected (1)" reveals the unselected Tesco alternative
+    const showUnselectedBtn = screen.getByRole('button', { name: 'Show unselected (1)' })
+    expect(showUnselectedBtn).toHaveAttribute('aria-expanded', 'false')
+    await user.click(showUnselectedBtn)
+    expect(screen.getByText('Tesco: Tesco Rooster Potatoes 1kg')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Hide unselected' })).toHaveAttribute('aria-expanded', 'true')
+
+    // Choosing the alternative switches selection and collapses unselected products back
+    await user.click(screen.getByRole('button', { name: 'Choose product' }))
+    expect(screen.getByText('Tesco: Tesco Rooster Potatoes 1kg')).toBeInTheDocument()
+    expect(screen.queryByText('Dunnes: Dunnes Stores Simply Better Irish Rooster Potatoes 1kg')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Show unselected (1)' })).toBeInTheDocument()
+
+    // User can still manually deselect to view all choices again
+    await user.click(screen.getByRole('button', { name: 'Selected ✓' }))
     expect(screen.getAllByRole('button', { name: 'Choose product' })).toHaveLength(2)
   })
 })

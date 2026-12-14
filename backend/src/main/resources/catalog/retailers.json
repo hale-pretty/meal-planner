@@ -1,0 +1,19 @@
+{
+  "retailers": [
+    {
+      "code": "tesco",
+      "name": "Tesco Ireland",
+      "websiteUrl": "https://www.tesco.ie"
+    },
+    {
+      "code": "dunnes",
+      "name": "Dunnes Stores",
+      "websiteUrl": "https://www.dunnesstoresgrocery.com"
+    },
+    {
+      "code": "asia-market",
+      "name": "Asia Market",
+      "websiteUrl": "https://www.asiamarket.ie"
+    }
+  ]
+}

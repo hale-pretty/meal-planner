@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getItemRejection, isLocalAppUrl, isSameProductPage, normalizeProductTitle } from '../src/validation';
+import { getItemRejection, isLocalAppUrl, isSameProductPage, normalizeProductTitle, validateStoreBatches } from '../src/validation';
 
 const validItem = {
   ingredientName: 'Milk', productName: 'Fresh Milk 2L',
@@ -71,5 +71,24 @@ describe('retailer isolation', () => {
     expect(isSameProductPage(asia.replace('www.', ''), asia)).toBe(true);
     expect(isSameProductPage(`${asia}?variant=2`, `${asia}?variant=1`)).toBe(false);
     expect(isSameProductPage(tesco, asia)).toBe(false);
+  });
+
+  it('validates sequential multi-store batches and rejects duplicates or cross-store URLs', () => {
+    const valid = validateStoreBatches([
+      { retailerCode: 'dunnes', items: [validItem] },
+      { retailerCode: 'asia-market', items: [{ ...validItem, productUrl: asia }] },
+      { retailerCode: 'tesco', items: [{ ...validItem, productUrl: tesco }] },
+    ]);
+    expect(valid.error).toBeUndefined();
+    expect(valid.batches).toHaveLength(3);
+
+    expect(validateStoreBatches([]).error).toContain('at least one');
+    expect(validateStoreBatches([
+      { retailerCode: 'dunnes', items: [validItem] },
+      { retailerCode: 'dunnes', items: [validItem] },
+    ]).error).toContain('Duplicate store');
+    expect(validateStoreBatches([
+      { retailerCode: 'dunnes', items: [{ ...validItem, productUrl: tesco }] },
+    ]).error).toContain('Dunnes product 1');
   });
 });

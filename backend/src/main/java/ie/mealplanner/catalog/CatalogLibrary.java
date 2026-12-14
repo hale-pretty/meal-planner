@@ -3,16 +3,10 @@ package ie.mealplanner.catalog;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.net.URI;
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -21,39 +15,29 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
-/** Loads and validates unified in-memory ingredients, retailers, and products from catalog/*.json. */
+/** Loads and validates unified in-memory canonical ingredients and supported retailers from catalog/*.json. */
 @Service
 public class CatalogLibrary {
     private static final Set<String> INGREDIENT_FIELDS =
             Set.of("code", "name", "form", "unit", "vegetarian", "vegan");
     private static final Set<String> RETAILER_FIELDS =
             Set.of("code", "name", "websiteUrl");
-    private static final Set<String> PRODUCT_FIELDS = Set.of(
-            "ingredientCode", "retailerCode", "name", "productUrl",
-            "packQuantity", "packUnit", "packLabel", "verifiedOn");
 
     private final List<Ingredient> sortedIngredients;
     private final Map<String, Ingredient> ingredientsByCode;
     private final List<Retailer> sortedRetailers;
     private final Map<String, Retailer> retailersByCode;
-    private final List<Product> products;
-    private final Map<String, List<Product>> productsByIngredient;
-    private final Set<String> coveredCodes;
 
     @Autowired
     public CatalogLibrary(ObjectMapper mapper) {
-        this(readResource(mapper, "catalog/ingredients.json"), readResource(mapper, "catalog/products.json"));
+        this(readResource(mapper, "catalog/ingredients.json"), readResource(mapper, "catalog/retailers.json"));
     }
 
-    public CatalogLibrary(JsonNode ingredientsRoot, JsonNode productsRoot) {
-        this(parseIngredients(ingredientsRoot), parseRetailers(productsRoot), productsRoot);
+    public CatalogLibrary(JsonNode ingredientsRoot, JsonNode retailersRoot) {
+        this(parseIngredients(ingredientsRoot).values(), parseRetailers(retailersRoot).values());
     }
 
-    private CatalogLibrary(Map<String, Ingredient> ingredients, Map<String, Retailer> retailers, JsonNode productsRoot) {
-        this(ingredients.values(), retailers.values(), parseProducts(productsRoot, ingredients, retailers));
-    }
-
-    public CatalogLibrary(Collection<Ingredient> ingredients, Collection<Retailer> retailers, Collection<Product> products) {
+    public CatalogLibrary(Collection<Ingredient> ingredients, Collection<Retailer> retailers) {
         var ingMap = new LinkedHashMap<String, Ingredient>();
         for (Ingredient ingredient : ingredients) {
             if (ingMap.put(ingredient.code(), ingredient) != null) {
@@ -76,22 +60,6 @@ public class CatalogLibrary {
                 .sorted(Comparator.comparing(Retailer::name, String.CASE_INSENSITIVE_ORDER)
                         .thenComparing(Retailer::code))
                 .toList();
-
-        var orderedProducts = List.copyOf(products);
-        this.products = orderedProducts;
-        var byIng = new LinkedHashMap<String, List<Product>>();
-        var covered = new LinkedHashSet<String>();
-        for (Product product : orderedProducts) {
-            covered.add(product.ingredientCode());
-            byIng.computeIfAbsent(product.ingredientCode(), k -> new ArrayList<>()).add(product);
-        }
-        var immutableByIng = new LinkedHashMap<String, List<Product>>();
-        byIng.forEach((code, list) -> {
-            list.sort(Comparator.comparing(p -> p.retailer().code()));
-            immutableByIng.put(code, List.copyOf(list));
-        });
-        this.productsByIngredient = Map.copyOf(immutableByIng);
-        this.coveredCodes = Set.copyOf(covered);
     }
 
     private static JsonNode readResource(ObjectMapper mapper, String path) {
@@ -133,10 +101,9 @@ public class CatalogLibrary {
     }
 
     private static Map<String, Retailer> parseRetailers(JsonNode root) {
-        require(root != null && root.isObject() && root.size() == 2
-                && root.has("retailers") && root.has("products")
-                && root.get("retailers").isArray() && !root.get("retailers").isEmpty()
-                && root.get("products").isArray(), "Invalid catalog/products.json root");
+        require(root != null && root.isObject() && root.size() == 1 && root.has("retailers")
+                && root.get("retailers").isArray() && !root.get("retailers").isEmpty(),
+                "Invalid catalog/retailers.json root");
         var loaded = new LinkedHashMap<String, Retailer>();
         for (JsonNode node : root.get("retailers")) {
             requireFields(node, RETAILER_FIELDS, "retailer");
@@ -149,86 +116,6 @@ public class CatalogLibrary {
             loaded.put(code, new Retailer(code, name, websiteUrl));
         }
         return loaded;
-    }
-
-    private static List<Product> parseProducts(
-            JsonNode root, Map<String, Ingredient> ingredients, Map<String, Retailer> retailers) {
-        var loaded = new ArrayList<Product>();
-        Set<String> seenRetailerUrls = new HashSet<>();
-        for (JsonNode node : root.get("products")) {
-            requireFields(node, PRODUCT_FIELDS, "product");
-            String ingredientCode = requiredCode(node, "ingredientCode", 100);
-            Ingredient ingredient = ingredients.get(ingredientCode);
-            require(ingredient != null, "Unknown ingredientCode on product: " + ingredientCode);
-
-            String retailerCode = requiredCode(node, "retailerCode", 100);
-            Retailer retailer = retailers.get(retailerCode);
-            require(retailer != null, "Unknown retailerCode on product: " + retailerCode);
-
-            String name = requiredText(node, "name", 200);
-            String productUrl = requiredText(node, "productUrl", 1000);
-            validateProductUrl(retailer, productUrl);
-            require(seenRetailerUrls.add(retailerCode + "\u0000" + productUrl),
-                    "Duplicate retailer product URL: " + productUrl);
-
-            JsonNode qtyNode = node.get("packQuantity");
-            JsonNode unitNode = node.get("packUnit");
-            BigDecimal packQuantity = null;
-            PackUnit packUnit = null;
-            if (qtyNode.isNull() && unitNode.isNull()) {
-                // Loose / unweighed item; requires manual pack check in UI
-            } else {
-                require(qtyNode.isNumber() && unitNode.isTextual(),
-                        "packQuantity and packUnit must both be null or both set on " + productUrl);
-                packQuantity = qtyNode.decimalValue();
-                packUnit = parseUnit(unitNode.textValue().strip(), productUrl);
-                require(packQuantity.compareTo(BigDecimal.ZERO) > 0 && packQuantity.scale() <= 3,
-                        "Invalid packQuantity on " + productUrl);
-                require(packUnit == ingredient.unit(),
-                        "Product packUnit " + packUnit + " does not match ingredient unit " + ingredient.unit()
-                                + " for " + ingredientCode);
-                if (packUnit == PackUnit.EACH) {
-                    require(packQuantity.stripTrailingZeros().scale() <= 0,
-                            "Fractional EACH packQuantity on " + productUrl);
-                }
-            }
-
-            String packLabel = requiredText(node, "packLabel", 200);
-            LocalDate verifiedOn;
-            try {
-                verifiedOn = LocalDate.parse(requiredText(node, "verifiedOn", 20));
-            } catch (DateTimeParseException exception) {
-                throw new IllegalStateException("Invalid verifiedOn date on " + productUrl, exception);
-            }
-
-            loaded.add(new Product(ingredientCode, retailer, name, productUrl,
-                    packQuantity, packUnit, packLabel, verifiedOn));
-        }
-        return loaded;
-    }
-
-    private static void validateProductUrl(Retailer retailer, String productUrl) {
-        URI uri = parseHttpsUri(productUrl, productUrl);
-        String host = uri.getHost();
-        String path = uri.getRawPath();
-        String query = uri.getRawQuery();
-        switch (retailer.code()) {
-            case "tesco" -> require("www.tesco.ie".equals(host) && query == null
-                    && path.matches("^/(?:shop|groceries)/en-IE/products/\\d+/?$"),
-                    "Invalid Tesco productUrl: " + productUrl);
-            case "dunnes" -> require("www.dunnesstoresgrocery.com".equals(host) && query == null
-                    && path.matches("^(?:.*/)?product/[^/]+/?$"),
-                    "Invalid Dunnes productUrl: " + productUrl);
-            case "asia-market" -> require(("www.asiamarket.ie".equals(host) || "asiamarket.ie".equals(host))
-                    && path.matches("^/(?:[a-z]{2}/)?products/[a-z0-9][a-z0-9-]*/?$")
-                    && (query == null || query.matches("^variant=\\d+$")),
-                    "Invalid Asia Market productUrl: " + productUrl);
-            default -> {
-                URI site = URI.create(retailer.websiteUrl());
-                require(site.getHost().equals(host) && query == null && path != null && path.length() > 1,
-                        "Invalid productUrl for " + retailer.code() + ": " + productUrl);
-            }
-        }
     }
 
     private static URI parseHttpsUri(String value, String context) {
@@ -289,16 +176,4 @@ public class CatalogLibrary {
     public List<Retailer> retailers() { return sortedRetailers; }
 
     public Optional<Retailer> findRetailer(String code) { return Optional.ofNullable(retailersByCode.get(code)); }
-
-    public List<Product> products() { return products; }
-
-    public Set<String> coveredIngredientCodes() { return coveredCodes; }
-
-    public List<Product> findProducts(String ingredientCode, String retailerCode) {
-        List<Product> matches = productsByIngredient.getOrDefault(ingredientCode, List.of());
-        if (retailerCode == null) {
-            return matches;
-        }
-        return matches.stream().filter(p -> p.retailer().code().equals(retailerCode)).toList();
-    }
 }

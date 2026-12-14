@@ -16,4 +16,7 @@ crawler/data/
 .idea/
 *.iml
 .DS_Store
-
+.codex
+.gemini
+.impeccable
+.agents

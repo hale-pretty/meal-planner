@@ -2,18 +2,28 @@ import { retailerForUrl, RETAILER_NAMES } from '../src/retailers';
 import { defineBackground } from 'wxt/utils/define-background';
 import { handleCatalogSyncMessage } from '../src/catalog-sync-worker';
 import { EMPTY_QUEUE, type CartQueue, type ExtensionMessage } from '../src/types';
-import { getItemRejection, isLocalAppUrl, isSameProductPage } from '../src/validation';
+import { getItemRejection, isLocalAppUrl, isSameProductPage, validateStoreBatches } from '../src/validation';
 
 const STORAGE_KEY = 'mealPlannerDunnesQueue';
 
 async function getQueue(): Promise<CartQueue> {
   const stored = await chrome.storage.session.get(STORAGE_KEY);
   const queue = (stored[STORAGE_KEY] as CartQueue | undefined) ?? structuredClone(EMPTY_QUEUE);
-  return { ...queue, retailerCode: queue.retailerCode ?? (queue.items[0] ? retailerForUrl(queue.items[0].productUrl) : null) };
+  return {
+    ...queue,
+    retailerCode: queue.retailerCode ?? (queue.items[0] ? retailerForUrl(queue.items[0].productUrl) : null),
+    pendingStores: queue.pendingStores ?? [],
+  };
 }
 
 async function saveQueue(queue: CartQueue): Promise<void> {
   await chrome.storage.session.set({ [STORAGE_KEY]: queue });
+}
+
+async function hasActiveQueueTab(queue: CartQueue): Promise<boolean> {
+  if (!queue.started || queue.tabId === null) return false;
+  const tab = await chrome.tabs.get(queue.tabId).catch(() => null);
+  return tab?.id !== undefined;
 }
 
 function matchesCurrentPage(queue: CartQueue, sender: chrome.runtime.MessageSender): boolean {
@@ -25,7 +35,34 @@ function matchesCurrentPage(queue: CartQueue, sender: chrome.runtime.MessageSend
 async function advanceAfterAttempt(queue: CartQueue, tabId: number) {
   queue.index += 1;
   if (queue.index >= queue.items.length) {
+    const remaining = queue.pendingStores ?? [];
+    if (remaining.length > 0) {
+      const [nextStore, ...rest] = remaining;
+      try {
+        const nextTab = await chrome.tabs.create({ url: 'about:blank', active: true });
+        const nextQueue: CartQueue = {
+          retailerCode: nextStore.retailerCode,
+          items: nextStore.items,
+          states: nextStore.items.map(() => 'pending'),
+          index: 0,
+          tabId: nextTab.id ?? null,
+          started: true,
+          pendingStores: rest,
+        };
+        await saveQueue(nextQueue);
+        if (nextTab.id !== undefined) {
+          await chrome.tabs.update(nextTab.id, { url: nextStore.items[0].productUrl, active: true });
+        }
+        return { ok: true, done: true, nextStore: nextStore.retailerCode };
+      } catch {
+        queue.started = false;
+        queue.pendingStores = [];
+        await saveQueue(queue);
+        return { ok: true, done: true };
+      }
+    }
     queue.started = false;
+    queue.pendingStores = [];
     await saveQueue(queue);
     return { ok: true, done: true };
   }
@@ -39,6 +76,45 @@ export default defineBackground(() => {
   chrome.runtime.onMessage.addListener((rawMessage: unknown, sender, sendResponse) => {
     const message = rawMessage as ExtensionMessage;
     if (!message || typeof message.type !== 'string') return;
+
+    if (message.type === 'stage-multi-retailer-cart') {
+      if (!isLocalAppUrl(sender.tab?.url)) {
+        sendResponse({ ok: false, reason: 'The request did not come from a local Meal Planner tab.' });
+        return;
+      }
+      const checked = validateStoreBatches(message.batches);
+      if (!checked.batches) {
+        sendResponse({ ok: false, reason: checked.error ?? 'Check your selected products.' });
+        return;
+      }
+      if (staging) { sendResponse({ ok: false, reason: 'A shopping list is being started. Please wait.' }); return; }
+      staging = true;
+      const [firstStore, ...restStores] = checked.batches;
+      void (async () => {
+        try {
+          if (await hasActiveQueueTab(await getQueue())) {
+            sendResponse({ ok: false, reason: 'A shopping list is already in progress in another open tab. Finish it or clear it in the Cart Helper popup first.' });
+            return;
+          }
+          const tab = await chrome.tabs.create({ url: 'about:blank', active: true });
+          const queue: CartQueue = {
+            retailerCode: firstStore.retailerCode,
+            items: firstStore.items,
+            states: firstStore.items.map(() => 'pending'),
+            index: 0,
+            tabId: tab.id ?? null,
+            started: true,
+            pendingStores: restStores,
+          };
+          await saveQueue(queue);
+          if (tab.id !== undefined) await chrome.tabs.update(tab.id, { url: firstStore.items[0].productUrl });
+          sendResponse({ ok: true });
+        } catch {
+          sendResponse({ ok: false, reason: `Chrome could not open a ${RETAILER_NAMES[firstStore.retailerCode]} product tab.` });
+        } finally { staging = false; }
+      })();
+      return true;
+    }
 
     if (message.type === 'stage-retailer-cart') {
       const retailer = message.retailerCode;
@@ -61,7 +137,7 @@ export default defineBackground(() => {
       staging = true;
       void (async () => {
         try {
-          if ((await getQueue()).started) { sendResponse({ ok: false, reason: 'A shopping list is already in progress. Finish it or clear it in the helper before starting another store.' }); return; }
+          if (await hasActiveQueueTab(await getQueue())) { sendResponse({ ok: false, reason: 'A shopping list is already in progress. Finish it or clear it in the helper before starting another store.' }); return; }
           const safeItems = items as CartQueue['items'];
           const tab = await chrome.tabs.create({ url: 'about:blank', active: true });
           const queue: CartQueue = { retailerCode: retailer, items: safeItems, states: safeItems.map(() => 'pending'), index: 0, tabId: tab.id ?? null, started: true };

@@ -33,7 +33,7 @@ class PreferenceBindingTest {
 
     @Test void validatesBoundRequestsAndNeverReflectsInvalidValues() throws Exception {
         try (var factory = Validation.buildDefaultValidatorFactory()) {
-            var catalog = new CatalogLibrary(List.of(), List.of(), List.of());
+            var catalog = new CatalogLibrary(List.of(), List.of());
             var validator = new PreferenceValidator(factory.getValidator(), catalog);
             MockMvc mvc = MockMvcBuilders.standaloneSetup(new BindingFixture(validator))
                     .setControllerAdvice(new ApiExceptionHandler()).build();

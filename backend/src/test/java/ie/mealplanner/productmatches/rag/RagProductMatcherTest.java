@@ -153,8 +153,7 @@ class RagProductMatcherTest {
         RagProductMatcher matcher = new RagProductMatcher(sqliteCatalog, mockEmbedder, mockAssistant);
         CatalogLibrary catalog = new CatalogLibrary(
                 List.of(WHITE_MISO, BEEF_MINCE, PLANT_MAYO),
-                List.of(DUNNES, TESCO, ASIA_MARKET),
-                List.of());
+                List.of(DUNNES, TESCO, ASIA_MARKET));
         ProductMatchesService service = new ProductMatchesService(catalog, Optional.of(matcher));
 
         var recipeCtx = new ProductMatchesRequest.RecipeContext(

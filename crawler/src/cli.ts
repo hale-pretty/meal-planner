@@ -6,7 +6,7 @@ import { CatalogDb } from './catalog-db.js';
 import { LocalBgeEmbedder, indexUnembeddedProducts } from './embeddings.js';
 import { crawlGousto, readCachedGoustoEntries } from './gousto.js';
 import { loadAliases, loadCatalogIngredients, normalizeGoustoBatch } from './normalize.js';
-import { promoteCoveredRecipes } from './promote.js';
+import { promoteRecipes } from './promote.js';
 import { crawlAsiaMarketCatalog } from './retailers.js';
 import { RetailerCodeSchema, type RetailerCode } from './schema.js';
 import { startCatalogSyncServer, type BrowserSyncStore } from './sync-server.js';
@@ -19,7 +19,6 @@ const CATALOG_DB_PATH = resolve(DATA_DIR, 'retailer-catalog.sqlite');
 const OUTPUT_DIR = resolve(MODULE_ROOT, 'output');
 const ALIASES_PATH = resolve(MODULE_ROOT, 'config/ingredient-aliases.json');
 const CATALOG_INGREDIENTS_PATH = resolve(REPO_ROOT, 'backend/src/main/resources/catalog/ingredients.json');
-const CATALOG_PRODUCTS_PATH = resolve(REPO_ROOT, 'backend/src/main/resources/catalog/products.json');
 const BACKEND_RECIPES_PATH = resolve(REPO_ROOT, 'backend/src/main/resources/recipes/recipes.json');
 
 function argValue(args: string[], flag: string): string | undefined {
@@ -160,15 +159,15 @@ async function main(): Promise<void> {
   } else if (command === 'index-catalog') {
     await runIndexCatalog();
   } else if (command === 'promote') {
-    const report = promoteCoveredRecipes({
+    const report = promoteRecipes({
       crawledRecipesPath: resolve(OUTPUT_DIR, 'recipes.json'),
+      unmappedIngredientsPath: resolve(OUTPUT_DIR, 'unmapped-ingredients.json'),
       backendIngredientsPath: CATALOG_INGREDIENTS_PATH,
       backendRecipesPath: BACKEND_RECIPES_PATH,
-      backendProductsPath: CATALOG_PRODUCTS_PATH,
     });
     console.log(
-      `Promoted ${report.promotedRecipes.length} recipe(s); ` +
-        `${report.skippedUncoveredRecipes.length} remain staged.`,
+      `Added ${report.addedIngredients.length} ingredient(s); promoted ${report.promotedRecipes.length} recipe(s)` +
+        (report.skippedRecipes.length ? ` (${report.skippedRecipes.length} skipped).` : '.'),
     );
   } else {
     throw new Error(`Usage: tsx src/cli.ts <crawl|normalize|sync-catalog|index-catalog|promote>`);

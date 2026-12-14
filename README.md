@@ -21,15 +21,16 @@ A full-stack web application (and optional Chrome extension) for shoppers in Ire
    - `GET /api/v1/options` — supported cuisines (13 + `any`), meal types, diets, cooking times, catalog ingredients, retailers, defaults, and active `generationMode` (`sample` or `live`).
    - `POST /api/v1/meal-suggestions` — returns `MealSuggestionsResponse` (`{ generationMode, message, recipes }`) for either curated `"sample"` mode or `"live"` OpenAI/DeepSeek `/responses` mode. Failed live requests never silently fall back to samples.
    - `GET /api/v1/recipes` & `GET /api/v1/recipes/{code}` — list or load individual curated unified recipes directly by URL.
-   - `POST /api/v1/product-matches` — single-call Holistic RAG Shopping Assistant over the `18,017` pre-embedded store products in `crawler/data/retailer-catalog.sqlite` (with static `CatalogLibrary` fallback when RAG is disabled), sending 1 whole-basket LLM request with recipe/servings context, pre-computed pack/leftover math, and natural-language shopper preferences (`Asia Market` first for Asian specialty items; `Dunnes Stores Simply Better` → `Dunnes` → `Tesco` for everyday groceries; biggest pack `<=` recipe quantity), and returning a `#1` `recommended: true` pick (auto-preselected on `/groceries`) plus ranked alternatives.
-3. **Data Locations (`backend/src/main/resources/`):**
-   - `catalog/ingredients.json` — single source of truth for **79 canonical ingredients** (`code`, `name`, nullable `form`, canonical `unit`, `vegetarian`, `vegan`).
-   - `catalog/products.json` — single source of truth for **3 retailers** (`tesco`, `dunnes`, `asia-market`) and **75 verified retail products** (`ingredientCode`, `retailerCode`, exact store `name` `<= 200` chars, `productUrl`, `packQuantity`, `packUnit`, `packLabel`, `verifiedOn`).
-   - `recipes/recipes.json` — unified curated recipes (seeded with **7 store-covered dishes**). On startup, `SampleRecipeLibrary` validates every recipe against `CatalogLibrary`, enriches canonical ingredient names/forms, and computes `dietLabels` (`vegetarian`, `vegan`).
+   - `POST /api/v1/product-matches` — single-call Holistic RAG Shopping Assistant over the `18,017` pre-embedded store products in `crawler/data/retailer-catalog.sqlite`, sending 1 whole-basket LLM request with recipe/servings context, pre-computed pack/leftover math, and natural-language shopper preferences (`Asia Market` first for Asian specialty items; `Dunnes Stores Simply Better` → `Dunnes` → `Tesco` for everyday groceries; biggest pack `<=` recipe quantity), and returning a `#1` `recommended: true` pick (auto-preselected on `/groceries`) plus ranked alternatives.
+3. **Data Locations (`backend/src/main/resources/` & `crawler/data/`):**
+   - `catalog/ingredients.json` — single source of truth for **257 canonical ingredients** (`code`, `name`, nullable `form`, canonical `unit`, `vegetarian`, `vegan`).
+   - `catalog/retailers.json` — single source of truth for the **3 supported retailers** (`tesco`, `dunnes`, `asia-market`).
+   - `recipes/recipes.json` — **120 unified curated recipes**. On startup, `SampleRecipeLibrary` validates every recipe against `CatalogLibrary`, enriches canonical ingredient names/forms, and computes `dietLabels` (`vegetarian`, `vegan`).
+   - `crawler/data/retailer-catalog.sqlite` — **18,017** crawled edible store products with 384-dim `bge-small-en-v1.5` float32 embeddings and `rag_basket_cache`.
 4. **Client State (`frontend/`):**
    - Curated and AI recipes share the same card grid (`PreferencesForm.tsx`), detail page (`/recipes/:recipeCode` → `RecipeDetailsPage.tsx`), `1–8` serving scaler, and `/groceries` checklist (`GroceriesPage.tsx`).
    - Visitor plan state persists in `localStorage` (`meal-planner.visitor-plan`, schema version `6` in `src/visitorPlanStorage.ts`).
-   - Cart transfers use `src/retailerCartBridge.ts` (`stage-retailer-cart`) to hand a single store's selected items to the Chrome extension.
+   - Cart transfers use `src/retailerCartBridge.ts` (`stage-multi-retailer-cart` and `stage-retailer-cart`) so visitors can shop across multiple stores sequentially in 1 click (or 1 store individually).
 
 ## Current State & Handoff Notes
 

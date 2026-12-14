@@ -16,6 +16,7 @@ export default defineContentScript({
         requestId?: string;
         retailerCode?: string;
         items?: CartItem[];
+        batches?: { retailerCode?: string; items?: CartItem[] }[];
         stores?: ('tesco' | 'dunnes')[];
         endpoint?: string;
         skipTescoCategories?: string[];
@@ -54,6 +55,21 @@ export default defineContentScript({
             { source: EXTENSION_SOURCE, type: 'catalog-sync-ack', ok: false, reason: 'Reload extension and page.' },
             window.location.origin,
           );
+        }
+        return;
+      }
+
+      if (message.type === 'stage-multi-retailer-cart') {
+        const respondMulti = (ok: boolean, reason?: string) => window.postMessage({
+          source: EXTENSION_SOURCE, type: 'stage-multi-result', requestId: message.requestId, ok, reason,
+        }, window.location.origin);
+        try {
+          chrome.runtime.sendMessage({ type: 'stage-multi-retailer-cart', batches: message.batches }, (response: { ok?: boolean; reason?: string } | undefined) => {
+            const ok = !chrome.runtime.lastError && response?.ok === true;
+            respondMulti(ok, ok ? undefined : response?.reason ?? 'Chrome could not reach the extension worker.');
+          });
+        } catch {
+          respondMulti(false, 'The extension connection is stale. Reload the extension and this page.');
         }
         return;
       }

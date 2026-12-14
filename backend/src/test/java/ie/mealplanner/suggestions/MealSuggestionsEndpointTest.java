@@ -40,8 +40,12 @@ class MealSuggestionsEndpointTest {
         assertThat(body.has("sampleRecipes")).isFalse();
         assertThat(body.get("recipes")).isNotEmpty();
 
-        JsonNode pho = body.get("recipes").get(0);
-        assertThat(pho.get("code").asText()).isEqualTo("vn-chicken-pho");
+        List<JsonNode> vietnamese = new java.util.ArrayList<>();
+        body.get("recipes").forEach(vietnamese::add);
+        JsonNode pho = vietnamese.stream()
+                .filter(r -> "vn-chicken-pho".equals(r.get("code").asText()))
+                .findFirst()
+                .orElseThrow();
         assertThat(pho.get("cuisine").asText()).isEqualTo("vietnamese");
         assertThat(pho.get("mealType").asText()).isEqualTo("dinner");
         assertThat(pho.get("servings").asInt()).isEqualTo(6);
@@ -62,7 +66,10 @@ class MealSuggestionsEndpointTest {
         JsonNode empty = request("irish", "breakfast", 2, 15, "vegan", List.of());
         assertThat(empty.get("recipes")).isEmpty();
         assertThat(empty.get("message").asText()).contains("No sample recipes match");
-        assertThat(request("vietnamese", "dinner", 2, 120, "none", List.of("chicken-whole-raw")).get("recipes")).isEmpty();
+        List<String> withoutWholeChicken = new java.util.ArrayList<>();
+        request("vietnamese", "dinner", 2, 120, "none", List.of("chicken-whole-raw"))
+                .get("recipes").forEach(r -> withoutWholeChicken.add(r.get("code").asText()));
+        assertThat(withoutWholeChicken).isNotEmpty().doesNotContain("vn-chicken-pho");
     }
 
     @Test void rejectsOverlongDishNames() {
