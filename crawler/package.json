@@ -8,6 +8,7 @@
     "normalize": "tsx src/cli.ts normalize",
     "sync-catalog": "tsx src/cli.ts sync-catalog",
     "index-catalog": "tsx src/cli.ts index-catalog",
+    "delete-catalog": "tsx src/cli.ts delete-catalog",
     "promote": "tsx src/cli.ts promote",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"

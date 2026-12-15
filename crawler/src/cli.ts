@@ -72,6 +72,7 @@ async function runSyncCatalog(args: string[]): Promise<void> {
   const port = Number(argValue(args, '--port') ?? '4319');
   const noOpen = args.includes('--no-open');
   const skipIndex = args.includes('--no-index');
+  const clean = args.includes('--clean');
   const requested = storesArg
     .split(',')
     .map((s) => RetailerCodeSchema.parse(s.trim()))
@@ -79,6 +80,10 @@ async function runSyncCatalog(args: string[]): Promise<void> {
 
   const db = new CatalogDb(CATALOG_DB_PATH);
   try {
+    if (clean) {
+      const deleted = db.deleteByRetailer(requested);
+      console.log(`Cleared ${deleted} existing product(s) for: ${requested.join(', ')}.`);
+    }
     if (requested.includes('asia-market')) {
       console.log('[asia-market] Crawling Shopify /products.json catalog...');
       const res = await crawlAsiaMarketCatalog({
@@ -139,6 +144,31 @@ async function runIndexCatalog(): Promise<void> {
   }
 }
 
+async function runDeleteCatalog(args: string[]): Promise<void> {
+  const deleteAll = args.includes('--all');
+  const storesArg = argValue(args, '--stores');
+  if (!deleteAll && !storesArg) {
+    throw new Error('Specify --stores <dunnes|tesco|asia-market> (comma-separated) or --all');
+  }
+  const targets = deleteAll
+    ? undefined
+    : storesArg!
+        .split(',')
+        .map((s) => RetailerCodeSchema.parse(s.trim()))
+        .filter((v, i, a): v is RetailerCode => a.indexOf(v) === i);
+
+  const db = new CatalogDb(CATALOG_DB_PATH);
+  try {
+    const deleted = db.deleteByRetailer(targets);
+    const counts = db.countByRetailer();
+    console.log(
+      `Deleted ${deleted} product(s). Remaining: Asia Market=${counts['asia-market']}, Tesco=${counts.tesco}, Dunnes=${counts.dunnes}`,
+    );
+  } finally {
+    db.close();
+  }
+}
+
 async function main(): Promise<void> {
   const [command, ...rest] = process.argv.slice(2);
   if (command === 'crawl') {
@@ -158,6 +188,8 @@ async function main(): Promise<void> {
     await runSyncCatalog(rest);
   } else if (command === 'index-catalog') {
     await runIndexCatalog();
+  } else if (command === 'delete-catalog') {
+    await runDeleteCatalog(rest);
   } else if (command === 'promote') {
     const report = promoteRecipes({
       crawledRecipesPath: resolve(OUTPUT_DIR, 'recipes.json'),
@@ -170,7 +202,7 @@ async function main(): Promise<void> {
         (report.skippedRecipes.length ? ` (${report.skippedRecipes.length} skipped).` : '.'),
     );
   } else {
-    throw new Error(`Usage: tsx src/cli.ts <crawl|normalize|sync-catalog|index-catalog|promote>`);
+    throw new Error(`Usage: tsx src/cli.ts <crawl|normalize|sync-catalog|index-catalog|delete-catalog|promote>`);
   }
 }
 

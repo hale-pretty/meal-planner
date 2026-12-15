@@ -188,6 +188,27 @@ export class CatalogDb {
     return counts;
   }
 
+  deleteByRetailer(retailerCodes?: RetailerCode[]): number {
+    if (!retailerCodes || retailerCodes.length === 0) {
+      const result = this.db.prepare('DELETE FROM retailer_products').run();
+      return Number(result.changes);
+    }
+    const stmt = this.db.prepare('DELETE FROM retailer_products WHERE retailer_code = ?');
+    let deleted = 0;
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      for (const code of retailerCodes) {
+        const result = stmt.run(code);
+        deleted += Number(result.changes);
+      }
+      this.db.exec('COMMIT');
+    } catch (err) {
+      this.db.exec('ROLLBACK');
+      throw err;
+    }
+    return deleted;
+  }
+
   listProducts(retailerCode?: RetailerCode): CatalogDbRecord[] {
     const sql = retailerCode
       ? 'SELECT retailer_code, product_url, title, category, updated_at FROM retailer_products WHERE retailer_code = ? ORDER BY product_url'
