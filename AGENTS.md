@@ -16,11 +16,12 @@ frontend/ (React 19 + Vite, :5173)
 backend/ (Java 21 + Spring Boot 3.5, :8080)
   ├── CatalogLibrary          Loads catalog/ingredients.json (257) & catalog/retailers.json (3)
   ├── SampleRecipeLibrary     Loads recipes/recipes.json (120 curated recipes, G/ML/EACH validated)
+  ├── MealPlanService         Multi-day meal plan generator (POST /api/v1/meal-plan, overlap scoring & swap alternatives)
   ├── LiveSuggestionProvider  Optional OpenAI/DeepSeek /responses recipe generator
   └── RagProductMatcher       Local ONNX bge-small-en-v1.5 + SQLite cosine Top-15/store
                               + 1-call whole-basket LLM Shopping Assistant (rag_basket_cache)
         ▲
-        │  crawler/data/retailer-catalog.sqlite (18,017 embedded products)
+        │  crawler/data/retailer-catalog.sqlite (16,542 products; 6,085 embedded, 10,457 dunnes pending index-catalog)
 crawler/ (Node 22 + TypeScript + Zod + @huggingface/transformers)
   ├── Gousto pipeline         crawl -> normalize -> promote into backend/src/main/resources/
   └── Store catalog pipeline  Asia Market (/products.json) + Tesco/Dunnes (sync-server :4319) -> SQLite + ONNX vectors
@@ -37,7 +38,11 @@ extension/ (Chrome Manifest V3, WXT + React, v0.3.3)
   - `backend/src/main/resources/catalog/ingredients.json` — **257** canonical ingredients (`code`, `name`, `form`, `unit`, `vegetarian`, `vegan`).
   - `backend/src/main/resources/catalog/retailers.json` — **3** supported retailers (`dunnes`, `tesco`, `asia-market`).
   - `backend/src/main/resources/recipes/recipes.json` — **120** curated unified recipes.
-  - `crawler/data/retailer-catalog.sqlite` — **18,017** edible retail products (`asia-market`: 1,883, `tesco`: 4,202, `dunnes`: 11,932), each with a 384-dim `Xenova/bge-small-en-v1.5` little-endian `float32` embedding BLOB.
+  - `crawler/data/retailer-catalog.sqlite` — **16,542** edible retail products (`asia-market`: 1,883 embedded, `tesco`: 4,202 embedded, `dunnes`: 10,457 — currently unembedded with `embedding IS NULL`, run `npm --prefix crawler run index-catalog` before relying on Dunnes RAG matches). Each embedded row stores a 384-dim `Xenova/bge-small-en-v1.5` little-endian `float32` embedding BLOB.
+
+### Multi-Day Meal Planning (`POST /api/v1/meal-plan`)
+- `MealPlanController` / `MealPlanService` (`backend/src/main/java/ie/mealplanner/suggestions/`) builds a multi-day curated schedule (`days`, `mealsPerDay`, `cuisine`/`cuisines`, `servings`, `maxCookingTimeMinutes`, `diet`, `excludedIngredientCodes`) with ingredient-overlap scoring and returns `{ generationMode, message, days, mealsPerDay, slots, alternatives }`.
+- `frontend/` supports multi-meal selection, slot swapping, and merged groceries (`visitorPlanStorage.ts` `VISITOR_PLAN_VERSION = 7`; covered by `MultiMealFlow.test.tsx`).
 
 ### Holistic RAG Shopping Assistant (`backend/.../productmatches/rag/`)
 - **Stage 1 (~10 ms):** `OnnxQueryEmbedder` embeds each ingredient locally via `crawler/.cache/models/Xenova/bge-small-en-v1.5/onnx/model.onnx`. `ProductPackParser` converts `kg -> G` and `L/ltr/litre -> ML`, rejects `G <-> ML` mismatches and `> 5000` catering packs, and `RagProductMatcher` retrieves Top-15 candidates per store with pre-computed `packsNeeded`, `fitsUnderNeeded` (`packQty <= neededQty`), and `leftoverQuantity`.
@@ -52,7 +57,7 @@ extension/ (Chrome Manifest V3, WXT + React, v0.3.3)
 ## 2. Crawler (`crawler/`)
 
 Key files in `crawler/src/`:
-- `cli.ts`: Entrypoint for `crawl`, `normalize`, `sync-catalog`, `index-catalog`, `promote`.
+- `cli.ts`: Entrypoint for `crawl`, `normalize`, `sync-catalog` (supports `--clean` to clear target stores first), `index-catalog`, `delete-catalog`, `promote`.
 - `gousto.ts` & `normalize.ts` & `units.ts`: Fetches/caches Gousto recipes in `crawler/.cache/`, converts measurements into `G` / `ML` / `EACH`, and outputs `crawler/output/recipes.json` + `crawler/output/unmapped-ingredients.json`.
 - `promote.ts`: Validates and promotes normalized recipes + new canonical ingredients into `backend/src/main/resources/` (without requiring a static `products.json`).
 - `retailers.ts`: Crawls Asia Market's Shopify `/products.json` feed and canonicalizes product URLs across all 3 stores (stripping Dunnes `/sm/delivery/rsid/...` route prefixes).
@@ -63,8 +68,9 @@ Commands (run from repo root):
 ```sh
 npm --prefix crawler run normalize      # Re-normalize cached Gousto pages
 npm --prefix crawler run promote        # Promote recipes & new ingredients to backend/
-npm --prefix crawler run sync-catalog   # Sync Asia Market + Tesco/Dunnes via extension -> SQLite + embed
+npm --prefix crawler run sync-catalog   # Sync Asia Market + Tesco/Dunnes via extension -> SQLite + embed (--clean to wipe first)
 npm --prefix crawler run index-catalog  # Embed any unindexed rows in retailer-catalog.sqlite
+npm --prefix crawler run delete-catalog -- --stores dunnes   # Delete rows for specified store(s) or --all
 npm --prefix crawler run typecheck
 npm --prefix crawler test
 ```

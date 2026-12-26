@@ -16,7 +16,7 @@ Meal Planner turns meal preferences into practical recipes and an actionable sup
 
 ## Positioning
 
-Unlike generic recipe generators that stop at an ingredient list, Meal Planner bridges cooking and real local retail fulfillment: it combines deterministic metric recipe scaling (`G`, `ML`, `EACH`), local ONNX vector retrieval over 18,017 crawled products from Dunnes Stores, Tesco Ireland, and Asia Market, a single-call preference-aware LLM Shopping Assistant, and a Chrome Manifest V3 Cart Helper extension that steps through multiple store carts sequentially.
+Unlike generic recipe generators that stop at an ingredient list, Meal Planner bridges cooking and real local retail fulfillment: it combines deterministic metric recipe scaling (`G`, `ML`, `EACH`), multi-day meal planning with overlap scoring, local ONNX vector retrieval over 16,542 crawled products from Dunnes Stores, Tesco Ireland, and Asia Market, a single-call preference-aware LLM Shopping Assistant, and a Chrome Manifest V3 Cart Helper extension that steps through multiple store carts sequentially.
 
 ## Operating Context
 
@@ -40,7 +40,7 @@ Unlike generic recipe generators that stop at an ingredient list, Meal Planner b
 ## Evidence on Hand
 
 - Curated dataset of **120** normalized recipes (`backend/src/main/resources/recipes/recipes.json`) and **257** canonical ingredients (`backend/src/main/resources/catalog/ingredients.json`).
-- Crawled and embedded SQLite catalog of **18,017** real edible grocery products across **Dunnes Stores** (11,932), **Tesco Ireland** (4,202), and **Asia Market** (1,883) (`crawler/data/retailer-catalog.sqlite`).
+- Crawled SQLite catalog of **16,542** real edible grocery products across **Dunnes Stores** (10,457 — currently unembedded), **Tesco Ireland** (4,202 embedded), and **Asia Market** (1,883 embedded) (`crawler/data/retailer-catalog.sqlite`).
 - Local illustrative hero asset at `frontend/public/images/kitchen-inspiration.jpg` plus recipe photography URLs in `recipes.json`.
 - No customer testimonials, pricing tiers, or public cloud deployment claims exist; do not fabricate them.
 
