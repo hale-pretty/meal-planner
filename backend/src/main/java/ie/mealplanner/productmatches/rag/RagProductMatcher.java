@@ -34,7 +34,7 @@ import java.util.regex.Pattern;
  *   4. Preserves LLM preference-ranked order (#1 recommended=true pick first, followed by alternatives)
  */
 public class RagProductMatcher {
-    private static final String PROMPT_VERSION = "java-rag-assistant-v4";
+    private static final String PROMPT_VERSION = "java-rag-assistant-v5";
     private static final int DEFAULT_TOP_K_PER_STORE = 15;
     private static final Set<String> STOP_MODIFIERS =
             Set.of("fresh", "raw", "dry", "dried", "plain", "solid", "whole", "fine", "in", "and");
@@ -45,6 +45,7 @@ public class RagProductMatcher {
     private final RagCulinarySelector culinarySelector;
     private final String defaultShopperPreference;
     private final int topKPerStore;
+    private final List<List<String>> synonymGroups;
     private final Map<String, float[]> ingredientVectorCache = new ConcurrentHashMap<>();
 
     public record RetrievedCandidate(
@@ -76,6 +77,16 @@ public class RagProductMatcher {
             RagCulinarySelector culinarySelector,
             String defaultShopperPreference,
             int topKPerStore) {
+        this(sqliteCatalog, queryEmbedder, culinarySelector, defaultShopperPreference, topKPerStore, List.of());
+    }
+
+    public RagProductMatcher(
+            SqliteRetailerCatalog sqliteCatalog,
+            QueryEmbedder queryEmbedder,
+            RagCulinarySelector culinarySelector,
+            String defaultShopperPreference,
+            int topKPerStore,
+            List<List<String>> synonymGroups) {
         this.sqliteCatalog = sqliteCatalog;
         this.queryEmbedder = queryEmbedder;
         this.culinarySelector = culinarySelector;
@@ -83,6 +94,7 @@ public class RagProductMatcher {
                 ? RagCulinarySelector.DEFAULT_SHOPPER_PREFERENCE
                 : defaultShopperPreference.trim();
         this.topKPerStore = topKPerStore;
+        this.synonymGroups = synonymGroups == null ? List.of() : List.copyOf(synonymGroups);
     }
 
     public boolean hasEmbeddedProducts() {
@@ -278,7 +290,11 @@ public class RagProductMatcher {
                         hits++;
                     }
                 }
-                sim += 0.08 * ((double) hits / coreStems.size());
+                double boost = (double) hits / coreStems.size();
+                if (boost < 1.0 && matchesSynonymGroup(coreStems, titleTokens)) {
+                    boost = 1.0;
+                }
+                sim += 0.08 * boost;
             }
             scored.add(new RawScored(item, parsed.get(), sim));
         }
@@ -319,6 +335,40 @@ public class RagProductMatcher {
         for (String w : NON_ALNUM.split(text)) {
             if (w.length() > 1 && !STOP_MODIFIERS.contains(w)) {
                 stems.add(stemToken(w));
+            }
+        }
+        return stems;
+    }
+
+    private boolean matchesSynonymGroup(List<String> queryStems, Set<String> titleTokens) {
+        if (synonymGroups.isEmpty()) {
+            return false;
+        }
+        Set<String> querySet = Set.copyOf(queryStems);
+        for (List<String> group : synonymGroups) {
+            boolean queryMatches = false;
+            boolean titleMatches = false;
+            for (String phrase : group) {
+                List<String> phraseStems = phraseStems(phrase);
+                if (!queryMatches && querySet.containsAll(phraseStems)) {
+                    queryMatches = true;
+                }
+                if (!titleMatches && titleTokens.containsAll(phraseStems)) {
+                    titleMatches = true;
+                }
+            }
+            if (queryMatches && titleMatches) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static List<String> phraseStems(String phrase) {
+        List<String> stems = new ArrayList<>();
+        for (String word : NON_ALNUM.split(phrase.toLowerCase(Locale.ROOT))) {
+            if (!word.isEmpty()) {
+                stems.add(stemToken(word));
             }
         }
         return stems;

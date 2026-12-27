@@ -1,10 +1,13 @@
 package ie.mealplanner.productmatches.rag;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.IOException;
+import java.io.InputStream;
 import java.net.http.HttpClient;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.List;
 import java.util.Locale;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,6 +15,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.ResourceLoader;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.lang.Nullable;
 import org.springframework.web.client.RestClient;
@@ -24,7 +29,7 @@ public class RagProductMatchingConfiguration {
     @Bean
     @Nullable
     RagProductMatcher ragProductMatcher(
-            Environment env, ObjectMapper mapper, RestClient.Builder restClients) {
+            Environment env, ObjectMapper mapper, RestClient.Builder restClients, ResourceLoader resourceLoader) {
         Path sqlitePath = resolveExistingPath(
                 env.getProperty("meal-planner.rag.catalog-db-path", "../crawler/data/retailer-catalog.sqlite"),
                 "crawler/data/retailer-catalog.sqlite");
@@ -61,9 +66,30 @@ public class RagProductMatchingConfiguration {
         String defaultPreference = nonBlankOrDefault(
                 env.getProperty("meal-planner.rag.shopper-preference"),
                 RagCulinarySelector.DEFAULT_SHOPPER_PREFERENCE);
-        log.info("RAG shopping assistant active with {} embedded retailer products (baseUrl={}, model={}).",
-                catalog.totalEmbeddedProducts(), chat.baseUrl(), chat.model());
-        return new RagProductMatcher(catalog, embedder, selector, defaultPreference, 15);
+        String synonymsLocation = nonBlankOrDefault(
+                env.getProperty("meal-planner.rag.synonyms-path"),
+                "classpath:catalog/synonyms.json");
+        List<List<String>> synonymGroups = loadSynonymGroups(resourceLoader, mapper, synonymsLocation);
+        log.info("RAG shopping assistant active with {} embedded retailer products and {} synonym groups (baseUrl={}, model={}).",
+                catalog.totalEmbeddedProducts(), synonymGroups.size(), chat.baseUrl(), chat.model());
+        return new RagProductMatcher(catalog, embedder, selector, defaultPreference, 15, synonymGroups);
+    }
+
+    record SynonymsFile(List<List<String>> synonymGroups) { }
+
+    static List<List<String>> loadSynonymGroups(
+            ResourceLoader resourceLoader, ObjectMapper mapper, String location) {
+        Resource resource = resourceLoader.getResource(location);
+        if (!resource.exists()) {
+            log.warn("RAG synonyms file not found at {}; continuing without synonym expansion.", location);
+            return List.of();
+        }
+        try (InputStream in = resource.getInputStream()) {
+            SynonymsFile parsed = mapper.readValue(in, SynonymsFile.class);
+            return (parsed == null || parsed.synonymGroups() == null) ? List.of() : List.copyOf(parsed.synonymGroups());
+        } catch (IOException exception) {
+            throw new IllegalStateException("Failed to load RAG synonyms from " + location, exception);
+        }
     }
 
     private record ChatProviderConfig(String baseUrl, String apiKey, String model) { }

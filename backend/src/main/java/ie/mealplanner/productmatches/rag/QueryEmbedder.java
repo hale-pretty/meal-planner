@@ -11,8 +11,7 @@ public interface QueryEmbedder {
                 && !ingredient.name().toLowerCase(Locale.ROOT).contains(ingredient.form().toLowerCase(Locale.ROOT)))
                 ? ingredient.form() + " "
                 : "";
-        String dietTag = ingredient.vegan() ? " (vegan / plant-based)" : "";
         return embed("Represent this sentence for searching relevant passages: Grocery cooking ingredient "
-                + formPrefix + ingredient.name() + dietTag);
+                + formPrefix + ingredient.name());
     }
 }

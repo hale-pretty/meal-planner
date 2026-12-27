@@ -69,6 +69,56 @@ class RagProductMatcherTest {
     }
 
     @Test
+    void boostsRegionalSynonymsLikeScallionAndSpringOnionInGramRetrieval() {
+        float[] equalVector = { 1f, 0f };
+        List<SqliteRetailerCatalog.EmbeddedProduct> products = List.of(
+                new SqliteRetailerCatalog.EmbeddedProduct(
+                        "tesco", "https://www.tesco.ie/products/unrelated-onions",
+                        "Tesco Brown Onions 1kg", "Fresh Food", java.time.LocalDate.of(2026, 12, 11), equalVector),
+                new SqliteRetailerCatalog.EmbeddedProduct(
+                        "tesco", "https://www.tesco.ie/products/spring-onions",
+                        "Tesco Large Spring Onions Bunched 130G", "Fresh Food", java.time.LocalDate.of(2026, 12, 11), equalVector));
+
+        List<List<String>> synonyms = RagProductMatchingConfiguration.loadSynonymGroups(
+                new org.springframework.core.io.DefaultResourceLoader(), MAPPER, "classpath:catalog/synonyms.json");
+        assertThat(synonyms).isNotEmpty();
+
+        RagProductMatcher matcher = new RagProductMatcher(
+                null,
+                ingredient -> equalVector,
+                input -> new SqliteRetailerCatalog.BasketDecision(null, List.of()),
+                RagCulinarySelector.DEFAULT_SHOPPER_PREFERENCE,
+                1,
+                synonyms);
+
+        List<RagProductMatcher.RetrievedCandidate> top = matcher.retrieveTopCandidates(
+                products, PackUnit.G, equalVector, List.of("scallion"));
+
+        assertThat(top).hasSize(1);
+        assertThat(top.getFirst().product().title()).isEqualTo("Tesco Large Spring Onions Bunched 130G");
+        assertThat(top.getFirst().pack()).isEqualTo(
+                new ProductPackParser.ParsedPack(new BigDecimal("130"), PackUnit.G, "130 g"));
+
+        Path realSqlite = Path.of("../crawler/data/retailer-catalog.sqlite");
+        Path realModel = Path.of("../crawler/.cache/models/Xenova/bge-small-en-v1.5");
+        if (Files.exists(realSqlite) && Files.exists(realModel)) {
+            SqliteRetailerCatalog realCat = new SqliteRetailerCatalog(realSqlite, MAPPER);
+            try (OnnxQueryEmbedder emb = new OnnxQueryEmbedder(realModel, MAPPER)) {
+                Ingredient sc = new Ingredient("scallion-fresh", "Scallions", "fresh", PackUnit.G, true, true);
+                float[] qv = emb.embedIngredient(sc);
+                RagProductMatcher realMatcher = new RagProductMatcher(
+                        realCat, emb, p -> new SqliteRetailerCatalog.BasketDecision(null, List.of()),
+                        RagCulinarySelector.DEFAULT_SHOPPER_PREFERENCE, 15, synonyms);
+                List<RagProductMatcher.RetrievedCandidate> tescoTop = realMatcher.retrieveTopCandidates(
+                        realCat.productsForRetailer("tesco"), PackUnit.G, qv, List.of("scallion"));
+                assertThat(tescoTop)
+                        .extracting(c -> c.product().title())
+                        .contains("Tesco Large Spring Onions Bunched 130G");
+            }
+        }
+    }
+
+    @Test
     void matchesWholeBasketInSingleLlmCallHonoringPreferencesPackFitAndSqliteCache(@TempDir Path tempDir) throws Exception {
         Path sqliteFile = tempDir.resolve("test-catalog.sqlite");
         QueryEmbedder mockEmbedder = RagProductMatcherTest::conceptVector;
